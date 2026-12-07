@@ -15,6 +15,7 @@ const __dirname = path.dirname(__filename);
 const ROOT = path.resolve(__dirname, '..');
 const DESIGN_PATTERNS_ROOT = path.resolve(ROOT, '..', 'design-patterns-guide');
 const INVESTMENT_ROOT = path.resolve(ROOT, '..', 'investment-guide');
+const K8S_ROOT = path.resolve(ROOT, '..', 'k8s-guide');
 
 const VALID_ACCENTS = new Set(['teal', 'emerald', 'blue', 'amber', 'violet', 'rose']);
 
@@ -171,6 +172,9 @@ if (fs.existsSync(DESIGN_PATTERNS_ROOT)) {
 if (fs.existsSync(INVESTMENT_ROOT)) {
   jsFiles.push(...collectJsFiles(INVESTMENT_ROOT));
 }
+if (fs.existsSync(K8S_ROOT)) {
+  jsFiles.push(...collectJsFiles(K8S_ROOT));
+}
 
 for (const file of jsFiles) {
   const rel = path.relative(path.resolve(ROOT, '..'), file);
@@ -243,6 +247,40 @@ if (fs.existsSync(INVESTMENT_ROOT)) {
     }
   } else {
     console.log('INFO  investment-guide not yet migrated; skipping migration assertions.');
+  }
+}
+
+// 7. Kubernetes Guide migration check (when present)
+if (fs.existsSync(K8S_ROOT)) {
+  const k8sMigrated = fs.existsSync(path.join(K8S_ROOT, 'site.config.js'));
+  if (k8sMigrated) {
+    for (const reqFile of [
+      '.nojekyll',
+      'AGENTS.md',
+      'site.config.js',
+      path.join('shared', 'k8s.css'),
+      path.join('shared', 'k8s.js')
+    ]) {
+      if (fs.existsSync(path.join(K8S_ROOT, reqFile))) {
+        pass(`k8s-guide (${reqFile})`);
+      } else {
+        fail(`k8s-guide (${reqFile})`, 'missing required file');
+      }
+    }
+    for (const legacyFile of [
+      path.join('shared', 'theme.css'),
+      path.join('shared', 'nav.js'),
+      'deployment-recreate.yaml',
+      'deployment-rolling-update.yaml'
+    ]) {
+      if (!fs.existsSync(path.join(K8S_ROOT, legacyFile))) {
+        pass(`k8s-guide legacy removed (${legacyFile})`);
+      } else {
+        fail(`k8s-guide legacy removed (${legacyFile})`, 'legacy or duplicate file still exists');
+      }
+    }
+  } else {
+    console.log('INFO  k8s-guide not yet migrated; skipping migration assertions.');
   }
 }
 

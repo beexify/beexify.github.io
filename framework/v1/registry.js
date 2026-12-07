@@ -52,20 +52,20 @@ window.KA_REGISTRY = {
       updatedAt: '2026-12-07'
     },
     {
-      id: 'k8s-deployment-demo',
+      id: 'k8s-guide',
       title: 'Kubernetes Interactive Guide',
       zhTitle: 'Kubernetes 從無到有佈署圖解',
       category: 'infrastructure',
       categoryLabel: '雲端與基礎設施',
       accent: 'blue',
-      url: 'https://beexify.github.io/k8s-deployment-demo/',
-      repoUrl: 'https://github.com/beexify/k8s-deployment-demo',
-      frameworkIntegrated: false,
+      url: 'https://beexify.github.io/k8s-guide/',
+      repoUrl: 'https://github.com/beexify/k8s-guide',
+      frameworkIntegrated: true,
       summary:
         '從叢集架構、Pod、Probe、RollingUpdate、Service、Gateway API 到 HPA 自動擴縮的 7 課互動教學。',
       tags: ['Kubernetes', 'Deployment', 'Gateway API', 'HPA'],
       topicCount: 7,
-      updatedAt: '2026-12-04'
+      updatedAt: '2026-12-07'
     }
   ]
 };

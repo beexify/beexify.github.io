@@ -58,6 +58,10 @@ function parseArgs(argv) {
   if (fs.existsSync(investDir) && !mounts.some((m) => m.prefix === '/investment-guide')) {
     mounts.push({ prefix: '/investment-guide', dir: investDir });
   }
+  const k8sDir = path.resolve(HUB_ROOT, '..', 'k8s-guide');
+  if (fs.existsSync(k8sDir) && !mounts.some((m) => m.prefix === '/k8s-guide')) {
+    mounts.push({ prefix: '/k8s-guide', dir: k8sDir });
+  }
 
   // Longest prefix matches first
   mounts.sort((a, b) => b.prefix.length - a.prefix.length);
