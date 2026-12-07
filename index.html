@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" data-ka-accent="teal">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Knowledge Atlas · 個人互動知識圖譜</title>
+  <meta
+    name="description"
+    content="Knowledge Atlas：以互動動畫、故障模擬與第一性原理打造的個人靜態知識庫入口與統一前端框架。"
+  />
+  <script>try{var t=localStorage.getItem('ka-theme');if(t==='dark'||(!t&&matchMedia('(prefers-color-scheme:dark)').matches))document.documentElement.dataset.theme='dark';}catch(e){}</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="./framework/v1/framework.css" />
+  <style>
+    .hub-section {
+      padding-top: 2.25rem;
+    }
+
+    .recent-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 0.9rem;
+    }
+
+    .recent-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 0.6rem;
+      padding: 1rem 1.1rem;
+      border-top: 3px solid var(--ka-accent);
+    }
+
+    .recent-card__repo {
+      font-family: var(--ka-font-mono);
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: var(--ka-accent);
+    }
+
+    .recent-card__title {
+      font-size: 0.97rem;
+      font-weight: 700;
+      color: var(--ka-ink);
+      line-height: 1.35;
+    }
+
+    .recent-card__meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: var(--ka-font-mono);
+      font-size: 0.74rem;
+      color: var(--ka-muted);
+    }
+
+    .repo-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .repo-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 1.1rem;
+      border-top: 4px solid var(--ka-accent);
+      padding: 1.45rem;
+    }
+
+    .repo-card__badges {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.45rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .repo-card__title {
+      font-size: 1.38rem;
+      margin-bottom: 0.2rem;
+    }
+
+    .repo-card__zh {
+      font-size: 0.98rem;
+      font-weight: 600;
+      color: var(--ka-accent);
+      margin-bottom: 0.75rem;
+    }
+
+    .repo-card__summary {
+      color: var(--ka-ink-2);
+      font-size: 0.93rem;
+      margin-bottom: 0.95rem;
+    }
+
+    .repo-card__tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.38rem;
+    }
+
+    .repo-card__chip {
+      font-family: var(--ka-font-mono);
+      font-size: 0.74rem;
+      padding: 0.14rem 0.5rem;
+      border-radius: 4px;
+      background-color: var(--ka-recessed);
+      border: 1px solid var(--ka-border);
+      color: var(--ka-ink-2);
+    }
+
+    .repo-card__foot {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.65rem;
+      padding-top: 0.95rem;
+      border-top: 1px solid var(--ka-border);
+    }
+
+    .repo-card__actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .repo-card__updated {
+      font-family: var(--ka-font-mono);
+      font-size: 0.74rem;
+      color: var(--ka-muted);
+    }
+
+    .guide-steps {
+      margin: 0;
+      padding-left: 1.25rem;
+      color: var(--ka-ink-2);
+    }
+
+    .guide-steps li {
+      margin-bottom: 0.75rem;
+    }
+
+    .guide-steps strong {
+      color: var(--ka-ink);
+    }
+
+    @media (max-width: 520px) {
+      .repo-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+  </style>
+</head>
+<body data-ka-base="." data-ka-page="home">
+  <div id="ka-header-mount"></div>
+
+  <main>
+    <section class="ka-hero">
+      <div class="ka-container ka-hero__grid">
+        <div>
+          <span class="ka-eyebrow">Personal Interactive Knowledge System</span>
+          <h1>Knowledge Atlas · 個人知識圖譜</h1>
+          <p class="ka-lead">
+            收錄軟體架構、雲端基礎設施與金融研究等個人互動圖解專案。所有知識庫皆採純靜態零建置架構，於 <code>beexify.github.io</code> 同源運行，跨站共享深淺色模式、最近學習記憶與一致的互動圖解體驗。
+          </p>
+          <div style="display:flex;flex-wrap:wrap;gap:0.65rem;margin-top:1.35rem;">
+            <a class="ka-btn ka-btn--primary" href="#catalog-section">瀏覽知識庫目錄 →</a>
+            <a class="ka-btn" href="./showcase/index.html">檢視 20 項共通元件展間</a>
+          </div>
+        </div>
+        <aside class="ka-hero__stats" aria-label="Knowledge Atlas 統計資訊">
+          <div class="ka-hero__stat-row">
+            <span>已收錄知識庫</span>
+            <span class="ka-hero__stat-val" id="hub-stat-repos">—</span>
+          </div>
+          <div class="ka-hero__stat-row">
+            <span>互動主題總數</span>
+            <span class="ka-hero__stat-val" id="hub-stat-topics">—</span>
+          </div>
+          <div class="ka-hero__stat-row">
+            <span>統一框架版本</span>
+            <span class="ka-hero__stat-val" id="hub-stat-version">framework/v1</span>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Same-Origin Recent Visits -->
+    <section class="ka-container hub-section" id="ka-recent-section" hidden aria-labelledby="recent-heading">
+      <div class="ka-section-head" style="display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:1rem;">
+        <div>
+          <span class="ka-eyebrow">Continue Learning · 同源閱讀記憶</span>
+          <h2 id="recent-heading">最近學習紀錄</h2>
+          <p>自動記錄你在各知識庫最近瀏覽過的主題頁，一鍵從上次停下的地方續讀。</p>
+        </div>
+        <button type="button" class="ka-btn ka-btn--sm ka-btn--ghost" id="btn-clear-recent">清除紀錄</button>
+      </div>
+      <div class="recent-grid" id="ka-recent-grid"></div>
+    </section>
+
+    <!-- Knowledge Repositories Catalog -->
+    <section class="ka-container hub-section" id="catalog-section" aria-labelledby="catalog-heading">
+      <div class="ka-section-head">
+        <span class="ka-eyebrow">Knowledge Repositories</span>
+        <h2 id="catalog-heading">知識庫目錄</h2>
+        <p>依領域分類篩選或搜尋關鍵字；每個知識庫皆對應獨立 GitHub Repository 與專屬領域主色。</p>
+      </div>
+
+      <div class="ka-filter-bar">
+        <div class="ka-filter-pills" id="hub-category-filters" role="group" aria-label="知識庫領域篩選"></div>
+        <div class="ka-search">
+          <div class="ka-search__wrap">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+            <input
+              type="search"
+              id="hub-search-input"
+              class="ka-search__input"
+              placeholder="搜尋知識庫、主題（如 Outbox、K8s）"
+              aria-label="搜尋知識庫"
+            />
+          </div>
+          <span class="ka-count" id="hub-repo-count">—</span>
+        </div>
+      </div>
+
+      <div class="repo-grid" id="hub-repo-grid"></div>
+    </section>
+
+    <!-- Showcase & Quick Starter Guide -->
+    <section class="ka-container hub-section" aria-labelledby="infra-heading">
+      <div class="ka-grid-2">
+        <article class="ka-card" style="display:flex;flex-direction:column;justify-content:space-between;gap:1.1rem;">
+          <div>
+            <span class="ka-eyebrow">Component Gallery</span>
+            <h2 id="infra-heading" style="margin-bottom:0.45rem;">共通元件即時展間（20 項元件）</h2>
+            <p style="color:var(--ka-ink-2);">
+              完整收錄外殼、Hero、Sticky TOC、公式橫幅、Callout、KPI 指標卡、響應式表格、折疊問答、程式碼複製面板、分段切換器、宣告式分頁、滑桿、動畫播放控制列與 HiDPI Canvas 調色盤，支援即時切換 6 組領域主色與淺／深色。
+            </p>
+          </div>
+          <div>
+            <a class="ka-btn ka-btn--primary" href="./showcase/index.html">開啟元件展間 →</a>
+          </div>
+        </article>
+
+        <article class="ka-card">
+          <span class="ka-eyebrow">Quick Onboarding</span>
+          <h2 style="margin-bottom:0.45rem;">3 步建立新知識 Repo</h2>
+          <ol class="guide-steps">
+            <li><strong>複製起手式範本：</strong>取用 <code>templates/repo-starter/</code>（內含 <code>.nojekyll</code>、<code>AGENTS.md</code> 與 <code>site.config.js</code>）。</li>
+            <li><strong>套用三層元件規範：</strong>優先使用 <code>.ka-*</code> 共通元件與 <code>--ka-*</code> 變數，保持與總站一致體驗。</li>
+            <li><strong>登錄中央註冊表：</strong>於 <code>framework/v1/registry.js</code> 新增一筆 Repo 資料，首頁與全站導覽即刻同步。</li>
+          </ol>
+          <div class="ka-code" data-ka-copy>
+            <div class="ka-code__bar">
+              <span class="ka-code__title">子 Repo HTML 接入片段（1 CSS + 3 JS）</span>
+            </div>
+            <div class="ka-code__body">
+<pre><code>&lt;link rel="stylesheet" href="https://beexify.github.io/framework/v1/framework.css" /&gt;
+&lt;script src="./site.config.js"&gt;&lt;/script&gt;
+&lt;script src="https://beexify.github.io/framework/v1/registry.js"&gt;&lt;/script&gt;
+&lt;script src="https://beexify.github.io/framework/v1/ka.js"&gt;&lt;/script&gt;</code></pre>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <div id="ka-footer-mount"></div>
+
+  <script>
+    window.KA_SITE = {
+      id: 'knowledge-atlas',
+      isHub: true,
+      title: 'Knowledge Atlas',
+      zhTitle: '個人知識圖譜',
+      accent: 'teal',
+      repoUrl: 'https://github.com/beexify/beexify.github.io',
+      showPager: false,
+      pages: [
+        { id: 'home', title: '知識總覽', shortTitle: '知識總覽', path: 'index.html' },
+        { id: 'showcase', title: '共通元件展間', shortTitle: '元件展間', path: 'showcase/index.html' }
+      ]
+    };
+  </script>
+  <script src="./framework/v1/registry.js"></script>
+  <script src="./framework/v1/ka.js"></script>
+  <script>
+    (function () {
+      var activeCategory = 'all';
+      var searchQuery = '';
+
+      function esc(str) {
+        return String(str == null ? '' : str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      function formatRelativeTime(iso) {
+        if (!iso) return '';
+        try {
+          var d = new Date(iso);
+          return d.toLocaleDateString('zh-TW', { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' });
+        } catch (e) {
+          return '';
+        }
+      }
+
+      function renderRecentVisits() {
+        var section = document.getElementById('ka-recent-section');
+        var grid = document.getElementById('ka-recent-grid');
+        if (!section || !grid || !window.KA) return;
+
+        var visits = window.KA.getRecentVisits();
+        if (!visits || visits.length === 0) {
+          section.hidden = true;
+          return;
+        }
+        section.hidden = false;
+        grid.innerHTML = visits.map(function (v) {
+          return (
+            '<a class="ka-card ka-card--interactive recent-card" data-ka-accent="' + esc(v.accent || 'teal') + '" href="' + esc(v.url) + '">' +
+              '<div>' +
+                '<div class="recent-card__repo">' + esc(v.repoTitle) + '</div>' +
+                '<div class="recent-card__title">' + esc(v.pageTitle) + '</div>' +
+              '</div>' +
+              '<div class="recent-card__meta">' +
+                '<span>' + esc(formatRelativeTime(v.visitedAt)) + '</span>' +
+                '<span>繼續閱讀 →</span>' +
+              '</div>' +
+            '</a>'
+          );
+        }).join('');
+      }
+
+      function renderCategories() {
+        var container = document.getElementById('hub-category-filters');
+        var categories = (window.KA_REGISTRY && window.KA_REGISTRY.categories) || [];
+        container.innerHTML = categories.map(function (cat) {
+          var cls = 'ka-filter-pill' + (cat.id === activeCategory ? ' is-active' : '');
+          return '<button type="button" class="' + cls + '" data-category="' + esc(cat.id) + '">' + esc(cat.label) + '</button>';
+        }).join('');
+
+        container.querySelectorAll('.ka-filter-pill').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            activeCategory = btn.dataset.category;
+            renderCategories();
+            renderCatalog();
+          });
+        });
+      }
+
+      function renderCatalog() {
+        var registry = window.KA_REGISTRY || { repos: [] };
+        var repos = registry.repos || [];
+        var grid = document.getElementById('hub-repo-grid');
+        var countEl = document.getElementById('hub-repo-count');
+        var statRepos = document.getElementById('hub-stat-repos');
+        var statTopics = document.getElementById('hub-stat-topics');
+
+        var totalTopics = repos.reduce(function (sum, r) {
+          return sum + (Number(r.topicCount) || 0);
+        }, 0);
+        if (statRepos) statRepos.textContent = repos.length + ' 個 Repo';
+        if (statTopics) statTopics.textContent = totalTopics + ' 篇互動主題';
+
+        var q = searchQuery.trim().toLowerCase();
+        var filtered = repos.filter(function (r) {
+          var catOk = activeCategory === 'all' || r.category === activeCategory;
+          if (!catOk) return false;
+          if (!q) return true;
+          var haystack = [r.title, r.zhTitle, r.categoryLabel, r.summary, (r.tags || []).join(' ')].join(' ').toLowerCase();
+          return haystack.indexOf(q) !== -1;
+        });
+
+        if (countEl) {
+          countEl.textContent = '顯示 ' + filtered.length + ' / ' + repos.length;
+        }
+
+        if (filtered.length === 0) {
+          grid.innerHTML =
+            '<div class="ka-card" style="grid-column:1/-1;text-align:center;padding:2.25rem;">' +
+              '<p style="color:var(--ka-ink-2);">找不到符合「' + esc(searchQuery) + '」的知識庫。</p>' +
+              '<button type="button" class="ka-btn ka-btn--sm" id="btn-hub-reset">重設篩選條件</button>' +
+            '</div>';
+          var resetBtn = document.getElementById('btn-hub-reset');
+          if (resetBtn) {
+            resetBtn.addEventListener('click', function () {
+              activeCategory = 'all';
+              searchQuery = '';
+              var inputEl = document.getElementById('hub-search-input');
+              if (inputEl) inputEl.value = '';
+              renderCategories();
+              renderCatalog();
+            });
+          }
+          return;
+        }
+
+        grid.innerHTML = filtered.map(function (r) {
+          var siteHref = window.KA ? window.KA.resolveSiteUrl(r.url) : r.url;
+          var statusTag = r.frameworkIntegrated
+            ? '<span class="ka-tag ka-tag--ok">✓ 已接入統一框架</span>'
+            : '<span class="ka-tag ka-tag--warn">待接入遷移</span>';
+          var tagsHtml = (r.tags || []).map(function (t) {
+            return '<span class="repo-card__chip">' + esc(t) + '</span>';
+          }).join('');
+
+          return (
+            '<article class="ka-card ka-card--interactive repo-card" data-ka-accent="' + esc(r.accent || 'teal') + '">' +
+              '<div>' +
+                '<div class="repo-card__badges">' +
+                  '<span class="ka-tag ka-tag--accent">' + esc(r.categoryLabel) + '</span>' +
+                  '<span class="ka-tag">' + esc(r.topicCount) + ' 篇主題</span>' +
+                  statusTag +
+                '</div>' +
+                '<h3 class="repo-card__title">' + esc(r.title) + '</h3>' +
+                '<div class="repo-card__zh">' + esc(r.zhTitle) + '</div>' +
+                '<p class="repo-card__summary">' + esc(r.summary) + '</p>' +
+                '<div class="repo-card__tags">' + tagsHtml + '</div>' +
+              '</div>' +
+              '<div class="repo-card__foot">' +
+                '<div class="repo-card__actions">' +
+                  '<a class="ka-btn ka-btn--primary ka-btn--sm" href="' + esc(siteHref) + '">進入知識站 →</a>' +
+                  '<a class="ka-btn ka-btn--sm" href="' + esc(r.repoUrl) + '" target="_blank" rel="noopener noreferrer">GitHub</a>' +
+                '</div>' +
+                '<span class="repo-card__updated">更新：' + esc(r.updatedAt) + '</span>' +
+              '</div>' +
+            '</article>'
+          );
+        }).join('');
+      }
+
+      document.addEventListener('DOMContentLoaded', function () {
+        renderRecentVisits();
+        renderCategories();
+        renderCatalog();
+
+        var searchEl = document.getElementById('hub-search-input');
+        if (searchEl) {
+          searchEl.addEventListener('input', function () {
+            searchQuery = searchEl.value;
+            renderCatalog();
+          });
+        }
+
+        var clearBtn = document.getElementById('btn-clear-recent');
+        if (clearBtn) {
+          clearBtn.addEventListener('click', function () {
+            if (window.KA) window.KA.clearRecentVisits();
+            renderRecentVisits();
+          });
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

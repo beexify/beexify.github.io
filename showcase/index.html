@@ -1,0 +1,661 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" data-ka-accent="teal">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>共通元件即時展間 · Knowledge Atlas</title>
+  <meta
+    name="description"
+    content="Knowledge Atlas framework/v1 全部 20 項共通元件即時互動展間，支援 6 組領域主色與淺深色即時預覽。"
+  />
+  <script>try{var t=localStorage.getItem('ka-theme');if(t==='dark'||(!t&&matchMedia('(prefers-color-scheme:dark)').matches))document.documentElement.dataset.theme='dark';}catch(e){}</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="../framework/v1/framework.css" />
+  <style>
+    .showcase-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.85rem;
+      margin-top: 1.25rem;
+      padding: 0.9rem 1.1rem;
+      background-color: var(--ka-recessed);
+      border: 1px solid var(--ka-border);
+      border-radius: var(--ka-radius-md);
+    }
+
+    .showcase-toolbar__group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .showcase-toolbar__label {
+      font-family: var(--ka-font-mono);
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--ka-muted);
+      margin-right: 0.25rem;
+    }
+
+    .accent-swatch {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    .accent-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+
+    .showcase-block {
+      display: flex;
+      flex-direction: column;
+      gap: 1.15rem;
+    }
+
+    .showcase-code-details {
+      margin-top: 0.35rem;
+    }
+  </style>
+</head>
+<body data-ka-base=".." data-ka-page="showcase">
+  <div id="ka-header-mount"></div>
+
+  <main>
+    <section class="ka-hero">
+      <div class="ka-container">
+        <div class="ka-meta-row">
+          <span class="ka-tag ka-tag--accent">framework/v1</span>
+          <span class="ka-tag">20 項共通元件</span>
+          <span class="ka-tag">CSS Cascade Layers + 零第三方耦合</span>
+        </div>
+        <h1>共通元件即時展間（Component Showcase）</h1>
+        <div class="ka-hero__subtitle">Tier 1 共通元件庫規格、即時互動行為與可複製 HTML 範例</div>
+        <p class="ka-lead">
+          在這裡測試所有 20 項 <code>.ka-*</code> 共通元件與 <code>window.KA</code> API 的渲染及互動行為，並即時切換 6 組領域主色與淺／深色模式確認視覺對比。
+        </p>
+
+        <div class="showcase-toolbar" role="region" aria-label="展間主題即時切換控制列">
+          <div class="showcase-toolbar__group">
+            <span class="showcase-toolbar__label">領域主色</span>
+            <div class="ka-segmented" id="accent-switcher" role="group" aria-label="切換 6 組領域主色">
+              <button type="button" class="ka-segmented__btn is-active" data-accent="teal"><span class="accent-swatch"><span class="accent-dot" style="background:#1B616E"></span>teal</span></button>
+              <button type="button" class="ka-segmented__btn" data-accent="emerald"><span class="accent-swatch"><span class="accent-dot" style="background:#156B52"></span>emerald</span></button>
+              <button type="button" class="ka-segmented__btn" data-accent="blue"><span class="accent-swatch"><span class="accent-dot" style="background:#1E57A6"></span>blue</span></button>
+              <button type="button" class="ka-segmented__btn" data-accent="amber"><span class="accent-swatch"><span class="accent-dot" style="background:#9C530C"></span>amber</span></button>
+              <button type="button" class="ka-segmented__btn" data-accent="violet"><span class="accent-swatch"><span class="accent-dot" style="background:#5C43AD"></span>violet</span></button>
+              <button type="button" class="ka-segmented__btn" data-accent="rose"><span class="accent-swatch"><span class="accent-dot" style="background:#AD2D50"></span>rose</span></button>
+            </div>
+          </div>
+          <div class="showcase-toolbar__group">
+            <span class="showcase-toolbar__label">外觀模式</span>
+            <button type="button" class="ka-btn ka-btn--sm ka-btn--primary" id="showcase-theme-btn">切換深色 / 淺色</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="ka-container ka-page-layout">
+      <aside class="ka-toc" data-ka-toc aria-label="元件分類導覽">
+        <div class="ka-toc__title">元件分類目錄</div>
+        <ul class="ka-toc__list">
+          <li><a class="ka-toc__link is-active" href="#cat-shell">1. 外殼與骨架 (1–6)</a></li>
+          <li><a class="ka-toc__link" href="#cat-content">2. 內容呈現 (7–13)</a></li>
+          <li><a class="ka-toc__link" href="#cat-code">3. 程式碼面板 (14)</a></li>
+          <li><a class="ka-toc__link" href="#cat-controls">4. 互動與播放控制 (15–19)</a></li>
+          <li><a class="ka-toc__link" href="#cat-catalog">5. 目錄篩選與搜尋 (20)</a></li>
+        </ul>
+      </aside>
+
+      <div class="ka-content-col">
+        <!-- Category 1: Shell & Layout Primitives -->
+        <section id="cat-shell" class="showcase-block" aria-labelledby="heading-cat-shell">
+          <div class="ka-section-head">
+            <span class="ka-eyebrow">01 / Shell &amp; Page Skeleton (Items 1–6)</span>
+            <h2 id="heading-cat-shell">外殼導覽與頁面骨架</h2>
+            <p>涵蓋：1. 統一頂部導覽列 <code>#ka-header-mount</code>、2. 麵包屑與上下頁切換 <code>#ka-pager-mount</code>、3. 統一頁尾 <code>#ka-footer-mount</code>、4. Hero 區 <code>.ka-hero</code>、5. Sticky TOC 雙欄 <code>.ka-page-layout</code>（本頁左側即為實際範例）、6. 章節標題與響應式格線（<code>.ka-grid-2</code> / <code>.ka-grid-3</code> / <code>.ka-split</code>）。</p>
+          </div>
+
+          <div class="ka-grid-3">
+            <div class="ka-card"><strong>.ka-grid-3 欄 1</strong><p style="margin:0.4rem 0 0;color:var(--ka-ink-2);font-size:0.88rem;">桌機 3 欄、平板 2 欄、手機自動收斂為 1 欄。</p></div>
+            <div class="ka-card"><strong>.ka-grid-3 欄 2</strong><p style="margin:0.4rem 0 0;color:var(--ka-ink-2);font-size:0.88rem;">所有子元素自動設定 <code>min-width: 0</code> 防止溢位。</p></div>
+            <div class="ka-card"><strong>.ka-grid-3 欄 3</strong><p style="margin:0.4rem 0 0;color:var(--ka-ink-2);font-size:0.88rem;">搭配 <code>.ka-split</code> 可呈現左控板右舞台。</p></div>
+          </div>
+
+          <details class="ka-accordion showcase-code-details">
+            <summary>檢視 HTML 範例碼（外殼掛載點與雙欄佈局）</summary>
+            <div class="ka-accordion__body">
+              <div class="ka-code" data-ka-copy>
+                <div class="ka-code__bar"><span class="ka-code__title">shell-layout.html</span></div>
+                <div class="ka-code__body"><pre><code>&lt;div id="ka-header-mount"&gt;&lt;/div&gt;
+&lt;main&gt;
+  &lt;section class="ka-hero"&gt;&lt;div class="ka-container"&gt;...&lt;/div&gt;&lt;/section&gt;
+  &lt;div class="ka-container ka-page-layout"&gt;
+    &lt;aside class="ka-toc" data-ka-toc&gt;...&lt;/aside&gt;
+    &lt;div class="ka-content-col"&gt;...&lt;/div&gt;
+  &lt;/div&gt;
+&lt;/main&gt;
+&lt;div id="ka-pager-mount"&gt;&lt;/div&gt;
+&lt;div id="ka-footer-mount"&gt;&lt;/div&gt;</code></pre></div>
+              </div>
+            </div>
+          </details>
+        </section>
+
+        <!-- Category 2: Content Presentation -->
+        <section id="cat-content" class="showcase-block" aria-labelledby="heading-cat-content">
+          <div class="ka-section-head">
+            <span class="ka-eyebrow">02 / Content Presentation (Items 7–13)</span>
+            <h2 id="heading-cat-content">內容呈現元件</h2>
+            <p>7. 卡片與內凹面板、8. 公式橫幅、9. 五種語意提示框 Callout、10. 標籤徽章、11. KPI 指標卡網格、12. 響應式比較表、13. 折疊問答 Accordion。</p>
+          </div>
+
+          <!-- 7. Cards & Inset -->
+          <div class="ka-grid-2">
+            <div class="ka-card ka-card--interactive">
+              <h3>7. 互動表面卡片 <code>.ka-card--interactive</code></h3>
+              <p style="margin:0.4rem 0 0;color:var(--ka-ink-2);font-size:0.9rem;">滑鼠懸停時呈現主色邊框與微抬升效果。</p>
+            </div>
+            <div class="ka-inset">
+              <h3>7b. 內凹輔助面板 <code>.ka-inset</code></h3>
+              <p style="margin:0.4rem 0 0;color:var(--ka-ink-2);font-size:0.9rem;">用於控制項背景、公式說明或備註區域。</p>
+            </div>
+          </div>
+
+          <!-- 8. Formula -->
+          <div class="ka-formula">
+            <span class="ka-formula__label">核心公式 · .ka-formula</span>
+            <span>一致性保證 ＝ Outbox（At-Least-Once 不漏發）＋ Inbox（Idempotent Consumer 不重複做）</span>
+          </div>
+
+          <!-- 9. Callouts -->
+          <div class="ka-grid-2">
+            <div class="ka-callout ka-callout--info">
+              <div class="ka-callout__title">.ka-callout--info</div>
+              <p>架構脈絡與背景說明提示框。</p>
+            </div>
+            <div class="ka-callout ka-callout--tip">
+              <div class="ka-callout__title">.ka-callout--tip</div>
+              <p>第一性原理與實作最佳實踐建議。</p>
+            </div>
+            <div class="ka-callout ka-callout--ok">
+              <div class="ka-callout__title">.ka-callout--ok</div>
+              <p>預期成立的正確行為與安全邊界。</p>
+            </div>
+            <div class="ka-callout ka-callout--warn">
+              <div class="ka-callout__title">.ka-callout--warn / --danger</div>
+              <p>邊界警示與反例風險提示（另有 <code>.ka-callout--danger</code>）。</p>
+            </div>
+          </div>
+
+          <!-- 10. Tags -->
+          <div class="ka-card" style="display:flex;flex-wrap:wrap;gap:0.5rem;align-items:center;">
+            <span style="font-size:0.86rem;font-weight:600;margin-right:0.3rem;">10. 標籤 <code>.ka-tag</code>：</span>
+            <span class="ka-tag">預設標籤</span>
+            <span class="ka-tag ka-tag--accent">主色 Accent</span>
+            <span class="ka-tag ka-tag--ok">安全 / 成立</span>
+            <span class="ka-tag ka-tag--warn">邊界警示</span>
+            <span class="ka-tag ka-tag--danger">故障 / 危險</span>
+            <span class="ka-tag ka-tag--info">系統 / 佇列</span>
+          </div>
+
+          <!-- 11. Metric Grid -->
+          <div class="ka-metric-grid">
+            <div class="ka-metric">
+              <div class="ka-metric__label">11. .ka-metric</div>
+              <div class="ka-metric__value">99.99%</div>
+              <div class="ka-metric__sub">等寬對齊數字（tabular-nums）</div>
+            </div>
+            <div class="ka-metric">
+              <div class="ka-metric__label">Inbox 保留天數</div>
+              <div class="ka-metric__value">7 Days</div>
+              <div class="ka-metric__sub">涵蓋 3 天重試 + 4 天緩衝</div>
+            </div>
+            <div class="ka-metric">
+              <div class="ka-metric__label">框架依賴數</div>
+              <div class="ka-metric__value">0 Build</div>
+              <div class="ka-metric__sub">純靜態單一 CSS + JS</div>
+            </div>
+          </div>
+
+          <!-- 12. Responsive Table -->
+          <div class="ka-table-wrap">
+            <table class="ka-table">
+              <thead>
+                <tr>
+                  <th>12. 元件名稱</th>
+                  <th>適用情境</th>
+                  <th>響應式行為</th>
+                  <th>狀態</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><code>.ka-table-wrap</code> + <code>.ka-table</code></td>
+                  <td>架構選型比較、參數對照表</td>
+                  <td>行動裝置螢幕寬度不足時自動橫向捲動</td>
+                  <td><span class="ka-tag ka-tag--ok">已就緒</span></td>
+                </tr>
+                <tr>
+                  <td><code>.ka-accordion</code></td>
+                  <td>常見疑問、進階推導展開</td>
+                  <td>原生 <code>&lt;details&gt;</code> 零 JS 運作</td>
+                  <td><span class="ka-tag ka-tag--accent">零 JS</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <!-- 13. Accordion -->
+          <div>
+            <details class="ka-accordion">
+              <summary>13. 折疊問答 .ka-accordion：為什麼不使用大型外部 CSS 框架？</summary>
+              <div class="ka-accordion__body">
+                <p>因為知識網站 60% 的核心價值在於專屬互動模擬器與圖解舞台。精簡自建的 <code>framework.css</code>（搭配 CSS <code>@layer</code>）保證零建置、不污染客製模擬器樣式，且改一處即可全站同步改版。</p>
+              </div>
+            </details>
+            <details class="ka-accordion">
+              <summary>何時應該將局部元件升級為 Tier 2 共通元件？</summary>
+              <div class="ka-accordion__body">
+                <p>當一個 UI 模式具備跨兩個以上知識領域的複用價值（例如測驗題卡、時間軸或左右 Diff 對照器）時，即應升級收編進 <code>framework/v1/</code> 並補充展間範例。</p>
+              </div>
+            </details>
+          </div>
+        </section>
+
+        <!-- Category 3: Code Panel -->
+        <section id="cat-code" class="showcase-block" aria-labelledby="heading-cat-code">
+          <div class="ka-section-head">
+            <span class="ka-eyebrow">03 / Code Panel + Auto Copy (Item 14)</span>
+            <h2 id="heading-cat-code">程式碼面板與自動複製按鈕</h2>
+            <p>只要在 <code>.ka-code</code> 加上 <code>data-ka-copy</code> 屬性，<code>ka.js</code> 就會自動注入並綁定「複製程式碼」按鈕（保留與 <code>.tok-*</code> 語法色票及 Highlight.js 的相容性）。</p>
+          </div>
+
+          <div class="ka-code" data-ka-copy>
+            <div class="ka-code__bar">
+              <span class="ka-code__title">14. .ka-code[data-ka-copy] — 自動注入複製按鈕範例</span>
+            </div>
+            <div class="ka-code__body">
+<pre><code><span class="tok-cmt">// 讀取目前主題與領域主色的標準作法</span>
+<span class="tok-kw">const</span> palette = window.KA.<span class="tok-fn">getPalette</span>();
+window.<span class="tok-fn">addEventListener</span>(<span class="tok-str">'ka:themechange'</span>, (e) =&gt; {
+  <span class="tok-fn">redrawCanvas</span>(e.detail.palette);
+});</code></pre>
+            </div>
+          </div>
+        </section>
+
+        <!-- Category 4: Interactive Controls & Stage -->
+        <section id="cat-controls" class="showcase-block" aria-labelledby="heading-cat-controls">
+          <div class="ka-section-head">
+            <span class="ka-eyebrow">04 / Interactive Controls &amp; Stage (Items 15–19)</span>
+            <h2 id="heading-cat-controls">互動控制、播放列與動畫舞台</h2>
+            <p>15. 按鈕與分段切換器、16. 宣告式分頁與情境選擇卡、17. 滑桿控制組、18. 播放控制列 API <code>KA.createPlaybackController</code>、19. 互動舞台＋圖例＋HiDPI Canvas＋敘事卡＋日誌面板。</p>
+          </div>
+
+          <!-- 15. Buttons & Segmented -->
+          <div class="ka-card" style="display:flex;flex-direction:column;gap:0.9rem;">
+            <div style="display:flex;flex-wrap:wrap;gap:0.5rem;align-items:center;">
+              <strong style="font-size:0.86rem;margin-right:0.25rem;">15a. 按鈕：</strong>
+              <button type="button" class="ka-btn ka-btn--primary">Primary</button>
+              <button type="button" class="ka-btn">Default</button>
+              <button type="button" class="ka-btn ka-btn--ok">OK</button>
+              <button type="button" class="ka-btn ka-btn--warn">Warn</button>
+              <button type="button" class="ka-btn ka-btn--danger">Danger</button>
+              <button type="button" class="ka-btn ka-btn--ghost ka-btn--sm">Ghost SM</button>
+            </div>
+            <div style="display:flex;flex-wrap:wrap;gap:0.65rem;align-items:center;">
+              <strong style="font-size:0.86rem;">15b. 分段切換器：</strong>
+              <div class="ka-segmented" id="demo-segmented">
+                <button type="button" class="ka-segmented__btn is-active" data-seg="tw">台股（紅漲綠跌）</button>
+                <button type="button" class="ka-segmented__btn" data-seg="us">美股（綠漲紅跌）</button>
+              </div>
+              <span class="ka-tag" id="demo-segmented-status">目前：tw</span>
+            </div>
+          </div>
+
+          <!-- 16. Declarative Tabs & Scenario Cards -->
+          <div class="ka-card">
+            <h3 style="margin-bottom:0.75rem;">16. 宣告式分頁 <code>data-ka-tabs</code> 與情境選擇卡</h3>
+            <div class="ka-tabs" data-ka-tabs role="tablist">
+              <button type="button" class="ka-tab is-active" data-ka-tab="tab-a" aria-controls="panel-tab-a" role="tab">分頁一：情境選擇卡</button>
+              <button type="button" class="ka-tab" data-ka-tab="tab-b" aria-controls="panel-tab-b" role="tab">分頁二：程式碼範例</button>
+            </div>
+            <div id="panel-tab-a">
+              <div class="ka-scenario-tabs" id="demo-scenario-tabs">
+                <button type="button" class="ka-scenario-tab is-active" data-demo-sc="0">
+                  <span class="ka-scenario-tab__type ka-scenario-tab__type--good">✅ 正確範例</span>
+                  <span class="ka-scenario-tab__name">標準 4 步動畫演示</span>
+                </button>
+                <button type="button" class="ka-scenario-tab" data-demo-sc="1">
+                  <span class="ka-scenario-tab__type ka-scenario-tab__type--warn">⚡ 故障模擬</span>
+                  <span class="ka-scenario-tab__name">中間節點重試流程</span>
+                </button>
+                <button type="button" class="ka-scenario-tab" data-demo-sc="2">
+                  <span class="ka-scenario-tab__type ka-scenario-tab__type--bad">❌ 反例警示</span>
+                  <span class="ka-scenario-tab__name">缺少防線造成狀態衝突</span>
+                </button>
+              </div>
+            </div>
+            <div id="panel-tab-b" hidden>
+              <div class="ka-code" data-ka-copy>
+                <div class="ka-code__bar"><span class="ka-code__title">declarative-tabs.html</span></div>
+                <div class="ka-code__body"><pre><code>&lt;div class="ka-tabs" data-ka-tabs role="tablist"&gt;
+  &lt;button class="ka-tab is-active" data-ka-tab="a" aria-controls="panel-a"&gt;Tab A&lt;/button&gt;
+  &lt;button class="ka-tab" data-ka-tab="b" aria-controls="panel-b"&gt;Tab B&lt;/button&gt;
+&lt;/div&gt;
+&lt;div id="panel-a"&gt;Panel A&lt;/div&gt;
+&lt;div id="panel-b" hidden&gt;Panel B&lt;/div&gt;</code></pre></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 17, 18, 19. Split (Slider + Playback + HiDPI Canvas Stage + Narrative + Log) -->
+          <div class="ka-card">
+            <h3 style="margin-bottom:0.85rem;">17–19. 參數滑桿、播放控制列與 HiDPI Canvas 互動舞台</h3>
+            <div class="ka-split">
+              <div class="ka-inset" style="display:flex;flex-direction:column;gap:1rem;">
+                <div class="ka-control-group">
+                  <div class="ka-control-head">
+                    <label for="demo-freq-range">17. 波動頻率參數（.ka-range）</label>
+                    <span class="ka-control-val" id="demo-freq-val">2.0 Hz</span>
+                  </div>
+                  <input type="range" class="ka-range" id="demo-freq-range" min="1" max="5" step="0.5" value="2" />
+                </div>
+                <div class="ka-log" id="demo-stage-log" aria-live="polite">
+                  [init] 已啟動 KA.createPlaybackController() 與 HiDPI Canvas
+                </div>
+              </div>
+
+              <div>
+                <!-- 18. Auto-built Playback Bar -->
+                <div id="demo-playback-bar"></div>
+
+                <!-- 19. Stage + Legend + Canvas + Narrative -->
+                <div class="ka-stage">
+                  <div class="ka-legend">
+                    <span class="ka-legend__item"><span class="ka-legend__swatch" style="background:var(--ka-accent)"></span>訊號波型</span>
+                    <span class="ka-legend__item"><span class="ka-legend__swatch" style="background:var(--ka-ok)"></span>安全節點</span>
+                    <span class="ka-legend__item"><span class="ka-legend__swatch" style="background:var(--ka-warn)"></span>當前取樣步進</span>
+                  </div>
+                  <div class="ka-canvas-wrap">
+                    <canvas id="demo-canvas" height="190"></canvas>
+                  </div>
+                  <div class="ka-narrative" id="demo-narrative">
+                    <div class="ka-narrative__head">
+                      <div class="ka-narrative__title-wrap">
+                        <span class="ka-narrative__step" id="demo-nar-step">STEP 1 / 4</span>
+                        <span class="ka-narrative__title" id="demo-nar-title">步驟標題</span>
+                      </div>
+                      <span class="ka-tag ka-tag--accent" id="demo-nar-badge">模擬中</span>
+                    </div>
+                    <p class="ka-narrative__desc" id="demo-nar-desc">透過 <code>KA.getPalette()</code> 讀取目前主題色票並自動重繪 Canvas。</p>
+                    <div class="ka-narrative__impact" id="demo-nar-impact">提示：切換上方領域主色或深淺色，Canvas 色彩會即時跟著變色。</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Category 5: Catalog Filter & Search -->
+        <section id="cat-catalog" class="showcase-block" aria-labelledby="heading-cat-catalog">
+          <div class="ka-section-head">
+            <span class="ka-eyebrow">05 / Catalog Filter &amp; Search (Item 20)</span>
+            <h2 id="heading-cat-catalog">目錄分類篩選與搜尋列</h2>
+            <p>20. <code>.ka-filter-bar</code>、<code>.ka-filter-pill</code> 與 <code>.ka-search</code>，供中央知識首頁與各 Repo 目錄頁共用。</p>
+          </div>
+
+          <div class="ka-card">
+            <div class="ka-filter-bar" style="margin-bottom:0.75rem;">
+              <div class="ka-filter-pills" id="demo-filter-pills">
+                <button type="button" class="ka-filter-pill is-active" data-demo-cat="all">全部項目</button>
+                <button type="button" class="ka-filter-pill" data-demo-cat="ui">UI 元件</button>
+                <button type="button" class="ka-filter-pill" data-demo-cat="api">JS API</button>
+              </div>
+              <div class="ka-search">
+                <div class="ka-search__wrap">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <circle cx="11" cy="11" r="8"></circle>
+                    <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                  </svg>
+                  <input type="search" class="ka-search__input" id="demo-search-input" placeholder="試著輸入搜尋關鍵字..." aria-label="展間搜尋測試" />
+                </div>
+                <span class="ka-count" id="demo-filter-count">顯示 4 / 4</span>
+              </div>
+            </div>
+            <div id="demo-filter-result" class="ka-inset" style="font-size:0.88rem;color:var(--ka-ink-2);"></div>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <div id="ka-pager-mount"></div>
+  <div id="ka-footer-mount"></div>
+
+  <script>
+    window.KA_SITE = {
+      id: 'knowledge-atlas',
+      isHub: true,
+      title: 'Knowledge Atlas',
+      zhTitle: '個人知識圖譜',
+      accent: 'teal',
+      repoUrl: 'https://github.com/beexify/beexify.github.io',
+      showPager: true,
+      pages: [
+        { id: 'home', title: '知識總覽', shortTitle: '知識總覽', path: 'index.html' },
+        { id: 'showcase', title: '共通元件展間', shortTitle: '元件展間', path: 'showcase/index.html' }
+      ]
+    };
+  </script>
+  <script src="../framework/v1/registry.js"></script>
+  <script src="../framework/v1/ka.js"></script>
+  <script>
+    (function () {
+      var freq = 2;
+      var currentStep = 0;
+      var playbackCtrl = null;
+      var STEP_TEXTS = [
+        { title: '初始化節點狀態', desc: '建立本地 Transaction 並準備發送事件封包。', impact: '👉 步進 1：等待上游寫入確認。', tone: 'accent' },
+        { title: '事件落盤並觸發轉發', desc: 'Outbox Relay 領取待處理事件，推入非同步佇列。', impact: '👉 步進 2：確保 At-Least-Once 送達。', tone: 'ok' },
+        { title: '遭遇瞬斷重送檢測', desc: '重複訊息抵達下游，由 Inbox UNIQUE 鍵攔截並安全 ACK。', impact: '⚡ 步進 3：重複副作用已歸零。', tone: 'warn' },
+        { title: '完成端到端一致性閉環', desc: '系統回到穩定狀態，可檢視調色盤對淺深色的自動適配。', impact: '✅ 步進 4：展示流程結束。', tone: 'ok' }
+      ];
+
+      function drawDemoCanvas() {
+        var canvas = document.getElementById('demo-canvas');
+        if (!canvas || !window.KA) return;
+        var setup = window.KA.setupHiDPICanvas(canvas, 190);
+        if (!setup || !setup.ctx) return;
+        var ctx = setup.ctx;
+        var w = setup.width;
+        var h = setup.height;
+        var pal = window.KA.getPalette();
+
+        ctx.clearRect(0, 0, w, h);
+        ctx.fillStyle = pal.surface;
+        ctx.fillRect(0, 0, w, h);
+
+        // Subtle grid lines
+        ctx.strokeStyle = pal.border;
+        ctx.lineWidth = 1;
+        for (var gy = 35; gy < h; gy += 40) {
+          ctx.beginPath();
+          ctx.moveTo(0, gy);
+          ctx.lineTo(w, gy);
+          ctx.stroke();
+        }
+
+        // Sine wave using accent color
+        ctx.strokeStyle = pal.accent;
+        ctx.lineWidth = 2.5;
+        ctx.beginPath();
+        for (var x = 16; x <= w - 16; x += 4) {
+          var t = (x - 16) / (w - 32);
+          var y = h / 2 + Math.sin(t * Math.PI * 2 * freq + currentStep * 0.9) * (h * 0.28);
+          if (x === 16) ctx.moveTo(x, y);
+          else ctx.lineTo(x, y);
+        }
+        ctx.stroke();
+
+        // 4 step markers
+        for (var i = 0; i < 4; i++) {
+          var mt = (i + 0.5) / 4;
+          var mx = 16 + mt * (w - 32);
+          var my = h / 2 + Math.sin(mt * Math.PI * 2 * freq + currentStep * 0.9) * (h * 0.28);
+          ctx.beginPath();
+          ctx.arc(mx, my, i === currentStep ? 8 : 5, 0, Math.PI * 2);
+          ctx.fillStyle = i === currentStep ? pal.warn : pal.ok;
+          ctx.fill();
+          ctx.strokeStyle = pal.surface;
+          ctx.lineWidth = 2;
+          ctx.stroke();
+        }
+      }
+
+      function logMessage(msg) {
+        var el = document.getElementById('demo-stage-log');
+        if (!el) return;
+        var line = document.createElement('div');
+        line.textContent = msg;
+        el.appendChild(line);
+        el.scrollTop = el.scrollHeight;
+      }
+
+      document.addEventListener('DOMContentLoaded', function () {
+        // Accent Switcher
+        var accentBtns = document.querySelectorAll('#accent-switcher [data-accent]');
+        accentBtns.forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            var accent = btn.dataset.accent;
+            if (window.KA) window.KA.setAccent(accent);
+            accentBtns.forEach(function (b) {
+              b.classList.toggle('is-active', b === btn);
+            });
+            drawDemoCanvas();
+            logMessage('[accent] 已切換為 ' + accent);
+          });
+        });
+
+        // Theme Toggle inside Showcase Toolbar
+        var themeBtn = document.getElementById('showcase-theme-btn');
+        if (themeBtn) {
+          themeBtn.addEventListener('click', function () {
+            if (window.KA) window.KA.toggleTheme();
+          });
+        }
+
+        window.addEventListener('ka:themechange', function (e) {
+          drawDemoCanvas();
+          logMessage('[theme] 已切換為 ' + e.detail.theme);
+        });
+
+        window.addEventListener('resize', drawDemoCanvas);
+
+        // Segmented Control Demo
+        var segBtns = document.querySelectorAll('#demo-segmented [data-seg]');
+        segBtns.forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            segBtns.forEach(function (b) { b.classList.toggle('is-active', b === btn); });
+            document.getElementById('demo-segmented-status').textContent = '目前：' + btn.dataset.seg;
+          });
+        });
+
+        // Scenario Cards Demo
+        var scBtns = document.querySelectorAll('#demo-scenario-tabs [data-demo-sc]');
+        scBtns.forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            scBtns.forEach(function (b) { b.classList.toggle('is-active', b === btn); });
+            if (playbackCtrl) playbackCtrl.goTo(parseInt(btn.dataset.demoSc, 10), 'scenario');
+          });
+        });
+
+        // Range Slider Demo
+        var rangeEl = document.getElementById('demo-freq-range');
+        var rangeVal = document.getElementById('demo-freq-val');
+        if (rangeEl) {
+          rangeEl.addEventListener('input', function () {
+            freq = parseFloat(rangeEl.value);
+            if (rangeVal) rangeVal.textContent = freq.toFixed(1) + ' Hz';
+            drawDemoCanvas();
+          });
+        }
+
+        // Playback Controller Demo
+        if (window.KA) {
+          playbackCtrl = window.KA.createPlaybackController({
+            container: '#demo-playback-bar',
+            stepCount: 4,
+            intervalMs: 1800,
+            onStep: function (idx, meta) {
+              currentStep = idx;
+              var info = STEP_TEXTS[idx] || STEP_TEXTS[0];
+              document.getElementById('demo-nar-step').textContent = 'STEP ' + (idx + 1) + ' / 4';
+              document.getElementById('demo-nar-title').textContent = info.title;
+              document.getElementById('demo-nar-desc').textContent = info.desc;
+              document.getElementById('demo-nar-impact').textContent = info.impact;
+              var badge = document.getElementById('demo-nar-badge');
+              badge.className = 'ka-tag ka-tag--' + info.tone;
+              badge.textContent = meta.isPlaying ? '自動播放中' : '手動檢視';
+              var nar = document.getElementById('demo-narrative');
+              nar.className = 'ka-narrative ka-narrative--' + info.tone;
+              drawDemoCanvas();
+            }
+          });
+        }
+
+        // Filter & Search Demo
+        var DEMO_ITEMS = [
+          { name: 'ka-card & ka-callout', cat: 'ui' },
+          { name: 'ka-playback & createPlaybackController', cat: 'api' },
+          { name: 'ka-code[data-ka-copy]', cat: 'ui' },
+          { name: 'KA.setupHiDPICanvas & KA.getPalette', cat: 'api' }
+        ];
+        var demoCat = 'all';
+        var demoQuery = '';
+
+        function renderDemoFilter() {
+          var list = DEMO_ITEMS.filter(function (it) {
+            var catOk = demoCat === 'all' || it.cat === demoCat;
+            var qOk = !demoQuery || it.name.toLowerCase().indexOf(demoQuery.toLowerCase()) !== -1;
+            return catOk && qOk;
+          });
+          document.getElementById('demo-filter-count').textContent = '顯示 ' + list.length + ' / ' + DEMO_ITEMS.length;
+          document.getElementById('demo-filter-result').innerHTML = list.length
+            ? list.map(function (it) { return '<code>' + it.name + '</code>'; }).join(' · ')
+            : '無符合條件的展示項目';
+        }
+
+        document.querySelectorAll('#demo-filter-pills [data-demo-cat]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            demoCat = btn.dataset.demoCat;
+            document.querySelectorAll('#demo-filter-pills [data-demo-cat]').forEach(function (b) {
+              b.classList.toggle('is-active', b === btn);
+            });
+            renderDemoFilter();
+          });
+        });
+
+        document.getElementById('demo-search-input').addEventListener('input', function (e) {
+          demoQuery = e.target.value;
+          renderDemoFilter();
+        });
+
+        renderDemoFilter();
+      });
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" data-ka-accent="teal">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>New Knowledge Guide · 互動知識圖解</title>
+  <meta name="description" content="以互動模擬與第一性原理打造的靜態互動知識庫。" />
+  <script>try{var t=localStorage.getItem('ka-theme');if(t==='dark'||(!t&&matchMedia('(prefers-color-scheme:dark)').matches))document.documentElement.dataset.theme='dark';}catch(e){}</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="https://beexify.github.io/framework/v1/framework.css" />
+</head>
+<body data-ka-base="." data-ka-page="home">
+  <div id="ka-header-mount"></div>
+
+  <main>
+    <section class="ka-hero">
+      <div class="ka-container ka-hero__grid">
+        <div>
+          <span class="ka-eyebrow">Knowledge Atlas · Member Repository</span>
+          <h1>New Knowledge Guide</h1>
+          <div class="ka-hero__subtitle">互動知識圖解手冊</div>
+          <p class="ka-lead">
+            在此說明本知識庫涵蓋的核心問題、互動實驗特色與學習路徑。
+          </p>
+        </div>
+        <aside class="ka-hero__stats">
+          <div class="ka-hero__stat-row">
+            <span>架構版本</span>
+            <span class="ka-hero__stat-val">framework/v1</span>
+          </div>
+          <div class="ka-hero__stat-row">
+            <span>部署形式</span>
+            <span class="ka-hero__stat-val">Static / GitHub Pages</span>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="ka-container" style="padding-top:2.25rem;">
+      <div class="ka-section-head">
+        <h2>主題目錄</h2>
+        <p>由 <code>site.config.js</code> 定義的互動知識單元。</p>
+      </div>
+      <div class="ka-grid-2">
+        <article class="ka-card ka-card--interactive">
+          <div class="ka-meta-row">
+            <span class="ka-tag ka-tag--accent">第 1 課</span>
+            <span class="ka-tag">互動圖解</span>
+          </div>
+          <h3 style="margin-bottom:0.4rem;">示範主題</h3>
+          <p style="color:var(--ka-ink-2);font-size:0.93rem;">
+            套用 Sticky TOC、Callout、公式橫幅與播放控制列的標準範例頁。
+          </p>
+          <a class="ka-btn ka-btn--primary ka-btn--sm" href="./topics/_template/index.html">進入主題 →</a>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <div id="ka-pager-mount"></div>
+  <div id="ka-footer-mount"></div>
+
+  <script src="./site.config.js"></script>
+  <script src="https://beexify.github.io/framework/v1/registry.js"></script>
+  <script src="https://beexify.github.io/framework/v1/ka.js"></script>
+</body>
+</html>

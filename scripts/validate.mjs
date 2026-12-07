@@ -1,0 +1,225 @@
+#!/usr/bin/env node
+/**
+ * Knowledge Atlas — Zero-Dependency Static Consistency Validator
+ * Checks registry.js schema, framework.css @layer & zero-@import,
+ * JS syntax across repos, starter template integrity, and migration state.
+ */
+import fs from 'node:fs';
+import path from 'node:path';
+import vm from 'node:vm';
+import { execFileSync } from 'node:child_process';
+import { fileURLToPath } from 'node:url';
+
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
+const ROOT = path.resolve(__dirname, '..');
+const DESIGN_PATTERNS_ROOT = path.resolve(ROOT, '..', 'design-patterns-guide');
+
+const VALID_ACCENTS = new Set(['teal', 'emerald', 'blue', 'amber', 'violet', 'rose']);
+
+let passed = 0;
+let failed = 0;
+
+function pass(label, detail = '') {
+  passed += 1;
+  console.log(`PASS  ${label}${detail ? ` — ${detail}` : ''}`);
+}
+
+function fail(label, detail = '') {
+  failed += 1;
+  console.error(`FAIL  ${label}${detail ? ` — ${detail}` : ''}`);
+}
+
+function assertValidHttpsUrl(value, context) {
+  try {
+    const u = new URL(value);
+    if (u.protocol !== 'https:' && u.protocol !== 'http:') {
+      throw new Error(`Invalid protocol ${u.protocol}`);
+    }
+  } catch (err) {
+    throw new Error(`${context}: invalid URL "${value}" (${err.message})`);
+  }
+}
+
+function collectJsFiles(dir, results = []) {
+  if (!fs.existsSync(dir)) return results;
+  for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+    if (entry.name === '.git' || entry.name === 'node_modules') continue;
+    const full = path.join(dir, entry.name);
+    if (entry.isDirectory()) {
+      collectJsFiles(full, results);
+    } else if (entry.isFile() && (entry.name.endsWith('.js') || entry.name.endsWith('.mjs'))) {
+      results.push(full);
+    }
+  }
+  return results;
+}
+
+// 1. Validate registry.js via node:vm
+try {
+  const regPath = path.join(ROOT, 'framework', 'v1', 'registry.js');
+  const code = fs.readFileSync(regPath, 'utf8');
+  const sandbox = { window: {} };
+  vm.runInNewContext(code, sandbox, { filename: 'registry.js' });
+
+  const reg = sandbox.window.KA_REGISTRY;
+  if (!reg || typeof reg !== 'object') {
+    throw new Error('window.KA_REGISTRY is missing');
+  }
+  if (!reg.version) throw new Error('registry.version is required');
+
+  const hub = reg.hub;
+  if (!hub) throw new Error('registry.hub is required');
+  for (const key of ['title', 'zhTitle', 'tagline', 'url', 'showcaseUrl', 'repoUrl']) {
+    if (!hub[key] || typeof hub[key] !== 'string') {
+      throw new Error(`hub.${key} is missing`);
+    }
+  }
+  assertValidHttpsUrl(hub.url, 'hub.url');
+  assertValidHttpsUrl(hub.showcaseUrl, 'hub.showcaseUrl');
+  assertValidHttpsUrl(hub.repoUrl, 'hub.repoUrl');
+
+  if (!Array.isArray(reg.categories) || reg.categories.length === 0) {
+    throw new Error('registry.categories must be a non-empty array');
+  }
+  const catIds = new Set();
+  for (const cat of reg.categories) {
+    if (!cat.id || !cat.label) throw new Error('Every category requires id and label');
+    catIds.add(cat.id);
+  }
+
+  if (!Array.isArray(reg.repos) || reg.repos.length === 0) {
+    throw new Error('registry.repos must be a non-empty array');
+  }
+
+  const repoIds = new Set();
+  const requiredFields = [
+    'id',
+    'title',
+    'zhTitle',
+    'category',
+    'categoryLabel',
+    'accent',
+    'url',
+    'repoUrl',
+    'frameworkIntegrated',
+    'summary',
+    'tags',
+    'topicCount',
+    'updatedAt'
+  ];
+
+  for (const r of reg.repos) {
+    for (const field of requiredFields) {
+      if (r[field] === undefined || r[field] === null || r[field] === '') {
+        throw new Error(`Repo "${r.id || 'unknown'}" missing required field "${field}"`);
+      }
+    }
+    if (repoIds.has(r.id)) throw new Error(`Duplicate repo id "${r.id}"`);
+    repoIds.add(r.id);
+
+    if (!VALID_ACCENTS.has(r.accent)) {
+      throw new Error(`Repo "${r.id}" has invalid accent "${r.accent}"`);
+    }
+    if (!catIds.has(r.category) || r.category === 'all') {
+      throw new Error(`Repo "${r.id}" category "${r.category}" not found in categories`);
+    }
+    if (typeof r.frameworkIntegrated !== 'boolean') {
+      throw new Error(`Repo "${r.id}" frameworkIntegrated must be boolean`);
+    }
+    if (!Array.isArray(r.tags) || r.tags.length === 0) {
+      throw new Error(`Repo "${r.id}" tags must be a non-empty array`);
+    }
+    if (typeof r.topicCount !== 'number' || r.topicCount < 0) {
+      throw new Error(`Repo "${r.id}" topicCount must be a non-negative number`);
+    }
+    assertValidHttpsUrl(r.url, `repos[${r.id}].url`);
+    assertValidHttpsUrl(r.repoUrl, `repos[${r.id}].repoUrl`);
+  }
+
+  pass('registry.js schema', `${reg.repos.length} repos, ${reg.categories.length} categories`);
+} catch (err) {
+  fail('registry.js schema', err.message);
+}
+
+// 2. Validate framework.css (@layer & zero @import)
+try {
+  const cssPath = path.join(ROOT, 'framework', 'v1', 'framework.css');
+  const css = fs.readFileSync(cssPath, 'utf8');
+  if (!css.includes('@layer ka.reset, ka.tokens, ka.base, ka.shell, ka.components;')) {
+    throw new Error('Missing @layer declaration order');
+  }
+  if (/^\s*@import\b/m.test(css)) {
+    throw new Error('framework.css must not use @import statements');
+  }
+  for (const accent of VALID_ACCENTS) {
+    if (!css.includes(`[data-ka-accent="${accent}"]`)) {
+      throw new Error(`Missing accent token block for "${accent}"`);
+    }
+  }
+  pass('framework.css structure', `${css.split('\n').length} lines, @layer enabled, 0 @import`);
+} catch (err) {
+  fail('framework.css structure', err.message);
+}
+
+// 3. Syntax check all JS/MJS files via node --check
+const jsFiles = collectJsFiles(ROOT);
+if (fs.existsSync(DESIGN_PATTERNS_ROOT)) {
+  jsFiles.push(...collectJsFiles(DESIGN_PATTERNS_ROOT));
+}
+
+for (const file of jsFiles) {
+  const rel = path.relative(path.resolve(ROOT, '..'), file);
+  try {
+    execFileSync(process.execPath, ['--check', file], { stdio: 'pipe' });
+    pass(`js syntax (${rel})`);
+  } catch (err) {
+    fail(`js syntax (${rel})`, err.stderr ? err.stderr.toString().trim() : err.message);
+  }
+}
+
+// 4. Starter template integrity
+const starterFiles = [
+  '.nojekyll',
+  'AGENTS.md',
+  'README.md',
+  'site.config.js',
+  'index.html',
+  path.join('topics', '_template', 'index.html')
+];
+for (const rel of starterFiles) {
+  const full = path.join(ROOT, 'templates', 'repo-starter', rel);
+  if (fs.existsSync(full)) {
+    pass(`starter template (${rel})`);
+  } else {
+    fail(`starter template (${rel})`, 'missing file');
+  }
+}
+
+// 5. Design Patterns Guide migration check (when present)
+if (fs.existsSync(DESIGN_PATTERNS_ROOT)) {
+  const dpMigrated = fs.existsSync(path.join(DESIGN_PATTERNS_ROOT, 'site.config.js'));
+  if (dpMigrated) {
+    for (const reqFile of ['.nojekyll', 'AGENTS.md', 'site.config.js']) {
+      if (fs.existsSync(path.join(DESIGN_PATTERNS_ROOT, reqFile))) {
+        pass(`design-patterns-guide (${reqFile})`);
+      } else {
+        fail(`design-patterns-guide (${reqFile})`, 'missing required file');
+      }
+    }
+    for (const legacyFile of [path.join('shared', 'theme.css'), path.join('shared', 'layout.js')]) {
+      if (!fs.existsSync(path.join(DESIGN_PATTERNS_ROOT, legacyFile))) {
+        pass(`design-patterns-guide legacy removed (${legacyFile})`);
+      } else {
+        fail(`design-patterns-guide legacy removed (${legacyFile})`, 'old shared file still exists');
+      }
+    }
+  } else {
+    console.log('INFO  design-patterns-guide not yet migrated; skipping migration assertions.');
+  }
+}
+
+console.log(`\nSummary: ${passed} passed, ${failed} failed.`);
+if (failed > 0) {
+  process.exit(1);
+}

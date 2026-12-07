@@ -1,0 +1,71 @@
+/**
+ * Knowledge Atlas — Central Knowledge Repository Registry
+ * Single source of truth for the hub catalog, cross-repo switcher, and validation.
+ */
+window.KA_REGISTRY = {
+  version: '1.0.0',
+  hub: {
+    title: 'Knowledge Atlas',
+    zhTitle: '個人知識圖譜',
+    tagline: '以互動動畫、故障模擬與第一性原理打造的個人靜態知識庫',
+    url: 'https://beexify.github.io/',
+    showcaseUrl: 'https://beexify.github.io/showcase/',
+    repoUrl: 'https://github.com/beexify/beexify.github.io'
+  },
+  categories: [
+    { id: 'all', label: '全部知識' },
+    { id: 'architecture', label: '軟體架構與設計模式' },
+    { id: 'infrastructure', label: '雲端與基礎設施' },
+    { id: 'finance', label: '投資與金融市場' }
+  ],
+  repos: [
+    {
+      id: 'design-patterns-guide',
+      title: 'Design Patterns Atlas',
+      zhTitle: '軟體設計模式互動圖解',
+      category: 'architecture',
+      categoryLabel: '軟體架構與設計模式',
+      accent: 'teal',
+      url: 'https://beexify.github.io/design-patterns-guide/',
+      repoUrl: 'https://github.com/beexify/design-patterns-guide',
+      frameworkIntegrated: true,
+      summary:
+        '以互動動畫、故障注入模擬與適用邊界分析拆解分散式交易與後端架構模式（收錄 Transactional Outbox & Inbox 等）。',
+      tags: ['Outbox & Inbox', 'Distributed Systems', '.NET', 'Idempotency'],
+      topicCount: 1,
+      updatedAt: '2026-12-07'
+    },
+    {
+      id: 'investment-guide',
+      title: 'Investment Research Lab',
+      zhTitle: '投資工具互動研究室',
+      category: 'finance',
+      categoryLabel: '投資與金融市場',
+      accent: 'emerald',
+      url: 'https://beexify.github.io/investment-guide/',
+      repoUrl: 'https://github.com/beexify/investment-guide',
+      frameworkIntegrated: false,
+      summary:
+        '涵蓋股票、債券、期貨、選擇權與跨商品總經沙盒的互動視覺化金融研究指南。',
+      tags: ['Stocks', 'Bonds', 'Futures', 'Options', 'Macro'],
+      topicCount: 5,
+      updatedAt: '2026-12-05'
+    },
+    {
+      id: 'k8s-deployment-demo',
+      title: 'Kubernetes Interactive Guide',
+      zhTitle: 'Kubernetes 從無到有佈署圖解',
+      category: 'infrastructure',
+      categoryLabel: '雲端與基礎設施',
+      accent: 'blue',
+      url: 'https://beexify.github.io/k8s-deployment-demo/',
+      repoUrl: 'https://github.com/beexify/k8s-deployment-demo',
+      frameworkIntegrated: false,
+      summary:
+        '從叢集架構、Pod、Probe、RollingUpdate、Service、Gateway API 到 HPA 自動擴縮的 7 課互動教學。',
+      tags: ['Kubernetes', 'Deployment', 'Gateway API', 'HPA'],
+      topicCount: 7,
+      updatedAt: '2026-12-04'
+    }
+  ]
+};
