@@ -6,7 +6,7 @@
   <title>Knowledge Atlas · 個人互動知識圖譜</title>
   <meta
     name="description"
-    content="Knowledge Atlas：以互動動畫、故障模擬與第一性原理打造的個人靜態知識庫入口與統一前端框架。"
+    content="Knowledge Atlas：收錄軟體架構、雲端基礎設施與金融研究等互動圖解與故障模擬的個人知識圖譜入口。"
   />
   <script>try{var t=localStorage.getItem('ka-theme');if(t==='dark'||(!t&&matchMedia('(prefers-color-scheme:dark)').matches))document.documentElement.dataset.theme='dark';}catch(e){}</script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -139,20 +139,6 @@
       color: var(--ka-muted);
     }
 
-    .guide-steps {
-      margin: 0;
-      padding-left: 1.25rem;
-      color: var(--ka-ink-2);
-    }
-
-    .guide-steps li {
-      margin-bottom: 0.75rem;
-    }
-
-    .guide-steps strong {
-      color: var(--ka-ink);
-    }
-
     @media (max-width: 520px) {
       .repo-grid {
         grid-template-columns: minmax(0, 1fr);
@@ -169,11 +155,10 @@
         <span class="ka-eyebrow">Personal Interactive Knowledge System</span>
         <h1>Knowledge Atlas · 個人知識圖譜</h1>
         <p class="ka-lead">
-          收錄軟體架構、雲端基礎設施與金融研究等個人互動圖解專案。所有知識庫皆採純靜態零建置架構，於 <code>beexify.github.io</code> 同源運行，跨站共享深淺色模式、最近學習記憶與一致的互動圖解體驗。
+          收錄軟體架構、雲端基礎設施與金融研究等互動圖解與故障模擬主題，跨知識庫自動記住最近閱讀進度，並支援一致的深淺色閱讀體驗。
         </p>
         <div class="ka-hero__actions">
           <a class="ka-btn ka-btn--primary" href="#catalog-section">瀏覽知識庫目錄 →</a>
-          <a class="ka-btn" href="./showcase/index.html">檢視 20 項共通元件展間</a>
         </div>
       </div>
     </section>
@@ -220,45 +205,6 @@
       </div>
 
       <div class="repo-grid" id="hub-repo-grid"></div>
-    </section>
-
-    <!-- Showcase & Quick Starter Guide -->
-    <section class="ka-container hub-section" aria-labelledby="infra-heading">
-      <div class="ka-grid-2">
-        <article class="ka-card" style="display:flex;flex-direction:column;justify-content:space-between;gap:1.1rem;">
-          <div>
-            <span class="ka-eyebrow">Component Gallery</span>
-            <h2 id="infra-heading" style="margin-bottom:0.45rem;">共通元件即時展間（20 項元件）</h2>
-            <p style="color:var(--ka-ink-2);">
-              完整收錄外殼、Hero、Sticky TOC、公式橫幅、Callout、KPI 指標卡、響應式表格、折疊問答、程式碼複製面板、分段切換器、宣告式分頁、滑桿、動畫播放控制列與 HiDPI Canvas 調色盤，支援即時切換 6 組領域主色與淺／深色。
-            </p>
-          </div>
-          <div>
-            <a class="ka-btn ka-btn--primary" href="./showcase/index.html">開啟元件展間 →</a>
-          </div>
-        </article>
-
-        <article class="ka-card">
-          <span class="ka-eyebrow">Quick Onboarding</span>
-          <h2 style="margin-bottom:0.45rem;">3 步建立新知識 Repo</h2>
-          <ol class="guide-steps">
-            <li><strong>複製起手式範本：</strong>取用 <code>templates/repo-starter/</code>（內含 <code>.nojekyll</code>、<code>AGENTS.md</code> 與 <code>site.config.js</code>）。</li>
-            <li><strong>套用三層元件規範：</strong>優先使用 <code>.ka-*</code> 共通元件與 <code>--ka-*</code> 變數，保持與總站一致體驗。</li>
-            <li><strong>登錄中央註冊表：</strong>於 <code>framework/v1/registry.js</code> 新增一筆 Repo 資料，首頁與全站導覽即刻同步。</li>
-          </ol>
-          <div class="ka-code" data-ka-copy>
-            <div class="ka-code__bar">
-              <span class="ka-code__title">子 Repo HTML 接入片段（1 CSS + 3 JS）</span>
-            </div>
-            <div class="ka-code__body">
-<pre><code>&lt;link rel="stylesheet" href="https://beexify.github.io/framework/v1/framework.css" /&gt;
-&lt;script src="./site.config.js"&gt;&lt;/script&gt;
-&lt;script src="https://beexify.github.io/framework/v1/registry.js"&gt;&lt;/script&gt;
-&lt;script src="https://beexify.github.io/framework/v1/ka.js"&gt;&lt;/script&gt;</code></pre>
-            </div>
-          </div>
-        </article>
-      </div>
     </section>
   </main>
 
