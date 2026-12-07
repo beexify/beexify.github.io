@@ -49,10 +49,14 @@ function parseArgs(argv) {
     }
   }
 
-  // Auto-mount sibling design-patterns-guide if present and not overridden
+  // Auto-mount sibling member repositories if present and not overridden
   const dpDir = path.resolve(HUB_ROOT, '..', 'design-patterns-guide');
   if (fs.existsSync(dpDir) && !mounts.some((m) => m.prefix === '/design-patterns-guide')) {
     mounts.push({ prefix: '/design-patterns-guide', dir: dpDir });
+  }
+  const investDir = path.resolve(HUB_ROOT, '..', 'investment-guide');
+  if (fs.existsSync(investDir) && !mounts.some((m) => m.prefix === '/investment-guide')) {
+    mounts.push({ prefix: '/investment-guide', dir: investDir });
   }
 
   // Longest prefix matches first

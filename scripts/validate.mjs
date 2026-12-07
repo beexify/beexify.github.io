@@ -14,6 +14,7 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 const ROOT = path.resolve(__dirname, '..');
 const DESIGN_PATTERNS_ROOT = path.resolve(ROOT, '..', 'design-patterns-guide');
+const INVESTMENT_ROOT = path.resolve(ROOT, '..', 'investment-guide');
 
 const VALID_ACCENTS = new Set(['teal', 'emerald', 'blue', 'amber', 'violet', 'rose']);
 
@@ -167,6 +168,9 @@ const jsFiles = collectJsFiles(ROOT);
 if (fs.existsSync(DESIGN_PATTERNS_ROOT)) {
   jsFiles.push(...collectJsFiles(DESIGN_PATTERNS_ROOT));
 }
+if (fs.existsSync(INVESTMENT_ROOT)) {
+  jsFiles.push(...collectJsFiles(INVESTMENT_ROOT));
+}
 
 for (const file of jsFiles) {
   const rel = path.relative(path.resolve(ROOT, '..'), file);
@@ -216,6 +220,29 @@ if (fs.existsSync(DESIGN_PATTERNS_ROOT)) {
     }
   } else {
     console.log('INFO  design-patterns-guide not yet migrated; skipping migration assertions.');
+  }
+}
+
+// 6. Investment Guide migration check (when present)
+if (fs.existsSync(INVESTMENT_ROOT)) {
+  const investMigrated = fs.existsSync(path.join(INVESTMENT_ROOT, 'site.config.js'));
+  if (investMigrated) {
+    for (const reqFile of ['.nojekyll', 'AGENTS.md', 'site.config.js', path.join('shared', 'invest.css')]) {
+      if (fs.existsSync(path.join(INVESTMENT_ROOT, reqFile))) {
+        pass(`investment-guide (${reqFile})`);
+      } else {
+        fail(`investment-guide (${reqFile})`, 'missing required file');
+      }
+    }
+    for (const legacyFile of [path.join('shared', 'theme.css'), path.join('shared', 'nav.js')]) {
+      if (!fs.existsSync(path.join(INVESTMENT_ROOT, legacyFile))) {
+        pass(`investment-guide legacy removed (${legacyFile})`);
+      } else {
+        fail(`investment-guide legacy removed (${legacyFile})`, 'old shared file still exists');
+      }
+    }
+  } else {
+    console.log('INFO  investment-guide not yet migrated; skipping migration assertions.');
   }
 }
 

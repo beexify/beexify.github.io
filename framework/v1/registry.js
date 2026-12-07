@@ -44,12 +44,12 @@ window.KA_REGISTRY = {
       accent: 'emerald',
       url: 'https://beexify.github.io/investment-guide/',
       repoUrl: 'https://github.com/beexify/investment-guide',
-      frameworkIntegrated: false,
+      frameworkIntegrated: true,
       summary:
         '涵蓋股票、債券、期貨、選擇權與跨商品總經沙盒的互動視覺化金融研究指南。',
       tags: ['Stocks', 'Bonds', 'Futures', 'Options', 'Macro'],
       topicCount: 5,
-      updatedAt: '2026-12-05'
+      updatedAt: '2026-12-07'
     },
     {
       id: 'k8s-deployment-demo',
