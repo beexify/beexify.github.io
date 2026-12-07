@@ -164,14 +164,14 @@
   <div id="ka-header-mount"></div>
 
   <main>
-    <section class="ka-hero">
+    <section class="ka-hero ka-hero--center">
       <div class="ka-container">
         <span class="ka-eyebrow">Personal Interactive Knowledge System</span>
         <h1>Knowledge Atlas · 個人知識圖譜</h1>
         <p class="ka-lead">
           收錄軟體架構、雲端基礎設施與金融研究等個人互動圖解專案。所有知識庫皆採純靜態零建置架構，於 <code>beexify.github.io</code> 同源運行，跨站共享深淺色模式、最近學習記憶與一致的互動圖解體驗。
         </p>
-        <div style="display:flex;flex-wrap:wrap;gap:0.65rem;margin-top:1.35rem;">
+        <div class="ka-hero__actions">
           <a class="ka-btn ka-btn--primary" href="#catalog-section">瀏覽知識庫目錄 →</a>
           <a class="ka-btn" href="./showcase/index.html">檢視 20 項共通元件展間</a>
         </div>
@@ -273,10 +273,7 @@
       accent: 'teal',
       repoUrl: 'https://github.com/beexify/beexify.github.io',
       showPager: false,
-      pages: [
-        { id: 'home', title: '知識總覽', shortTitle: '知識總覽', path: 'index.html' },
-        { id: 'showcase', title: '共通元件展間', shortTitle: '元件展間', path: 'showcase/index.html' }
-      ]
+      pages: []
     };
   </script>
   <script src="./framework/v1/registry.js"></script>

@@ -321,19 +321,26 @@
     // Build Header
     var headerMount = document.getElementById('ka-header-mount');
     if (headerMount) {
-      var backLinkHtml = !site.isHub
+      var showHubBack = !site.isHub || pageId === 'showcase';
+      var backLinkHtml = showHubBack
         ? '<a class="ka-hub-back" id="ka-nav-hub-back" href="' + esc(hubUrl) + '" title="返回 Knowledge Atlas 知識首頁">' +
             '<span aria-hidden="true">←</span>' +
             '<span class="ka-hub-back__label">知識首頁</span>' +
           '</a>'
         : '';
 
+      var breadcrumbLabel = currentPage
+        ? currentPage.shortTitle || currentPage.title
+        : pageId === 'showcase'
+        ? '共通元件展間'
+        : '';
+
       var breadcrumbHtml = '';
-      if (currentPage && pageId !== 'home') {
+      if (breadcrumbLabel && pageId !== 'home') {
         breadcrumbHtml =
           '<nav class="ka-breadcrumb" aria-label="麵包屑導覽">' +
             '<span aria-hidden="true">/</span>' +
-            '<span class="ka-breadcrumb__current">' + esc(currentPage.shortTitle || currentPage.title) + '</span>' +
+            '<span class="ka-breadcrumb__current">' + esc(breadcrumbLabel) + '</span>' +
           '</nav>';
       }
 

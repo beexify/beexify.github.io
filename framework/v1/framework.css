@@ -246,6 +246,7 @@
 
   html {
     scroll-behavior: smooth;
+    scroll-padding-top: calc(var(--ka-header-h) + 1rem);
     -webkit-text-size-adjust: 100%;
   }
 
@@ -401,9 +402,15 @@
 
   /* Page Hero */
   .ka-hero {
+    position: relative;
     background-color: var(--ka-surface);
+    background-image:
+      radial-gradient(ellipse 75% 58% at 50% -12%, color-mix(in srgb, var(--ka-accent) 11%, transparent), transparent 72%),
+      linear-gradient(to right, color-mix(in srgb, var(--ka-border) 36%, transparent) 1px, transparent 1px),
+      linear-gradient(to bottom, color-mix(in srgb, var(--ka-border) 36%, transparent) 1px, transparent 1px);
+    background-size: 100% 100%, 32px 32px, 32px 32px;
     border-bottom: 1px solid var(--ka-border);
-    padding: clamp(2rem, 4.5vw, 3.25rem) 0 2.1rem;
+    padding: clamp(1.85rem, 3.6vw, 2.75rem) 0 clamp(1.7rem, 3.2vw, 2.35rem);
   }
 
   .ka-hero__subtitle {
@@ -411,6 +418,31 @@
     font-size: 1.12rem;
     font-weight: 600;
     color: var(--ka-accent);
+  }
+
+  .ka-hero__actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.65rem;
+    margin-top: 1.35rem;
+  }
+
+  .ka-hero--center .ka-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  .ka-hero--center .ka-lead {
+    max-width: 64ch;
+    margin-inline: auto;
+  }
+
+  .ka-hero--center .ka-meta-row,
+  .ka-hero--center .ka-hero__actions {
+    justify-content: center;
   }
 
   .ka-section-head {
@@ -570,10 +602,15 @@
    4. UNIFIED EDITORIAL SHELL (Header, Mobile Drawer, Pager, Footer)
    ========================================================================== */
 @layer ka.shell {
-  .ka-header {
+  #ka-header-mount {
     position: sticky;
     top: 0;
     z-index: 60;
+    flex: 0 0 auto;
+  }
+
+  .ka-header {
+    position: relative;
     height: var(--ka-header-h);
     background-color: var(--ka-header-bg);
     backdrop-filter: blur(10px);
@@ -765,8 +802,10 @@
 
   /* Mobile Drawer */
   .ka-drawer {
-    position: sticky;
-    top: var(--ka-header-h);
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
     z-index: 59;
     background-color: var(--ka-surface);
     border-bottom: 1px solid var(--ka-border);
@@ -794,6 +833,11 @@
     display: flex;
     flex-direction: column;
     gap: 0.25rem;
+  }
+
+  .ka-drawer .ka-nav-link {
+    white-space: normal;
+    overflow-wrap: anywhere;
   }
 
   .ka-drawer__controls {
