@@ -64,7 +64,7 @@ window.KA_SITE = {
 | 1 | 外殼 | 統一頂部導覽列 | `#ka-header-mount`（`.ka-header`） | 「← 知識首頁」、站內導覽/下拉、跨 Repo 切換、淺深色切換、GitHub、手機抽屜 |
 | 2 | 外殼 | 麵包屑與上下頁 | `.ka-breadcrumb`、`#ka-pager-mount` | 依 `KA_SITE.pages` 順序自動渲染上一頁／下一頁卡片 |
 | 3 | 外殼 | 統一頁尾 | `#ka-footer-mount`（`.ka-footer`） | 附知識首頁、元件展間、GitHub 連結 |
-| 4 | 骨架 | Hero 頁首 | `.ka-hero`、`.ka-eyebrow`、`.ka-lead`、`.ka-meta-row`、`.ka-hero__grid`、`.ka-hero__stats` | 響應式頁首雙欄與標籤排版 |
+| 4 | 骨架 | Hero 頁首 | `.ka-hero`、`.ka-eyebrow`、`.ka-lead`、`.ka-meta-row` | 統一單欄頁首標題、副標與標籤排版 |
 | 5 | 骨架 | Sticky TOC 雙欄 | `.ka-page-layout`、`.ka-toc[data-ka-toc]`、`.ka-toc__link` | `IntersectionObserver` ScrollSpy 自動高亮當前閱讀章節 |
 | 6 | 骨架 | 章節標題與格線 | `.ka-section-head`、`.ka-grid-2`、`.ka-grid-3`、`.ka-split` | 桌機多欄／手機單欄收斂 |
 | 7 | 內容 | 卡片與內凹面板 | `.ka-card`、`.ka-card--interactive`、`.ka-inset` | 統一圓角、邊框、層次與懸停回饋 |

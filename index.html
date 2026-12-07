@@ -165,32 +165,16 @@
 
   <main>
     <section class="ka-hero">
-      <div class="ka-container ka-hero__grid">
-        <div>
-          <span class="ka-eyebrow">Personal Interactive Knowledge System</span>
-          <h1>Knowledge Atlas · 個人知識圖譜</h1>
-          <p class="ka-lead">
-            收錄軟體架構、雲端基礎設施與金融研究等個人互動圖解專案。所有知識庫皆採純靜態零建置架構，於 <code>beexify.github.io</code> 同源運行，跨站共享深淺色模式、最近學習記憶與一致的互動圖解體驗。
-          </p>
-          <div style="display:flex;flex-wrap:wrap;gap:0.65rem;margin-top:1.35rem;">
-            <a class="ka-btn ka-btn--primary" href="#catalog-section">瀏覽知識庫目錄 →</a>
-            <a class="ka-btn" href="./showcase/index.html">檢視 20 項共通元件展間</a>
-          </div>
+      <div class="ka-container">
+        <span class="ka-eyebrow">Personal Interactive Knowledge System</span>
+        <h1>Knowledge Atlas · 個人知識圖譜</h1>
+        <p class="ka-lead">
+          收錄軟體架構、雲端基礎設施與金融研究等個人互動圖解專案。所有知識庫皆採純靜態零建置架構，於 <code>beexify.github.io</code> 同源運行，跨站共享深淺色模式、最近學習記憶與一致的互動圖解體驗。
+        </p>
+        <div style="display:flex;flex-wrap:wrap;gap:0.65rem;margin-top:1.35rem;">
+          <a class="ka-btn ka-btn--primary" href="#catalog-section">瀏覽知識庫目錄 →</a>
+          <a class="ka-btn" href="./showcase/index.html">檢視 20 項共通元件展間</a>
         </div>
-        <aside class="ka-hero__stats" aria-label="Knowledge Atlas 統計資訊">
-          <div class="ka-hero__stat-row">
-            <span>已收錄知識庫</span>
-            <span class="ka-hero__stat-val" id="hub-stat-repos">—</span>
-          </div>
-          <div class="ka-hero__stat-row">
-            <span>互動主題總數</span>
-            <span class="ka-hero__stat-val" id="hub-stat-topics">—</span>
-          </div>
-          <div class="ka-hero__stat-row">
-            <span>統一框架版本</span>
-            <span class="ka-hero__stat-val" id="hub-stat-version">framework/v1</span>
-          </div>
-        </aside>
       </div>
     </section>
 
@@ -369,14 +353,6 @@
         var repos = registry.repos || [];
         var grid = document.getElementById('hub-repo-grid');
         var countEl = document.getElementById('hub-repo-count');
-        var statRepos = document.getElementById('hub-stat-repos');
-        var statTopics = document.getElementById('hub-stat-topics');
-
-        var totalTopics = repos.reduce(function (sum, r) {
-          return sum + (Number(r.topicCount) || 0);
-        }, 0);
-        if (statRepos) statRepos.textContent = repos.length + ' 個 Repo';
-        if (statTopics) statTopics.textContent = totalTopics + ' 篇互動主題';
 
         var q = searchQuery.trim().toLowerCase();
         var filtered = repos.filter(function (r) {

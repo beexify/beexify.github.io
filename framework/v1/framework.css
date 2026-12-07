@@ -406,43 +406,11 @@
     padding: clamp(2rem, 4.5vw, 3.25rem) 0 2.1rem;
   }
 
-  .ka-hero__grid {
-    display: grid;
-    grid-template-columns: minmax(0, 1.38fr) minmax(0, 0.62fr);
-    gap: 2rem;
-    align-items: end;
-  }
-
   .ka-hero__subtitle {
     margin-top: 0.35rem;
     font-size: 1.12rem;
     font-weight: 600;
     color: var(--ka-accent);
-  }
-
-  .ka-hero__stats {
-    display: flex;
-    flex-direction: column;
-    gap: 0.65rem;
-    padding: 1.1rem 1.25rem;
-    background-color: var(--ka-recessed);
-    border: 1px solid var(--ka-border);
-    border-radius: var(--ka-radius-md);
-    font-size: 0.88rem;
-    color: var(--ka-ink-2);
-  }
-
-  .ka-hero__stat-row {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 0.75rem;
-  }
-
-  .ka-hero__stat-val {
-    font-family: var(--ka-font-mono);
-    font-weight: 600;
-    color: var(--ka-ink);
   }
 
   .ka-section-head {
@@ -549,16 +517,11 @@
 
   .ka-grid-2 > *,
   .ka-grid-3 > *,
-  .ka-split > *,
-  .ka-hero__grid > * {
+  .ka-split > * {
     min-width: 0;
   }
 
   @media (max-width: 1024px) {
-    .ka-hero__grid {
-      grid-template-columns: minmax(0, 1fr);
-      gap: 1.25rem;
-    }
 
     .ka-page-layout {
       grid-template-columns: minmax(0, 1fr);
