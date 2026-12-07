@@ -53,5 +53,5 @@
    - 防閃爍 inline `<script>`
    - `https://beexify.github.io/framework/v1/framework.css`
    - 依序載入 `site.config.js` → `https://beexify.github.io/framework/v1/registry.js` → `https://beexify.github.io/framework/v1/ka.js`
-4. 同步於 `beexify/beexify.github.io/framework/v1/registry.js` 的 `repos[]` 新增一筆紀錄（`frameworkIntegrated: true`），並執行 `node scripts/validate.mjs`。
+4. 同步於 `beexify/beexify.github.io/framework/v1/registry.js` 的 `repos[]` 新增一筆紀錄，並執行 `node scripts/validate.mjs`。
 5. 推送至 GitHub 後確認 Repo Settings → Pages 已啟用（`main` branch `/ (root)`）。

@@ -104,7 +104,6 @@ try {
     'accent',
     'url',
     'repoUrl',
-    'frameworkIntegrated',
     'summary',
     'tags',
     'topicCount',
@@ -125,9 +124,6 @@ try {
     }
     if (!catIds.has(r.category) || r.category === 'all') {
       throw new Error(`Repo "${r.id}" category "${r.category}" not found in categories`);
-    }
-    if (typeof r.frameworkIntegrated !== 'boolean') {
-      throw new Error(`Repo "${r.id}" frameworkIntegrated must be boolean`);
     }
     if (!Array.isArray(r.tags) || r.tags.length === 0) {
       throw new Error(`Repo "${r.id}" tags must be a non-empty array`);

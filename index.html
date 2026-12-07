@@ -332,9 +332,6 @@
 
         grid.innerHTML = filtered.map(function (r) {
           var siteHref = window.KA ? window.KA.resolveSiteUrl(r.url) : r.url;
-          var statusTag = r.frameworkIntegrated
-            ? '<span class="ka-tag ka-tag--ok">✓ 已接入統一框架</span>'
-            : '<span class="ka-tag ka-tag--warn">待接入遷移</span>';
           var tagsHtml = (r.tags || []).map(function (t) {
             return '<span class="repo-card__chip">' + esc(t) + '</span>';
           }).join('');
@@ -345,7 +342,6 @@
                 '<div class="repo-card__badges">' +
                   '<span class="ka-tag ka-tag--accent">' + esc(r.categoryLabel) + '</span>' +
                   '<span class="ka-tag">' + esc(r.topicCount) + ' 篇主題</span>' +
-                  statusTag +
                 '</div>' +
                 '<h3 class="repo-card__title">' + esc(r.title) + '</h3>' +
                 '<div class="repo-card__zh">' + esc(r.zhTitle) + '</div>' +

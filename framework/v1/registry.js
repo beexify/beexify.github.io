@@ -28,7 +28,6 @@ window.KA_REGISTRY = {
       accent: 'teal',
       url: 'https://beexify.github.io/design-patterns-guide/',
       repoUrl: 'https://github.com/beexify/design-patterns-guide',
-      frameworkIntegrated: true,
       summary:
         '以互動動畫、故障注入模擬與適用邊界分析拆解分散式交易與後端架構模式（收錄 Transactional Outbox & Inbox 等）。',
       tags: ['Outbox & Inbox', 'Distributed Systems', '.NET', 'Idempotency'],
@@ -44,7 +43,6 @@ window.KA_REGISTRY = {
       accent: 'emerald',
       url: 'https://beexify.github.io/investment-guide/',
       repoUrl: 'https://github.com/beexify/investment-guide',
-      frameworkIntegrated: true,
       summary:
         '涵蓋股票、債券、期貨、選擇權與跨商品總經沙盒的互動視覺化金融研究指南。',
       tags: ['Stocks', 'Bonds', 'Futures', 'Options', 'Macro'],
@@ -60,7 +58,6 @@ window.KA_REGISTRY = {
       accent: 'blue',
       url: 'https://beexify.github.io/k8s-guide/',
       repoUrl: 'https://github.com/beexify/k8s-guide',
-      frameworkIntegrated: true,
       summary:
         '從叢集架構、Pod、Probe、RollingUpdate、Service、Gateway API 到 HPA 自動擴縮的 7 課互動教學。',
       tags: ['Kubernetes', 'Deployment', 'Gateway API', 'HPA'],
