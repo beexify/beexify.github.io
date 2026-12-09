@@ -9,6 +9,7 @@
 import http from 'node:http';
 import fs from 'node:fs';
 import path from 'node:path';
+import vm from 'node:vm';
 import { fileURLToPath } from 'node:url';
 
 const __filename = fileURLToPath(import.meta.url);
@@ -30,6 +31,23 @@ const MIME_TYPES = {
   '.md': 'text/markdown; charset=utf-8'
 };
 
+function readRegistryRepoIds() {
+  const fallbackIds = ['design-patterns-guide', 'investment-guide', 'containers-guide', 'k8s-guide'];
+  try {
+    const regPath = path.join(HUB_ROOT, 'framework', 'v1', 'registry.js');
+    const code = fs.readFileSync(regPath, 'utf8');
+    const sandbox = { window: {} };
+    vm.runInNewContext(code, sandbox, { filename: 'registry.js' });
+    const repos = sandbox.window.KA_REGISTRY && sandbox.window.KA_REGISTRY.repos;
+    if (Array.isArray(repos) && repos.length > 0) {
+      return repos.map((r) => r.id).filter(Boolean);
+    }
+  } catch (err) {
+    console.warn(`WARN  Failed to read registry.js dynamically (${err.message}); using fallback repo list.`);
+  }
+  return fallbackIds;
+}
+
 function parseArgs(argv) {
   let port = Number(process.env.PORT) || 8780;
   const mounts = [];
@@ -49,18 +67,13 @@ function parseArgs(argv) {
     }
   }
 
-  // Auto-mount sibling member repositories if present and not overridden
-  const dpDir = path.resolve(HUB_ROOT, '..', 'design-patterns-guide');
-  if (fs.existsSync(dpDir) && !mounts.some((m) => m.prefix === '/design-patterns-guide')) {
-    mounts.push({ prefix: '/design-patterns-guide', dir: dpDir });
-  }
-  const investDir = path.resolve(HUB_ROOT, '..', 'investment-guide');
-  if (fs.existsSync(investDir) && !mounts.some((m) => m.prefix === '/investment-guide')) {
-    mounts.push({ prefix: '/investment-guide', dir: investDir });
-  }
-  const k8sDir = path.resolve(HUB_ROOT, '..', 'k8s-guide');
-  if (fs.existsSync(k8sDir) && !mounts.some((m) => m.prefix === '/k8s-guide')) {
-    mounts.push({ prefix: '/k8s-guide', dir: k8sDir });
+  // Auto-mount sibling member repositories listed in framework/v1/registry.js if present
+  for (const repoId of readRegistryRepoIds()) {
+    const prefix = '/' + repoId.replace(/^\/+|\/+$/g, '');
+    const siblingDir = path.resolve(HUB_ROOT, '..', repoId);
+    if (fs.existsSync(siblingDir) && !mounts.some((m) => m.prefix === prefix)) {
+      mounts.push({ prefix, dir: siblingDir });
+    }
   }
 
   // Longest prefix matches first

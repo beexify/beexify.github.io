@@ -50,6 +50,21 @@ window.KA_REGISTRY = {
       updatedAt: '2026-12-07'
     },
     {
+      id: 'containers-guide',
+      title: 'Containers Interactive Guide',
+      zhTitle: '容器化原理與實戰互動圖解',
+      category: 'infrastructure',
+      categoryLabel: '雲端與基礎設施',
+      accent: 'blue',
+      url: 'https://beexify.github.io/containers-guide/',
+      repoUrl: 'https://github.com/beexify/containers-guide',
+      summary:
+        '從 VM 與容器本質差異、Linux 三大核心基石（Namespaces / cgroups / OverlayFS）、映像檔生命週期到 OCI 生態系的互動視覺化容器指南。',
+      tags: ['Containers', 'Namespaces', 'cgroups', 'OverlayFS', 'OCI'],
+      topicCount: 1,
+      updatedAt: '2026-12-09'
+    },
+    {
       id: 'k8s-guide',
       title: 'Kubernetes Interactive Guide',
       zhTitle: 'Kubernetes 從無到有佈署圖解',

@@ -16,11 +16,13 @@ const ROOT = path.resolve(__dirname, '..');
 const DESIGN_PATTERNS_ROOT = path.resolve(ROOT, '..', 'design-patterns-guide');
 const INVESTMENT_ROOT = path.resolve(ROOT, '..', 'investment-guide');
 const K8S_ROOT = path.resolve(ROOT, '..', 'k8s-guide');
+const CONTAINERS_ROOT = path.resolve(ROOT, '..', 'containers-guide');
 
 const VALID_ACCENTS = new Set(['teal', 'emerald', 'blue', 'amber', 'violet', 'rose']);
 
 let passed = 0;
 let failed = 0;
+let registryContainersEntry = null;
 
 function pass(label, detail = '') {
   passed += 1;
@@ -133,6 +135,9 @@ try {
     }
     assertValidHttpsUrl(r.url, `repos[${r.id}].url`);
     assertValidHttpsUrl(r.repoUrl, `repos[${r.id}].repoUrl`);
+    if (r.id === 'containers-guide') {
+      registryContainersEntry = r;
+    }
   }
 
   pass('registry.js schema', `${reg.repos.length} repos, ${reg.categories.length} categories`);
@@ -170,6 +175,9 @@ if (fs.existsSync(INVESTMENT_ROOT)) {
 }
 if (fs.existsSync(K8S_ROOT)) {
   jsFiles.push(...collectJsFiles(K8S_ROOT));
+}
+if (fs.existsSync(CONTAINERS_ROOT)) {
+  jsFiles.push(...collectJsFiles(CONTAINERS_ROOT));
 }
 
 for (const file of jsFiles) {
@@ -277,6 +285,53 @@ if (fs.existsSync(K8S_ROOT)) {
     }
   } else {
     console.log('INFO  k8s-guide not yet migrated; skipping migration assertions.');
+  }
+}
+
+// 8. Containers Guide integrity & live topic sync check (when present)
+if (fs.existsSync(CONTAINERS_ROOT)) {
+  const reqFiles = [
+    '.nojekyll',
+    'AGENTS.md',
+    'README.md',
+    'site.config.js',
+    'index.html',
+    path.join('data', 'topics.js'),
+    path.join('shared', 'containers.css'),
+    path.join('topics', '_template', 'index.html')
+  ];
+  for (const reqFile of reqFiles) {
+    if (fs.existsSync(path.join(CONTAINERS_ROOT, reqFile))) {
+      pass(`containers-guide (${reqFile})`);
+    } else {
+      fail(`containers-guide (${reqFile})`, 'missing required file');
+    }
+  }
+
+  try {
+    const topicsPath = path.join(CONTAINERS_ROOT, 'data', 'topics.js');
+    const code = fs.readFileSync(topicsPath, 'utf8');
+    const sandbox = { window: {} };
+    vm.runInNewContext(code, sandbox, { filename: 'topics.js' });
+    const catalog = sandbox.window.CONTAINER_CATALOG;
+    if (!catalog || typeof catalog.getLiveTopics !== 'function') {
+      throw new Error('window.CONTAINER_CATALOG.getLiveTopics is missing');
+    }
+    const liveTopics = catalog.getLiveTopics();
+    for (const topic of liveTopics) {
+      const htmlPath = path.join(CONTAINERS_ROOT, topic.path);
+      if (!fs.existsSync(htmlPath)) {
+        throw new Error(`Live topic "${topic.slug}" path missing on disk: ${topic.path}`);
+      }
+    }
+    if (registryContainersEntry && registryContainersEntry.topicCount !== liveTopics.length) {
+      throw new Error(
+        `registry.js topicCount (${registryContainersEntry.topicCount}) !== live topics (${liveTopics.length})`
+      );
+    }
+    pass('containers-guide live topics & registry sync', `${liveTopics.length} live topic(s) verified`);
+  } catch (err) {
+    fail('containers-guide live topics & registry sync', err.message);
   }
 }
 
