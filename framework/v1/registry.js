@@ -30,7 +30,7 @@ window.KA_REGISTRY = {
       repoUrl: 'https://github.com/beexify/design-patterns-guide',
       summary:
         '以互動動畫、故障注入模擬與適用邊界分析拆解分散式交易與後端架構模式（收錄 Transactional Outbox & Inbox 等）。',
-      tags: ['Outbox & Inbox', 'Distributed Systems', '.NET', 'Idempotency'],
+      tags: ['Outbox & Inbox', 'Distributed Systems', 'PostgreSQL', 'Idempotency'],
       topicCount: 1,
       updatedAt: '2026-12-09'
     },
@@ -67,7 +67,7 @@ window.KA_REGISTRY = {
     {
       id: 'k8s-guide',
       title: 'Kubernetes Interactive Guide',
-      zhTitle: 'Kubernetes 從無到有佈署圖解',
+      zhTitle: 'Kubernetes 從無到有部署圖解',
       category: 'infrastructure',
       categoryLabel: '雲端與基礎設施',
       accent: 'blue',
