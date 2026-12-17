@@ -89,7 +89,7 @@ window.KA_REGISTRY = {
       url: 'https://beexify.github.io/terraform-guide/',
       repoUrl: 'https://github.com/beexify/terraform-guide',
       summary:
-        '以 GCP（VPC / GCE / GCS / GKE / Cloud SQL / WIF）為主軸的互動式 IaC 教學：涵蓋宣告式原理、GCS 原生鎖定與 Drift 沙盒、DAG 並行與 for_each 避坑實測，以及零靜態金鑰 CI/CD 閉環。',
+        '以 GCP（VPC / GCE / GCS / GKE / Cloud SQL / WIF）為主軸的互動式 IaC 教學：涵蓋宣告式原理、GCS 原生鎖定與 Drift 沙盒、DAG 平行與 for_each 陷阱實測，以及零靜態金鑰 CI/CD 流程。',
       tags: ['Terraform', 'GCP', 'IaC', 'GCS State', 'Modules', 'CI/CD'],
       topicCount: 4,
       updatedAt: '2026-12-17'
