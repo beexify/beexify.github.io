@@ -32,7 +32,7 @@ const MIME_TYPES = {
 };
 
 function readRegistryRepoIds() {
-  const fallbackIds = ['design-patterns-guide', 'investment-guide', 'containers-guide', 'k8s-guide'];
+  const fallbackIds = ['design-patterns-guide', 'investment-guide', 'containers-guide', 'k8s-guide', 'terraform-guide'];
   try {
     const regPath = path.join(HUB_ROOT, 'framework', 'v1', 'registry.js');
     const code = fs.readFileSync(regPath, 'utf8');

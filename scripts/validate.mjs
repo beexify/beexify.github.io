@@ -17,12 +17,14 @@ const DESIGN_PATTERNS_ROOT = path.resolve(ROOT, '..', 'design-patterns-guide');
 const INVESTMENT_ROOT = path.resolve(ROOT, '..', 'investment-guide');
 const K8S_ROOT = path.resolve(ROOT, '..', 'k8s-guide');
 const CONTAINERS_ROOT = path.resolve(ROOT, '..', 'containers-guide');
+const TERRAFORM_ROOT = path.resolve(ROOT, '..', 'terraform-guide');
 
 const VALID_ACCENTS = new Set(['teal', 'emerald', 'blue', 'amber', 'violet', 'rose']);
 
 let passed = 0;
 let failed = 0;
 let registryContainersEntry = null;
+let registryTerraformEntry = null;
 
 function pass(label, detail = '') {
   passed += 1;
@@ -138,6 +140,9 @@ try {
     if (r.id === 'containers-guide') {
       registryContainersEntry = r;
     }
+    if (r.id === 'terraform-guide') {
+      registryTerraformEntry = r;
+    }
   }
 
   pass('registry.js schema', `${reg.repos.length} repos, ${reg.categories.length} categories`);
@@ -178,6 +183,9 @@ if (fs.existsSync(K8S_ROOT)) {
 }
 if (fs.existsSync(CONTAINERS_ROOT)) {
   jsFiles.push(...collectJsFiles(CONTAINERS_ROOT));
+}
+if (fs.existsSync(TERRAFORM_ROOT)) {
+  jsFiles.push(...collectJsFiles(TERRAFORM_ROOT));
 }
 
 for (const file of jsFiles) {
@@ -332,6 +340,56 @@ if (fs.existsSync(CONTAINERS_ROOT)) {
     pass('containers-guide live topics & registry sync', `${liveTopics.length} live topic(s) verified`);
   } catch (err) {
     fail('containers-guide live topics & registry sync', err.message);
+  }
+}
+
+// 9. Terraform Guide integrity & live topic sync check (when present)
+if (fs.existsSync(TERRAFORM_ROOT)) {
+  const reqFiles = [
+    '.nojekyll',
+    'AGENTS.md',
+    'README.md',
+    'site.config.js',
+    'index.html',
+    path.join('data', 'topics.js'),
+    path.join('shared', 'terraform.css'),
+    path.join('topics', '_template', 'index.html')
+  ];
+  for (const reqFile of reqFiles) {
+    if (fs.existsSync(path.join(TERRAFORM_ROOT, reqFile))) {
+      pass(`terraform-guide (${reqFile})`);
+    } else {
+      fail(`terraform-guide (${reqFile})`, 'missing required file');
+    }
+  }
+
+  try {
+    const topicsPath = path.join(TERRAFORM_ROOT, 'data', 'topics.js');
+    const code = fs.readFileSync(topicsPath, 'utf8');
+    const sandbox = { window: {} };
+    vm.runInNewContext(code, sandbox, { filename: 'topics.js' });
+    const catalog = sandbox.window.TERRAFORM_CATALOG;
+    if (!catalog || typeof catalog.getLiveTopics !== 'function') {
+      throw new Error('window.TERRAFORM_CATALOG.getLiveTopics is missing');
+    }
+    const liveTopics = catalog.getLiveTopics();
+    for (const topic of liveTopics) {
+      const htmlPath = path.join(TERRAFORM_ROOT, topic.path);
+      if (!fs.existsSync(htmlPath)) {
+        throw new Error(`Live topic "${topic.slug}" path missing on disk: ${topic.path}`);
+      }
+    }
+    if (!registryTerraformEntry) {
+      throw new Error('terraform-guide entry missing in framework/v1/registry.js');
+    }
+    if (registryTerraformEntry.topicCount !== liveTopics.length) {
+      throw new Error(
+        `registry.js topicCount (${registryTerraformEntry.topicCount}) !== live topics (${liveTopics.length})`
+      );
+    }
+    pass('terraform-guide live topics & registry sync', `${liveTopics.length} live topic(s) verified`);
+  } catch (err) {
+    fail('terraform-guide live topics & registry sync', err.message);
   }
 }
 
