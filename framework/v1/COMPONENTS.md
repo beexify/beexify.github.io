@@ -46,7 +46,7 @@ window.KA_SITE = {
   zhTitle: '互動知識圖解手冊',
   accent: 'teal',                   // 'teal' | 'emerald' | 'blue' | 'amber' | 'violet' | 'rose'
   repoUrl: 'https://github.com/beexify/my-knowledge-repo',
-  navMode: 'auto',                  // 'auto' | 'links' | 'dropdown'（<=5 頁預設橫列，>5 頁自動 dropdown）
+  navMode: 'auto',                  // 'auto' | 'links' | 'dropdown'（<=5 頁橫列，>5 頁或設為 'dropdown' 時一律收合為下拉選單）
   showPager: true,                  // 是否自動渲染 #ka-pager-mount 上下頁
   pages: [
     { id: 'home', title: '總覽', shortTitle: '總覽', path: 'index.html' },
@@ -61,7 +61,7 @@ window.KA_SITE = {
 
 | # | 分類 | 元件名稱 | 核心 Class / 屬性 | `ka.js` 自動行為 |
 | :-: | :--- | :--- | :--- | :--- |
-| 1 | 外殼 | 統一頂部導覽列 | `#ka-header-mount`（`.ka-header`） | 「← 知識首頁」、站內導覽/下拉、跨 Repo 切換、淺深色切換、GitHub、手機抽屜 |
+| 1 | 外殼 | 統一頂部導覽列 | `#ka-header-mount`（`.ka-header`） | 「← 知識首頁」、站內導覽/下拉、跨 Repo 切換、淺色／深色切換、GitHub、手機抽屜 |
 | 2 | 外殼 | 麵包屑與上下頁 | `.ka-breadcrumb`、`#ka-pager-mount` | 依 `KA_SITE.pages` 順序自動渲染上一頁／下一頁卡片 |
 | 3 | 外殼 | 統一頁尾 | `#ka-footer-mount`（`.ka-footer`） | 附知識首頁、元件展間、GitHub 連結 |
 | 4 | 骨架 | Hero 頁首 | `.ka-hero`（可選 `.ka-hero--center`）、`.ka-eyebrow`、`.ka-lead`、`.ka-meta-row`、`.ka-hero__actions` | 單欄左對齊（內頁）或置中編輯風（目錄首頁）頁首排版 |
@@ -73,7 +73,7 @@ window.KA_SITE = {
 | 10 | 內容 | 標籤與狀態徽章 | `.ka-tag`（`--accent`/`--ok`/`--warn`/`--danger`/`--info`） | 膠囊狀態標籤 |
 | 11 | 內容 | KPI 指標卡網格 | `.ka-metric-grid`、`.ka-metric`（`__label`/`__value`/`__sub`） | 內建 `tabular-nums` 等寬對齊 |
 | 12 | 內容 | 響應式比較表 | `.ka-table-wrap`、`.ka-table` | 手機橫向捲動不破版 |
-| 13 | 內容 | 折疊問答 | `.ka-accordion`（原生 `<details>` + `<summary>`） | 零 JS 展開收合 |
+| 13 | 內容 | 摺疊問答 | `.ka-accordion`（原生 `<details>` + `<summary>`） | 零 JS 展開收合 |
 | 14 | 程式碼 | 程式碼複製面板 | `.ka-code[data-ka-copy]`、`__bar`、`__body` | 自動注入並綁定「複製程式碼」按鈕（支援 `.tok-*`） |
 | 15 | 互動 | 按鈕與分段切換 | `.ka-btn`（`--primary`/`--ok`/`--warn`/`--danger`/`--ghost`/`--sm`）、`.ka-segmented` | 統一按鈕與選項群組 |
 | 16 | 互動 | 分頁與情境選擇卡 | `.ka-tabs[data-ka-tabs]` + `[data-ka-tab]`、`.ka-scenario-tabs` | 宣告式切換對應面板與 `aria-selected` |
@@ -88,7 +88,7 @@ window.KA_SITE = {
 
 - `KA.getTheme()` → `'light' | 'dark'`
 - `KA.setTheme(theme)` → 設定並同步 `localStorage('ka-theme')`，觸發 `ka:themechange` 事件（`e.detail = { theme, palette }`）
-- `KA.toggleTheme()` → 切換淺深色並回傳新主題
+- `KA.toggleTheme()` → 切換淺色／深色並回傳新主題
 - `KA.setAccent(accent)` → 即時切換主色（`'teal' | 'emerald' | 'blue' | 'amber' | 'violet' | 'rose'`）
 - `KA.getPalette()` → 回傳當前主題下所有 `--ka-*` 計算後色彩值（Canvas 繪圖必用）
 - `KA.setupHiDPICanvas(canvas, logicalHeight)` → 自動處理 DPR 縮放，回傳 `{ ctx, width, height, dpr }`

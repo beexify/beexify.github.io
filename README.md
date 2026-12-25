@@ -23,20 +23,20 @@ beexify.github.io/
 │   └── AI_GUIDE.md             # AI 建站 SOP 與三層元件決策規範
 ├── templates/repo-starter/     # 新知識 Repo 標準起手式範本
 └── scripts/
-    ├── validate.mjs            # 零依賴一致性和語法檢查腳本
-    └── preview.mjs             # 本機同源跨 Repo 聯調伺服器
+    ├── validate.mjs            # 零依賴一致性與語法檢查腳本
+    └── preview.mjs             # 本機同源跨 Repo 整合預覽伺服器
 ```
 
 ---
 
-## 本機驗證與同源聯調
+## 本機驗證與同源整合預覽
 
 ```bash
 # 1. 執行一致性與語法檢查
 node scripts/validate.mjs
 
-# 2. 啟動本機同源聯調伺服器（自動掛載 / 與 ../design-patterns-guide/，並重寫線上框架 URL 至本地）
+# 2. 啟動本機同源整合預覽伺服器（自動掛載 / 與 registry.js 中存在的相鄰 Repo，並將線上框架 URL 改寫至本機）
 node scripts/preview.mjs
 ```
 
-接著開啟瀏覽器造訪 `http://localhost:8780/`（或額外掛載其他相鄰 Repo：`node scripts/preview.mjs --mount /investment-guide=../investment-guide`）。
+接著開啟瀏覽器造訪 `http://localhost:8780/`（若需額外掛載未收錄於 `registry.js` 或位於其他路徑的 Repo，可加上 `--mount /<repo-slug>=/path/to/repo`）。

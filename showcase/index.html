@@ -6,7 +6,7 @@
   <title>共通元件即時展間 · Knowledge Atlas</title>
   <meta
     name="description"
-    content="Knowledge Atlas framework/v1 全部 20 項共通元件即時互動展間，支援 6 組領域主色與淺深色即時預覽。"
+    content="Knowledge Atlas framework/v1 全部 20 項共通元件即時互動展間，支援 6 組領域主色與淺色／深色即時預覽。"
   />
   <script>try{var t=localStorage.getItem('ka-theme');if(t==='dark'||(!t&&matchMedia('(prefers-color-scheme:dark)').matches))document.documentElement.dataset.theme='dark';}catch(e){}</script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -83,7 +83,7 @@
         <h1>共通元件即時展間（Component Showcase）</h1>
         <div class="ka-hero__subtitle">Tier 1 共通元件庫規格、即時互動行為與可複製 HTML 範例</div>
         <p class="ka-lead">
-          在這裡測試所有 20 項 <code>.ka-*</code> 共通元件與 <code>window.KA</code> API 的渲染及互動行為，並即時切換 6 組領域主色與淺／深色模式確認視覺對比。
+          在這裡測試所有 20 項 <code>.ka-*</code> 共通元件與 <code>window.KA</code> API 的渲染及互動行為，並即時切換 6 組領域主色與淺色／深色模式確認視覺對比。
         </p>
 
         <div class="showcase-toolbar" role="region" aria-label="展間主題即時切換控制列">
@@ -100,7 +100,7 @@
           </div>
           <div class="showcase-toolbar__group">
             <span class="showcase-toolbar__label">外觀模式</span>
-            <button type="button" class="ka-btn ka-btn--sm ka-btn--primary" id="showcase-theme-btn">切換深色 / 淺色</button>
+            <button type="button" class="ka-btn ka-btn--sm ka-btn--primary" id="showcase-theme-btn">切換淺色／深色</button>
           </div>
         </div>
       </div>
@@ -134,7 +134,7 @@
           </div>
 
           <details class="ka-accordion showcase-code-details">
-            <summary>檢視 HTML 範例碼（外殼掛載點與雙欄佈局）</summary>
+            <summary>檢視 HTML 範例碼（外殼掛載點與雙欄版面）</summary>
             <div class="ka-accordion__body">
               <div class="ka-code" data-ka-copy>
                 <div class="ka-code__bar"><span class="ka-code__title">shell-layout.html</span></div>
@@ -158,7 +158,7 @@
           <div class="ka-section-head">
             <span class="ka-eyebrow">02 / Content Presentation (Items 7–13)</span>
             <h2 id="heading-cat-content">內容呈現元件</h2>
-            <p>7. 卡片與內凹面板、8. 公式橫幅、9. 五種語意提示框 Callout、10. 標籤徽章、11. KPI 指標卡網格、12. 響應式比較表、13. 折疊問答 Accordion。</p>
+            <p>7. 卡片與內凹面板、8. 公式橫幅、9. 五種語意提示框 Callout、10. 標籤徽章、11. KPI 指標卡網格、12. 響應式比較表、13. 摺疊問答 Accordion。</p>
           </div>
 
           <!-- 7. Cards & Inset -->
@@ -260,7 +260,7 @@
           <!-- 13. Accordion -->
           <div>
             <details class="ka-accordion">
-              <summary>13. 折疊問答 .ka-accordion：為什麼不使用大型外部 CSS 框架？</summary>
+              <summary>13. 摺疊問答 .ka-accordion：為什麼不使用大型外部 CSS 框架？</summary>
               <div class="ka-accordion__body">
                 <p>因為知識網站 60% 的核心價值在於專屬互動模擬器與圖解舞台。精簡自建的 <code>framework.css</code>（搭配 CSS <code>@layer</code>）保證零建置、不污染客製模擬器樣式，且改一處即可全站同步改版。</p>
               </div>
@@ -268,7 +268,7 @@
             <details class="ka-accordion">
               <summary>何時應該將局部元件升級為 Tier 2 共通元件？</summary>
               <div class="ka-accordion__body">
-                <p>當一個 UI 模式具備跨兩個以上知識領域的複用價值（例如測驗題卡、時間軸或左右 Diff 對照器）時，即應升級收編進 <code>framework/v1/</code> 並補充展間範例。</p>
+                <p>當一個 UI 模式具備跨兩個以上知識領域的重複使用價值（例如測驗題卡、時間軸或左右 Diff 對照器）時，即應升級收編進 <code>framework/v1/</code> 並補充展間範例。</p>
               </div>
             </details>
           </div>
@@ -279,7 +279,7 @@
           <div class="ka-section-head">
             <span class="ka-eyebrow">03 / Code Panel + Auto Copy (Item 14)</span>
             <h2 id="heading-cat-code">程式碼面板與自動複製按鈕</h2>
-            <p>只要在 <code>.ka-code</code> 加上 <code>data-ka-copy</code> 屬性，<code>ka.js</code> 就會自動注入並綁定「複製程式碼」按鈕（保留與 <code>.tok-*</code> 語法色票及 Highlight.js 的相容性）。</p>
+            <p>只要在 <code>.ka-code</code> 加上 <code>data-ka-copy</code> 屬性，<code>ka.js</code> 就會自動注入並綁定「複製程式碼」按鈕（保留與 <code>.tok-*</code> 語法色票及 highlight.js 的相容性）。</p>
           </div>
 
           <div class="ka-code" data-ka-copy>
@@ -319,7 +319,7 @@ window.<span class="tok-fn">addEventListener</span>(<span class="tok-str">'ka:th
               <strong style="font-size:0.86rem;">15b. 分段切換器：</strong>
               <div class="ka-segmented" id="demo-segmented">
                 <button type="button" class="ka-segmented__btn is-active" data-seg="tw">台股（紅漲綠跌）</button>
-                <button type="button" class="ka-segmented__btn" data-seg="us">美股（綠漲紅跌）</button>
+                <button type="button" class="ka-segmented__btn" data-seg="us">國際制（綠漲紅跌）</button>
               </div>
               <span class="ka-tag" id="demo-segmented-status">目前：tw</span>
             </div>
@@ -336,7 +336,7 @@ window.<span class="tok-fn">addEventListener</span>(<span class="tok-str">'ka:th
               <div class="ka-scenario-tabs" id="demo-scenario-tabs">
                 <button type="button" class="ka-scenario-tab is-active" data-demo-sc="0">
                   <span class="ka-scenario-tab__type ka-scenario-tab__type--good">✅ 正確範例</span>
-                  <span class="ka-scenario-tab__name">標準 4 步動畫演示</span>
+                  <span class="ka-scenario-tab__name">標準 4 步動畫展示</span>
                 </button>
                 <button type="button" class="ka-scenario-tab" data-demo-sc="1">
                   <span class="ka-scenario-tab__type ka-scenario-tab__type--warn">⚡ 故障模擬</span>
@@ -401,7 +401,7 @@ window.<span class="tok-fn">addEventListener</span>(<span class="tok-str">'ka:th
                       <span class="ka-tag ka-tag--accent" id="demo-nar-badge">模擬中</span>
                     </div>
                     <p class="ka-narrative__desc" id="demo-nar-desc">透過 <code>KA.getPalette()</code> 讀取目前主題色票並自動重繪 Canvas。</p>
-                    <div class="ka-narrative__impact" id="demo-nar-impact">提示：切換上方領域主色或深淺色，Canvas 色彩會即時跟著變色。</div>
+                    <div class="ka-narrative__impact" id="demo-nar-impact">提示：切換上方領域主色或淺色／深色，Canvas 色彩會即時跟著變色。</div>
                   </div>
                 </div>
               </div>
@@ -430,7 +430,7 @@ window.<span class="tok-fn">addEventListener</span>(<span class="tok-str">'ka:th
                     <circle cx="11" cy="11" r="8"></circle>
                     <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
                   </svg>
-                  <input type="search" class="ka-search__input" id="demo-search-input" placeholder="試著輸入搜尋關鍵字..." aria-label="展間搜尋測試" />
+                  <input type="search" class="ka-search__input" id="demo-search-input" placeholder="試著輸入搜尋關鍵字……" aria-label="展間搜尋測試" />
                 </div>
                 <span class="ka-count" id="demo-filter-count">顯示 4 / 4</span>
               </div>
@@ -465,10 +465,10 @@ window.<span class="tok-fn">addEventListener</span>(<span class="tok-str">'ka:th
       var currentStep = 0;
       var playbackCtrl = null;
       var STEP_TEXTS = [
-        { title: '初始化節點狀態', desc: '建立本地 Transaction 並準備發送事件封包。', impact: '👉 步進 1：等待上游寫入確認。', tone: 'accent' },
-        { title: '事件落盤並觸發轉發', desc: 'Outbox Relay 領取待處理事件，推入非同步佇列。', impact: '👉 步進 2：確保 At-Least-Once 送達。', tone: 'ok' },
-        { title: '遭遇瞬斷重送檢測', desc: '重複訊息抵達下游，由 Inbox UNIQUE 鍵攔截並安全 ACK。', impact: '⚡ 步進 3：重複副作用已歸零。', tone: 'warn' },
-        { title: '完成端到端一致性閉環', desc: '系統回到穩定狀態，可檢視調色盤對淺深色的自動適配。', impact: '✅ 步進 4：展示流程結束。', tone: 'ok' }
+        { title: '初始化節點狀態', desc: '建立本機 Transaction 並準備發送事件封包。', impact: '👉 步進 1：等待上游寫入確認。', tone: 'accent' },
+        { title: '事件寫入磁碟並觸發轉發', desc: 'Outbox Relay 讀取待處理事件，推入非同步佇列。', impact: '👉 步進 2：確保 At-Least-Once 送達。', tone: 'ok' },
+        { title: '遭遇瞬斷重送偵測', desc: '重複訊息抵達下游，由 Inbox UNIQUE 鍵攔截並安全 ACK。', impact: '⚡ 步進 3：重複副作用已歸零。', tone: 'warn' },
+        { title: '完成端到端一致性循環', desc: '系統回到穩定狀態，可檢視色票對淺色／深色模式的自動調整。', impact: '✅ 步進 4：展示流程結束。', tone: 'ok' }
       ];
 
       function drawDemoCanvas() {
