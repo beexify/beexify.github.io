@@ -61,7 +61,7 @@ window.KA_SITE = {
 
 | # | 分類 | 元件名稱 | 核心 Class / 屬性 | `ka.js` 自動行為 |
 | :-: | :--- | :--- | :--- | :--- |
-| 1 | 外殼 | 統一頂部導覽列 | `#ka-header-mount`（`.ka-header`） | 「← 知識首頁」、站內導覽/下拉、跨 Repo 切換、淺色／深色切換、GitHub、手機抽屜 |
+| 1 | 外殼 | 統一頂部導覽列 | `#ka-header-mount`（`.ka-header`） | 「← 知識首頁」、站內導覽／下拉、跨 Repo 切換、淺色／深色切換、GitHub、手機抽屜 |
 | 2 | 外殼 | 麵包屑與上下頁 | `.ka-breadcrumb`、`#ka-pager-mount` | 依 `KA_SITE.pages` 順序自動渲染上一頁／下一頁卡片 |
 | 3 | 外殼 | 統一頁尾 | `#ka-footer-mount`（`.ka-footer`） | 附知識首頁、元件展間、GitHub 連結 |
 | 4 | 骨架 | Hero 頁首 | `.ka-hero`（可選 `.ka-hero--center`）、`.ka-eyebrow`、`.ka-lead`、`.ka-meta-row`、`.ka-hero__actions` | 單欄左對齊（內頁）或置中編輯風（目錄首頁）頁首排版 |
@@ -78,7 +78,7 @@ window.KA_SITE = {
 | 15 | 互動 | 按鈕與分段切換 | `.ka-btn`（`--primary`/`--ok`/`--warn`/`--danger`/`--ghost`/`--sm`）、`.ka-segmented` | 統一按鈕與選項群組 |
 | 16 | 互動 | 分頁與情境選擇卡 | `.ka-tabs[data-ka-tabs]` + `[data-ka-tab]`、`.ka-scenario-tabs` | 宣告式切換對應面板與 `aria-selected` |
 | 17 | 互動 | 滑桿控制組 | `.ka-control-group`、`.ka-control-head`、`.ka-control-val`、`.ka-range` | 跨瀏覽器自訂軌道滑桿 |
-| 18 | 互動 | 動畫播放控制列 | `.ka-playback` + `KA.createPlaybackController(opts)` | 播放/暫停、上下步、重設、進度點、倍速切換 |
+| 18 | 互動 | 動畫播放控制列 | `.ka-playback` + `KA.createPlaybackController(opts)` | 播放／暫停、上下步、重設、進度點、倍速切換 |
 | 19 | 互動 | 互動舞台與敘事日誌 | `.ka-stage`、`.ka-legend`、`.ka-canvas-wrap`、`.ka-narrative`、`.ka-log` | 搭配 `KA.setupHiDPICanvas()` 與 `KA.getPalette()` |
 | 20 | 目錄 | 篩選膠囊與搜尋列 | `.ka-filter-bar`、`.ka-filter-pills`、`.ka-filter-pill`、`.ka-search` | 總站與各知識庫目錄共用 |
 
@@ -90,7 +90,7 @@ window.KA_SITE = {
 - `KA.setTheme(theme)` → 設定並同步 `localStorage('ka-theme')`，觸發 `ka:themechange` 事件（`e.detail = { theme, palette }`）
 - `KA.toggleTheme()` → 切換淺色／深色並回傳新主題
 - `KA.setAccent(accent)` → 即時切換主色（`'teal' | 'emerald' | 'blue' | 'amber' | 'violet' | 'rose'`）
-- `KA.getPalette()` → 回傳當前主題下所有 `--ka-*` 計算後色彩值（Canvas 繪圖必用）
+- `KA.getPalette()` → 回傳當前主題下主要的 `--ka-*` 計算後色彩值（含表面、邊框、文字、主色與語意色，不含 `--ka-header-bg` 與 `--ka-code-*`；Canvas 繪圖必用）
 - `KA.setupHiDPICanvas(canvas, logicalHeight)` → 自動處理 DPR 縮放，回傳 `{ ctx, width, height, dpr }`
 - `KA.getRecentVisits()` / `KA.clearRecentVisits()` → 讀取或清除同源最近瀏覽紀錄
 - `KA.createPlaybackController(opts)` → 傳入 `{ container, stepCount, intervalMs, speeds, playBtn, prevBtn, nextBtn, resetBtn, dotsContainer, speedButtons, onStep }`，回傳 `{ play, pause, toggle, next, prev, reset, goTo, setStepCount, setSpeed, getState, destroy }`

@@ -32,7 +32,7 @@ window.KA_REGISTRY = {
         '以互動動畫、故障注入模擬與適用邊界分析拆解分散式交易與後端架構模式（收錄 Transactional Outbox & Inbox 等）。',
       tags: ['Outbox & Inbox', 'Distributed Systems', 'PostgreSQL', 'Idempotency'],
       topicCount: 1,
-      updatedAt: '2026-12-25'
+      updatedAt: '2026-12-26'
     },
     {
       id: 'investment-guide',
@@ -47,7 +47,7 @@ window.KA_REGISTRY = {
         '涵蓋股票、債券、期貨、選擇權與跨商品總經沙盒的互動視覺化金融研究指南。',
       tags: ['Stocks', 'Bonds', 'Futures', 'Options', 'Macro'],
       topicCount: 5,
-      updatedAt: '2026-12-25'
+      updatedAt: '2026-12-26'
     },
     {
       id: 'containers-guide',
@@ -62,7 +62,7 @@ window.KA_REGISTRY = {
         '從 VM 與容器本質差異、Linux 三大核心基石（Namespaces / cgroups / OverlayFS）、映像檔生命週期到 OCI 生態系的互動視覺化容器指南。',
       tags: ['Containers', 'Namespaces', 'cgroups', 'OverlayFS', 'OCI'],
       topicCount: 1,
-      updatedAt: '2026-12-25'
+      updatedAt: '2026-12-26'
     },
     {
       id: 'k8s-guide',
@@ -77,7 +77,7 @@ window.KA_REGISTRY = {
         '從叢集架構、Pod、Probe、RollingUpdate、Service、Gateway API 到 HPA 自動擴縮的 7 課互動教學。',
       tags: ['Kubernetes', 'Deployment', 'Gateway API', 'HPA'],
       topicCount: 7,
-      updatedAt: '2026-12-25'
+      updatedAt: '2026-12-26'
     },
     {
       id: 'terraform-guide',
@@ -92,7 +92,7 @@ window.KA_REGISTRY = {
         '以 GCP（VPC / GCE / GCS / GKE / Cloud SQL / WIF）為主軸的互動式 IaC 教學：涵蓋宣告式原理、GCS 原生鎖定與 Drift 沙盒、DAG 平行與 for_each 陷阱實測，以及零靜態金鑰 CI/CD 流程。',
       tags: ['Terraform', 'GCP', 'IaC', 'GCS State', 'Modules', 'CI/CD'],
       topicCount: 4,
-      updatedAt: '2026-12-25'
+      updatedAt: '2026-12-26'
     }
   ]
 };
