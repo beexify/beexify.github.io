@@ -437,7 +437,7 @@
               '<div class="ka-drawer__section-label">跨知識庫切換</div>' +
               '<select class="ka-select" id="ka-drawer-repo-select" aria-label="切換其他知識庫">' + repoOptionsHtml + '</select>' +
               '<div style="display:flex;gap:0.5rem;flex-wrap:wrap;">' +
-                (!site.isHub ? '<a class="ka-btn ka-btn--sm" href="' + esc(hubUrl) + '">← 返回知識首頁</a>' : '') +
+                (showHubBack ? '<a class="ka-btn ka-btn--sm" href="' + esc(hubUrl) + '">← 返回知識首頁</a>' : '') +
                 '<a class="ka-btn ka-btn--sm" href="' + esc(repoUrl) + '" target="_blank" rel="noopener noreferrer">GitHub 原始碼</a>' +
               '</div>' +
             '</div>' +

@@ -223,7 +223,7 @@
               <div class="ka-metric__sub">涵蓋 3 天重試 + 4 天緩衝</div>
             </div>
             <div class="ka-metric">
-              <div class="ka-metric__label">框架依賴數</div>
+              <div class="ka-metric__label">建置步驟數</div>
               <div class="ka-metric__value">0 Build</div>
               <div class="ka-metric__sub">純靜態單一 CSS + JS</div>
             </div>
@@ -352,8 +352,8 @@ window.<span class="tok-fn">addEventListener</span>(<span class="tok-str">'ka:th
               <div class="ka-code" data-ka-copy>
                 <div class="ka-code__bar"><span class="ka-code__title">declarative-tabs.html</span></div>
                 <div class="ka-code__body"><pre><code>&lt;div class="ka-tabs" data-ka-tabs role="tablist"&gt;
-  &lt;button class="ka-tab is-active" data-ka-tab="a" aria-controls="panel-a"&gt;Tab A&lt;/button&gt;
-  &lt;button class="ka-tab" data-ka-tab="b" aria-controls="panel-b"&gt;Tab B&lt;/button&gt;
+  &lt;button type="button" class="ka-tab is-active" data-ka-tab="a" aria-controls="panel-a" role="tab"&gt;Tab A&lt;/button&gt;
+  &lt;button type="button" class="ka-tab" data-ka-tab="b" aria-controls="panel-b" role="tab"&gt;Tab B&lt;/button&gt;
 &lt;/div&gt;
 &lt;div id="panel-a"&gt;Panel A&lt;/div&gt;
 &lt;div id="panel-b" hidden&gt;Panel B&lt;/div&gt;</code></pre></div>
@@ -385,7 +385,7 @@ window.<span class="tok-fn">addEventListener</span>(<span class="tok-str">'ka:th
                 <!-- 19. Stage + Legend + Canvas + Narrative -->
                 <div class="ka-stage">
                   <div class="ka-legend">
-                    <span class="ka-legend__item"><span class="ka-legend__swatch" style="background:var(--ka-accent)"></span>訊號波型</span>
+                    <span class="ka-legend__item"><span class="ka-legend__swatch" style="background:var(--ka-accent)"></span>訊號波形</span>
                     <span class="ka-legend__item"><span class="ka-legend__swatch" style="background:var(--ka-ok)"></span>安全節點</span>
                     <span class="ka-legend__item"><span class="ka-legend__swatch" style="background:var(--ka-warn)"></span>當前取樣步進</span>
                   </div>
