@@ -332,7 +332,7 @@ window.<span class="tok-fn">addEventListener</span>(<span class="tok-str">'ka:th
               <button type="button" class="ka-tab is-active" data-ka-tab="tab-a" aria-controls="panel-tab-a" role="tab">分頁一：情境選擇卡</button>
               <button type="button" class="ka-tab" data-ka-tab="tab-b" aria-controls="panel-tab-b" role="tab">分頁二：程式碼範例</button>
             </div>
-            <div id="panel-tab-a">
+            <div id="panel-tab-a" role="tabpanel">
               <div class="ka-scenario-tabs" id="demo-scenario-tabs">
                 <button type="button" class="ka-scenario-tab is-active" data-demo-sc="0">
                   <span class="ka-scenario-tab__type ka-scenario-tab__type--good">✅ 正確範例</span>
@@ -348,15 +348,15 @@ window.<span class="tok-fn">addEventListener</span>(<span class="tok-str">'ka:th
                 </button>
               </div>
             </div>
-            <div id="panel-tab-b" hidden>
+            <div id="panel-tab-b" role="tabpanel" hidden>
               <div class="ka-code" data-ka-copy>
                 <div class="ka-code__bar"><span class="ka-code__title">declarative-tabs.html</span></div>
                 <div class="ka-code__body"><pre><code>&lt;div class="ka-tabs" data-ka-tabs role="tablist"&gt;
   &lt;button type="button" class="ka-tab is-active" data-ka-tab="a" aria-controls="panel-a" role="tab"&gt;Tab A&lt;/button&gt;
   &lt;button type="button" class="ka-tab" data-ka-tab="b" aria-controls="panel-b" role="tab"&gt;Tab B&lt;/button&gt;
 &lt;/div&gt;
-&lt;div id="panel-a"&gt;Panel A&lt;/div&gt;
-&lt;div id="panel-b" hidden&gt;Panel B&lt;/div&gt;</code></pre></div>
+&lt;div id="panel-a" role="tabpanel"&gt;Panel A&lt;/div&gt;
+&lt;div id="panel-b" role="tabpanel" hidden&gt;Panel B&lt;/div&gt;</code></pre></div>
               </div>
             </div>
           </div>
