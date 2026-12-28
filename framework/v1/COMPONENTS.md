@@ -80,7 +80,7 @@ window.KA_SITE = {
 | 17 | 互動 | 滑桿控制組 | `.ka-control-group`、`.ka-control-head`、`.ka-control-val`、`.ka-range` | 跨瀏覽器自訂軌道滑桿 |
 | 18 | 互動 | 動畫播放控制列 | `.ka-playback` + `KA.createPlaybackController(opts)` | 播放／暫停、上下步、重設、進度點、倍速切換 |
 | 19 | 互動 | 互動舞台與敘事日誌 | `.ka-stage`、`.ka-legend`、`.ka-canvas-wrap`、`.ka-narrative`、`.ka-log` | 搭配 `KA.setupHiDPICanvas()` 與 `KA.getPalette()` |
-| 20 | 目錄 | 篩選膠囊與搜尋列 | `.ka-filter-bar`、`.ka-filter-pills`、`.ka-filter-pill`、`.ka-search` | 總站與各知識庫目錄共用 |
+| 20 | 目錄 | 篩選膠囊、搜尋列與目錄卡 | `.ka-filter-bar`、`.ka-filter-pills`、`.ka-filter-pill`、`.ka-search`、`.ka-catalog-section`、`.ka-topic-grid`、`.ka-topic-card`、`.ka-chip`、`.ka-roadmap-card`、`.ka-empty-state`、`.ka-bridge-callout` | 總站與各知識庫目錄共用（雙欄目錄卡、等寬標籤膠囊、路線圖卡、空狀態與跨站銜接提示框） |
 
 ---
 

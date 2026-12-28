@@ -176,7 +176,7 @@
 | 斷點 | 版面調整行為 |
 | :--- | :--- |
 | `<= 1024px` | `.ka-page-layout` 收斂為單欄、`.ka-toc` 改為靜態橫向膠囊列、`.ka-grid-3` 降為 2 欄、`.ka-split` 收斂為單欄；Header 隱藏麵包屑／橫列導覽／頁內下拉選單並顯示漢堡選單按鈕 |
-| `<= 960px` | `.ka-search` 展開為全寬輸入列 |
+| `<= 960px` | `.ka-search` 展開為全寬輸入列、`.ka-topic-card` 收斂為單欄 |
 | `<= 820px` | `.ka-scenario-tabs` 收斂為單欄 |
 | `<= 768px` | `.ka-grid-2` / `.ka-grid-3` / `.ka-pager` 收斂為單欄；Header 隱藏跨 Repo 下拉選單與主題／GitHub 按鈕文字，改以 34px 圖示按鈕呈現 |
 | `<= 480px` | Header 隱藏「知識首頁」文字標籤與 GitHub 按鈕，縮小 `.ka-brand` 字級至 `--ka-text-sm` |

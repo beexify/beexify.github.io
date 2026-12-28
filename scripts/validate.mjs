@@ -494,6 +494,57 @@ for (const repo of mountedSiblingRepos) {
   }
 }
 
+// 9c. Full registry.js <-> site.config.js sync across all mounted sibling repos
+try {
+  const regPath = path.join(ROOT, 'framework', 'v1', 'registry.js');
+  const regSandbox = { window: {} };
+  vm.runInNewContext(fs.readFileSync(regPath, 'utf8'), regSandbox, { filename: 'registry.js' });
+  const regRepos = (regSandbox.window.KA_REGISTRY && regSandbox.window.KA_REGISTRY.repos) || [];
+  const regById = new Map(regRepos.map((r) => [r.id, r]));
+
+  for (const repo of mountedSiblingRepos) {
+    const regEntry = regById.get(repo.name);
+    const cfgPath = path.join(repo.dir, 'site.config.js');
+    if (!regEntry || !fs.existsSync(cfgPath)) continue;
+
+    try {
+      const sb = { window: {} };
+      for (const dataRel of [path.join('data', 'topics.js'), path.join('data', 'patterns.js'), path.join('shared', 'topics.js')]) {
+        const dataPath = path.join(repo.dir, dataRel);
+        if (fs.existsSync(dataPath)) {
+          vm.runInNewContext(fs.readFileSync(dataPath, 'utf8'), sb, { filename: dataRel });
+        }
+      }
+      vm.runInNewContext(fs.readFileSync(cfgPath, 'utf8'), sb, { filename: `${repo.name}/site.config.js` });
+      const site = sb.window.KA_SITE;
+      if (!site || typeof site !== 'object') {
+        throw new Error('window.KA_SITE is missing');
+      }
+      for (const key of ['id', 'title', 'zhTitle', 'accent', 'repoUrl']) {
+        if (site[key] !== regEntry[key]) {
+          throw new Error(`${key} mismatch (site="${site[key]}" vs registry="${regEntry[key]}")`);
+        }
+      }
+      const pages = Array.isArray(site.pages) ? site.pages : [];
+      const nonHomePages = pages.filter((p) => p && p.id !== 'home');
+      if (nonHomePages.length !== regEntry.topicCount) {
+        throw new Error(`topicCount mismatch (site non-home pages=${nonHomePages.length} vs registry=${regEntry.topicCount})`);
+      }
+      for (const p of pages) {
+        const targetPath = path.join(repo.dir, p.path);
+        if (!fs.existsSync(targetPath)) {
+          throw new Error(`page "${p.id}" path missing on disk: ${p.path}`);
+        }
+      }
+      pass(`registry sync (${repo.name})`, `${nonHomePages.length} page(s), metadata matched`);
+    } catch (err) {
+      fail(`registry sync (${repo.name})`, err.message);
+    }
+  }
+} catch (err) {
+  fail('registry sync (loader)', err.message);
+}
+
 // 10. Zero hardcoded colors audit across all mounted Knowledge Atlas repos
 function collectColorAuditFiles(dir, skipTopLevelDirs = new Set(), results = [], isRoot = true) {
   if (!fs.existsSync(dir)) return results;

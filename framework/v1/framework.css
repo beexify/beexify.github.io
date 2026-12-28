@@ -1992,6 +1992,163 @@
     white-space: nowrap;
   }
 
+  /* Tier 2 Shared Catalog Cards, Chips, Roadmap & Bridge Callout */
+  .ka-catalog-section {
+    padding-top: 2.25rem;
+  }
+
+  .ka-topic-grid {
+    display: grid;
+    gap: var(--ka-space-6);
+  }
+
+  .ka-topic-card {
+    display: grid;
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.95fr);
+    gap: 1.75rem;
+    padding: 1.75rem;
+    align-items: center;
+  }
+
+  .ka-topic-card > * {
+    min-width: 0;
+  }
+
+  .ka-topic-card__badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+    margin-bottom: 0.8rem;
+  }
+
+  .ka-topic-card__title {
+    font-size: 1.48rem;
+    margin-bottom: 0.25rem;
+  }
+
+  .ka-topic-card__subtitle {
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--ka-accent);
+    margin-bottom: 0.8rem;
+  }
+
+  .ka-topic-card__summary {
+    color: var(--ka-ink-2);
+    margin-bottom: 1rem;
+  }
+
+  .ka-topic-card__highlights {
+    margin: 0 0 1.2rem;
+    padding-left: 1.15rem;
+    color: var(--ka-ink-2);
+    font-size: 0.92rem;
+  }
+
+  .ka-topic-card__highlights li {
+    margin-bottom: 0.35rem;
+  }
+
+  .ka-topic-card__tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin-bottom: 1.25rem;
+  }
+
+  .ka-chip {
+    font-family: var(--ka-font-mono);
+    font-size: var(--ka-text-xs);
+    padding: 0.14rem 0.5rem;
+    border-radius: var(--ka-radius-xs);
+    background-color: var(--ka-recessed);
+    border: 1px solid var(--ka-border);
+    color: var(--ka-ink-2);
+  }
+
+  .ka-topic-card__preview {
+    background-color: var(--ka-recessed);
+    border: 1px solid var(--ka-border);
+    border-radius: var(--ka-radius-md);
+    padding: 1.05rem;
+  }
+
+  .ka-topic-card__caption {
+    margin-top: var(--ka-space-3);
+    font-family: var(--ka-font-mono);
+    font-size: var(--ka-text-xs);
+    color: var(--ka-muted);
+    display: flex;
+    justify-content: space-between;
+    gap: var(--ka-space-2);
+    flex-wrap: wrap;
+  }
+
+  .ka-roadmap-card {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 0.9rem;
+    border-style: dashed;
+    border-color: var(--ka-border-strong);
+    background-color: var(--ka-surface);
+  }
+
+  .ka-roadmap-card__head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.45rem;
+  }
+
+  .ka-roadmap-card__order {
+    font-family: var(--ka-font-mono);
+    font-size: var(--ka-text-xs);
+    font-weight: 700;
+    color: var(--ka-muted);
+  }
+
+  .ka-roadmap-card__title {
+    font-size: 1.08rem;
+    line-height: 1.38;
+    margin: 0;
+  }
+
+  .ka-roadmap-card__sub {
+    font-size: 0.86rem;
+    font-weight: 600;
+    color: var(--ka-accent);
+    margin: 0;
+  }
+
+  .ka-roadmap-card__desc {
+    font-size: 0.88rem;
+    color: var(--ka-ink-2);
+    margin: 0;
+  }
+
+  .ka-empty-state {
+    padding: 2.25rem;
+    text-align: center;
+    color: var(--ka-ink-2);
+  }
+
+  .ka-bridge-callout {
+    margin-top: var(--ka-space-6);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--ka-space-4);
+  }
+
+  .ka-bridge-callout__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.55rem;
+  }
+
   @media (max-width: 960px) {
     .ka-search {
       width: 100%;
@@ -2004,6 +2161,11 @@
 
     .ka-search__input {
       width: 100%;
+    }
+
+    .ka-topic-card {
+      grid-template-columns: minmax(0, 1fr);
+      padding: 1.3rem;
     }
   }
 }
