@@ -4,7 +4,7 @@
 
 - **線上首頁**：[https://beexify.github.io/](https://beexify.github.io/)
 - **共通元件即時展間**：[https://beexify.github.io/showcase/](https://beexify.github.io/showcase/)
-- **設計系統與 AI 規範**：[`DESIGN.md`](./DESIGN.md) · [`framework/v1/AI_GUIDE.md`](./framework/v1/AI_GUIDE.md) · [`framework/v1/COMPONENTS.md`](./framework/v1/COMPONENTS.md)
+- **設計系統與 AI 規範**：[`AGENTS.md`](./AGENTS.md) · [`DESIGN.md`](./DESIGN.md) · [`framework/v1/COMPONENTS.md`](./framework/v1/COMPONENTS.md) · [`knowledge-atlas-framework` Skill](./.agents/skills/knowledge-atlas-framework/SKILL.md)
 
 ---
 
@@ -13,15 +13,17 @@
 ```text
 beexify.github.io/
 ├── .nojekyll
+├── AGENTS.md                   # 全站共通 AI 規範（Always-on 紅線與入口）
 ├── DESIGN.md                   # 完整 --ka-* Design Tokens 與視覺系統規範
+├── .agents/skills/knowledge-atlas-framework/
+│   └── SKILL.md                # AI 建站 SOP、版型細則與三層元件決策流程
 ├── index.html                  # Knowledge Atlas 中央知識首頁
 ├── showcase/index.html         # 設計系統 Tokens 與 20 項 .ka-* 共通元件即時展間
 ├── framework/v1/
 │   ├── framework.css           # 單一分區 CSS（@layer + Tokens/Base/Shell/20 元件）
 │   ├── registry.js             # 中央知識庫單一真相註冊表
 │   ├── ka.js                   # 外殼渲染、跨站狀態同步與互動控制器引擎
-│   ├── COMPONENTS.md           # 元件規格速查手冊
-│   └── AI_GUIDE.md             # AI 建站 SOP 與三層元件決策規範
+│   └── COMPONENTS.md           # 元件規格速查手冊、window.KA API 與按需 CDN
 ├── templates/repo-starter/     # 新知識 Repo 標準起手式範本
 └── scripts/
     ├── validate.mjs            # 零依賴一致性與語法檢查腳本

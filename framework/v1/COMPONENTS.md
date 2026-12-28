@@ -97,17 +97,16 @@ window.KA_SITE = {
 
 ---
 
-## 四、`--ka-*` CSS Tokens
+## 四、核准按需 CDN 套件（0 框架耦合）
 
-完整淺色／深色色票與設計規格請見 [`../../DESIGN.md`](../../DESIGN.md)。
+`framework.css` 本身不綁定任何外部套件；僅在需要該功能的頁面 `<head>` / `<body>` 按需引入鎖版 CDN：
 
-- **畫布與表面**：`--ka-canvas`、`--ka-surface`、`--ka-recessed`、`--ka-elevated`、`--ka-header-bg`、`--ka-backdrop`、`--ka-grid-line`、`--ka-grid-axis`
-- **程式碼面板、語法高亮與差異色**：`--ka-code-bg`、`--ka-code-bar`、`--ka-code-border`、`--ka-code-ink`、`--ka-code-muted`、`--ka-code-btn-bg`、`--ka-code-btn-bg-hover`、`--ka-code-btn-border`、`--ka-tok-kw`、`--ka-tok-type`、`--ka-tok-str`、`--ka-tok-cmt`、`--ka-tok-num`、`--ka-tok-fn`、`--ka-diff-add-fg/bg`、`--ka-diff-chg-fg/bg`、`--ka-diff-del-fg/bg`、`--ka-diff-rep-fg/bg`
-- **文字與邊框**：`--ka-ink`、`--ka-ink-2`、`--ka-muted`、`--ka-border`、`--ka-border-strong`
-- **主色**：`--ka-accent`、`--ka-accent-hover`、`--ka-accent-soft`、`--ka-accent-border`、`--ka-accent-fg`
-- **語意色**：`--ka-ok` / `--ka-warn` / `--ka-danger` / `--ka-info`（各自含 `-soft`、`-border` 與 `-fg` 變體）
-- **圖表分類色票**：`--ka-chart-1`、`--ka-chart-2`、`--ka-chart-3`、`--ka-chart-4`、`--ka-chart-5`、`--ka-chart-6`
-- **字體、字級與行高**：`--ka-font-sans`、`--ka-font-mono`、`--ka-text-xs/sm/md/base/lg/xl/2xl/3xl`、`--ka-leading-tight/snug/normal`
-- **間距階梯（4px 基準）**：`--ka-space-1`、`--ka-space-2`、`--ka-space-3`、`--ka-space-4`、`--ka-space-5`、`--ka-space-6`、`--ka-space-8`、`--ka-space-10`、`--ka-space-12`、`--ka-space-16`
-- **圓角、陰影與版面**：`--ka-radius-xs/sm/md/lg/pill`、`--ka-shadow-xs/sm/md`、`--ka-container`、`--ka-header-h`
-- **動效與圖層層級**：`--ka-duration-fast/base/slow`、`--ka-ease-standard`、`--ka-z-base/sticky/drawer/header/popover/modal`
+- **程式碼語法高亮（`highlight.js`）**：搭配深色主題或自訂對應 `.ka-code` 深色底；簡單片段仍可用內建 `.tok-kw` / `.tok-type` / `.tok-str` / `.tok-cmt` / `.tok-num` / `.tok-fn`。
+- **數學公式排版（`KaTeX`）**：文字自動繼承 `currentColor`，天然相容淺色／深色。
+- **數據圖表（`Chart.js`）**：繪製顏色必讀 `KA.getPalette()` 並監聽 `ka:themechange` 重繪。
+
+---
+
+## 五、`--ka-*` Design Tokens
+
+完整淺色／深色色票數值、間距、字級、圓角、陰影與動效規格以 [`../../DESIGN.md`](../../DESIGN.md) 為單一真相來源。

@@ -4,16 +4,16 @@
 
 ---
 
-## 一、視覺哲學與架構原則
+## 一、視覺哲學與 CSS 分層
+
+> 全站架構原則、統一外殼紅線與 Tier 1/2/3 作業流程見 [`AGENTS.md`](./AGENTS.md) 與 [`.agents/skills/knowledge-atlas-framework/SKILL.md`](./.agents/skills/knowledge-atlas-framework/SKILL.md)。
 
 - **溫潤編輯風（Warm Editorial Paper）× 清晰板岩深色（Crisp Slate）**：淺色模式以紙質底色 `#F8F6F1` 搭配 `#1D222B` 墨色文字降低長時間閱讀疲勞；深色模式以 `#11151B` / `#181E27` 層次區隔畫布與卡片。
-- **純靜態零建置**：全站僅使用原生 HTML / CSS / Vanilla JS（不導入 Vite、Webpack 或 Tailwind CLI）。
 - **單檔分區 CSS `@layer`**：[`framework/v1/framework.css`](./framework/v1/framework.css) 禁止使用 `@import`，固定宣告順序為：
   ```css
   @layer ka.reset, ka.tokens, ka.base, ka.shell, ka.components;
   ```
   子 Repo 的局部樣式（Tier 3）未分層並置於 `framework.css` 之後載入即可自然覆寫，避免濫用 `!important`。
-- **統一外殼與單欄 Hero**：禁止在 Header 新增自訂按鈕或領域插槽（偏好切換置於內文控制列或 `.ka-inset`）；目錄首頁採用置中 `.ka-hero.ka-hero--center`，含全寬公式橫幅或控制列的主題內頁採用左對齊 `.ka-hero`。
 
 ---
 
@@ -192,12 +192,12 @@
 
 ---
 
-## 五、變更與驗證檢核清單
+## 五、Token 變更檢核
 
-修改任何 Design Token 或 Tier 2 共通元件時，請依序完成：
+修改任何 Design Token 時，請依序完成（Tier 2 共通元件升級流程見 [`.agents/skills/knowledge-atlas-framework/SKILL.md`](./.agents/skills/knowledge-atlas-framework/SKILL.md)）：
 
-1. 更新 [`framework/v1/framework.css`](./framework/v1/framework.css)（維持單檔無 `@import` 與 `@layer` 宣告順序）。
-2. 同步更新 [`showcase/index.html`](./showcase/index.html) 的 `#cat-tokens` 預覽或對應元件範例。
-3. 同步更新本文件 [`DESIGN.md`](./DESIGN.md) 與 [`framework/v1/COMPONENTS.md`](./framework/v1/COMPONENTS.md)（[`.agents/skills/knowledge-atlas-framework/SKILL.md`](./.agents/skills/knowledge-atlas-framework/SKILL.md) 不重複抄錄 Token 清冊，僅於架構原則或流程異動時更新）。
-4. 若新增核心 Token 群組，更新 [`scripts/validate.mjs`](./scripts/validate.mjs) 斷言並執行 `node scripts/validate.mjs` 確認全數 `PASS`（腳本亦會自動掃描所有已掛載 Repo 的零硬編碼色碼規範）。
+1. 更新 [`framework/v1/framework.css`](./framework/v1/framework.css) 的 `@layer ka.tokens`。
+2. 同步更新 [`showcase/index.html`](./showcase/index.html) 的 `#cat-tokens` 預覽。
+3. 同步更新本文件 [`DESIGN.md`](./DESIGN.md)。
+4. 若新增核心 Token 群組，更新 [`scripts/validate.mjs`](./scripts/validate.mjs) 斷言並執行 `node scripts/validate.mjs` 確認全數 `PASS`。
 5. 啟動 `node scripts/preview.mjs` 並於瀏覽器實測淺色／深色、領域主色切換、桌機（`1280px`）／手機（`390px`）寬度無溢位與對比異常。
