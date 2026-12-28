@@ -198,6 +198,6 @@
 
 1. 更新 [`framework/v1/framework.css`](./framework/v1/framework.css)（維持單檔無 `@import` 與 `@layer` 宣告順序）。
 2. 同步更新 [`showcase/index.html`](./showcase/index.html) 的 `#cat-tokens` 預覽或對應元件範例。
-3. 同步更新本文件 [`DESIGN.md`](./DESIGN.md)、[`framework/v1/COMPONENTS.md`](./framework/v1/COMPONENTS.md) 與全域 Skill `knowledge-atlas-framework`。
+3. 同步更新本文件 [`DESIGN.md`](./DESIGN.md) 與 [`framework/v1/COMPONENTS.md`](./framework/v1/COMPONENTS.md)（[`.agents/skills/knowledge-atlas-framework/SKILL.md`](./.agents/skills/knowledge-atlas-framework/SKILL.md) 不重複抄錄 Token 清冊，僅於架構原則或流程異動時更新）。
 4. 若新增核心 Token 群組，更新 [`scripts/validate.mjs`](./scripts/validate.mjs) 斷言並執行 `node scripts/validate.mjs` 確認全數 `PASS`（腳本亦會自動掃描所有已掛載 Repo 的零硬編碼色碼規範）。
 5. 啟動 `node scripts/preview.mjs` 並於瀏覽器實測淺色／深色、領域主色切換、桌機（`1280px`）／手機（`390px`）寬度無溢位與對比異常。

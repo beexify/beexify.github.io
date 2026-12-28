@@ -10,6 +10,6 @@
 4. **Tier 2 新元件升級與 Token 變更流程**：
    - 實作進 `framework/v1/framework.css`（`@layer ka.tokens` / `@layer ka.components`）與 `framework/v1/ka.js`。
    - 補齊 `showcase/index.html` 互動範例與可複製 HTML 片段（或 `#cat-tokens` 預覽）。
-   - 更新 `DESIGN.md`、`framework/v1/COMPONENTS.md`，並同步更新 Antigravity 全域 Skill `knowledge-atlas-framework`。
+   - 更新 `DESIGN.md`、`framework/v1/COMPONENTS.md`（本 Repo 的 [`.agents/skills/knowledge-atlas-framework/SKILL.md`](./.agents/skills/knowledge-atlas-framework/SKILL.md) 僅記錄原則與流程，僅於架構規範或工作流程異動時同步更新）。
 5. **嚴禁硬編碼色碼**：除 `framework/v1/framework.css` 的 `@layer ka.tokens` 與 [`DESIGN.md`](./DESIGN.md) 明列之 `.ka-select` Data URI SVG 箭頭例外外，全站（含 `showcase/`、`templates/` 與各子 Repo）禁止在 CSS、HTML、SVG 或 JS 中硬編碼 hex（`#...`）、`rgb()`/`rgba()`、`hsl()` 或具名色碼；所有色彩必讀 `--ka-*` Token 與 `KA.getPalette()`。
 6. **驗證必過**：每次提交前必須執行 `node scripts/validate.mjs`（含核心 Token 斷言與所有已掛載 Repo 之零硬編碼色碼自動掃描）並確認全數 `PASS`，且在 `node scripts/preview.mjs` 下實測淺色／深色與桌機／手機寬度。

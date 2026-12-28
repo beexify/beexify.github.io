@@ -33,7 +33,7 @@
    - **路徑 A（目前環境已掛載 `beexify/beexify.github.io`）**：
      1. 將新元件實作進 `beexify.github.io/framework/v1/framework.css`（`@layer ka.tokens` / `@layer ka.components`）與 `ka.js`。
      2. 在 `beexify.github.io/showcase/index.html` 補齊互動展示與可複製範例。
-     3. 更新 `DESIGN.md`、`COMPONENTS.md` 與全域 Skill（`knowledge-atlas-framework`），執行 `node scripts/validate.mjs` 驗證。
+     3. 更新 `DESIGN.md` 與 `COMPONENTS.md`（僅於架構原則或流程異動時同步更新 [`.agents/skills/knowledge-atlas-framework/SKILL.md`](../../.agents/skills/knowledge-atlas-framework/SKILL.md)），執行 `node scripts/validate.mjs` 驗證。
    - **路徑 B（目前僅開啟子 Repo、未掛載總站）**：
      1. 不可卡死。先在該子 Repo 的局部 CSS/JS 中以**主題專屬前綴**實作，加上 `/* TODO(ka-tier2): 待收編至 framework/v1/ */` 註解，並嚴格讀取 `--ka-*` 變數。
      2. 交付時主動附上一份「待收編至 `beexify.github.io/framework/v1/` 的元件補丁清單」，供下次開啟總站時一併升級。
