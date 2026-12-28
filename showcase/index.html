@@ -56,6 +56,8 @@
       height: 10px;
       border-radius: var(--ka-radius-pill);
       display: inline-block;
+      background-color: var(--ka-accent);
+      box-shadow: 0 0 0 1px var(--ka-surface);
     }
 
     .showcase-block {
@@ -446,12 +448,12 @@
           <div class="showcase-toolbar__group">
             <span class="showcase-toolbar__label">領域主色</span>
             <div class="ka-segmented" id="accent-switcher" role="group" aria-label="切換 6 組領域主色">
-              <button type="button" class="ka-segmented__btn is-active" data-accent="teal"><span class="accent-swatch"><span class="accent-dot" style="background:#1B616E"></span>teal</span></button>
-              <button type="button" class="ka-segmented__btn" data-accent="emerald"><span class="accent-swatch"><span class="accent-dot" style="background:#156B52"></span>emerald</span></button>
-              <button type="button" class="ka-segmented__btn" data-accent="blue"><span class="accent-swatch"><span class="accent-dot" style="background:#1E57A6"></span>blue</span></button>
-              <button type="button" class="ka-segmented__btn" data-accent="amber"><span class="accent-swatch"><span class="accent-dot" style="background:#9C530C"></span>amber</span></button>
-              <button type="button" class="ka-segmented__btn" data-accent="violet"><span class="accent-swatch"><span class="accent-dot" style="background:#5C43AD"></span>violet</span></button>
-              <button type="button" class="ka-segmented__btn" data-accent="rose"><span class="accent-swatch"><span class="accent-dot" style="background:#AD2D50"></span>rose</span></button>
+              <button type="button" class="ka-segmented__btn is-active" data-accent="teal"><span class="accent-swatch"><span class="accent-dot" data-ka-accent="teal"></span>teal</span></button>
+              <button type="button" class="ka-segmented__btn" data-accent="emerald"><span class="accent-swatch"><span class="accent-dot" data-ka-accent="emerald"></span>emerald</span></button>
+              <button type="button" class="ka-segmented__btn" data-accent="blue"><span class="accent-swatch"><span class="accent-dot" data-ka-accent="blue"></span>blue</span></button>
+              <button type="button" class="ka-segmented__btn" data-accent="amber"><span class="accent-swatch"><span class="accent-dot" data-ka-accent="amber"></span>amber</span></button>
+              <button type="button" class="ka-segmented__btn" data-accent="violet"><span class="accent-swatch"><span class="accent-dot" data-ka-accent="violet"></span>violet</span></button>
+              <button type="button" class="ka-segmented__btn" data-accent="rose"><span class="accent-swatch"><span class="accent-dot" data-ka-accent="rose"></span>rose</span></button>
             </div>
           </div>
           <div class="showcase-toolbar__group">
@@ -510,6 +512,18 @@
                 <button type="button" class="showcase-swatch" data-token="--ka-header-bg">
                   <span class="showcase-swatch__chip"><span class="showcase-swatch__fill" style="background:var(--ka-header-bg)"></span><span class="showcase-swatch__badge">已複製</span></span>
                   <span class="showcase-swatch__meta"><span class="showcase-swatch__name">--ka-header-bg</span><span class="showcase-swatch__val" data-token-val></span><span class="showcase-swatch__role">毛玻璃導覽列底色</span></span>
+                </button>
+                <button type="button" class="showcase-swatch" data-token="--ka-backdrop">
+                  <span class="showcase-swatch__chip"><span class="showcase-swatch__fill" style="background:var(--ka-backdrop)"></span><span class="showcase-swatch__badge">已複製</span></span>
+                  <span class="showcase-swatch__meta"><span class="showcase-swatch__name">--ka-backdrop</span><span class="showcase-swatch__val" data-token-val></span><span class="showcase-swatch__role">遮罩與聚焦背景</span></span>
+                </button>
+                <button type="button" class="showcase-swatch" data-token="--ka-grid-line">
+                  <span class="showcase-swatch__chip"><span class="showcase-swatch__fill" style="background:var(--ka-grid-line)"></span><span class="showcase-swatch__badge">已複製</span></span>
+                  <span class="showcase-swatch__meta"><span class="showcase-swatch__name">--ka-grid-line</span><span class="showcase-swatch__val" data-token-val></span><span class="showcase-swatch__role">舞台／圖表輔助格線</span></span>
+                </button>
+                <button type="button" class="showcase-swatch" data-token="--ka-grid-axis">
+                  <span class="showcase-swatch__chip"><span class="showcase-swatch__fill" style="background:var(--ka-grid-axis)"></span><span class="showcase-swatch__badge">已複製</span></span>
+                  <span class="showcase-swatch__meta"><span class="showcase-swatch__name">--ka-grid-axis</span><span class="showcase-swatch__val" data-token-val></span><span class="showcase-swatch__role">圖表座標軸與基準線</span></span>
                 </button>
                 <button type="button" class="showcase-swatch" data-token="--ka-border">
                   <span class="showcase-swatch__chip"><span class="showcase-swatch__fill" style="background:var(--ka-border)"></span><span class="showcase-swatch__badge">已複製</span></span>
@@ -575,6 +589,10 @@
                   <span class="showcase-swatch__chip"><span class="showcase-swatch__fill" style="background:var(--ka-ok-border)"></span><span class="showcase-swatch__badge">已複製</span></span>
                   <span class="showcase-swatch__meta"><span class="showcase-swatch__name">--ka-ok-border</span><span class="showcase-swatch__val" data-token-val></span><span class="showcase-swatch__role">成功邊框</span></span>
                 </button>
+                <button type="button" class="showcase-swatch" data-token="--ka-ok-fg">
+                  <span class="showcase-swatch__chip"><span class="showcase-swatch__fill" style="background:var(--ka-ok-fg)"></span><span class="showcase-swatch__badge">已複製</span></span>
+                  <span class="showcase-swatch__meta"><span class="showcase-swatch__name">--ka-ok-fg</span><span class="showcase-swatch__val" data-token-val></span><span class="showcase-swatch__role">成功實心前景色</span></span>
+                </button>
                 <button type="button" class="showcase-swatch" data-token="--ka-warn">
                   <span class="showcase-swatch__chip"><span class="showcase-swatch__fill" style="background:var(--ka-warn)"></span><span class="showcase-swatch__badge">已複製</span></span>
                   <span class="showcase-swatch__meta"><span class="showcase-swatch__name">--ka-warn</span><span class="showcase-swatch__val" data-token-val></span><span class="showcase-swatch__role">警告／邊界</span></span>
@@ -586,6 +604,10 @@
                 <button type="button" class="showcase-swatch" data-token="--ka-warn-border">
                   <span class="showcase-swatch__chip"><span class="showcase-swatch__fill" style="background:var(--ka-warn-border)"></span><span class="showcase-swatch__badge">已複製</span></span>
                   <span class="showcase-swatch__meta"><span class="showcase-swatch__name">--ka-warn-border</span><span class="showcase-swatch__val" data-token-val></span><span class="showcase-swatch__role">警告邊框</span></span>
+                </button>
+                <button type="button" class="showcase-swatch" data-token="--ka-warn-fg">
+                  <span class="showcase-swatch__chip"><span class="showcase-swatch__fill" style="background:var(--ka-warn-fg)"></span><span class="showcase-swatch__badge">已複製</span></span>
+                  <span class="showcase-swatch__meta"><span class="showcase-swatch__name">--ka-warn-fg</span><span class="showcase-swatch__val" data-token-val></span><span class="showcase-swatch__role">警告實心前景色</span></span>
                 </button>
                 <button type="button" class="showcase-swatch" data-token="--ka-danger">
                   <span class="showcase-swatch__chip"><span class="showcase-swatch__fill" style="background:var(--ka-danger)"></span><span class="showcase-swatch__badge">已複製</span></span>
@@ -599,6 +621,10 @@
                   <span class="showcase-swatch__chip"><span class="showcase-swatch__fill" style="background:var(--ka-danger-border)"></span><span class="showcase-swatch__badge">已複製</span></span>
                   <span class="showcase-swatch__meta"><span class="showcase-swatch__name">--ka-danger-border</span><span class="showcase-swatch__val" data-token-val></span><span class="showcase-swatch__role">錯誤邊框</span></span>
                 </button>
+                <button type="button" class="showcase-swatch" data-token="--ka-danger-fg">
+                  <span class="showcase-swatch__chip"><span class="showcase-swatch__fill" style="background:var(--ka-danger-fg)"></span><span class="showcase-swatch__badge">已複製</span></span>
+                  <span class="showcase-swatch__meta"><span class="showcase-swatch__name">--ka-danger-fg</span><span class="showcase-swatch__val" data-token-val></span><span class="showcase-swatch__role">錯誤實心前景色</span></span>
+                </button>
                 <button type="button" class="showcase-swatch" data-token="--ka-info">
                   <span class="showcase-swatch__chip"><span class="showcase-swatch__fill" style="background:var(--ka-info)"></span><span class="showcase-swatch__badge">已複製</span></span>
                   <span class="showcase-swatch__meta"><span class="showcase-swatch__name">--ka-info</span><span class="showcase-swatch__val" data-token-val></span><span class="showcase-swatch__role">資訊／脈絡</span></span>
@@ -610,6 +636,40 @@
                 <button type="button" class="showcase-swatch" data-token="--ka-info-border">
                   <span class="showcase-swatch__chip"><span class="showcase-swatch__fill" style="background:var(--ka-info-border)"></span><span class="showcase-swatch__badge">已複製</span></span>
                   <span class="showcase-swatch__meta"><span class="showcase-swatch__name">--ka-info-border</span><span class="showcase-swatch__val" data-token-val></span><span class="showcase-swatch__role">資訊邊框</span></span>
+                </button>
+                <button type="button" class="showcase-swatch" data-token="--ka-info-fg">
+                  <span class="showcase-swatch__chip"><span class="showcase-swatch__fill" style="background:var(--ka-info-fg)"></span><span class="showcase-swatch__badge">已複製</span></span>
+                  <span class="showcase-swatch__meta"><span class="showcase-swatch__name">--ka-info-fg</span><span class="showcase-swatch__val" data-token-val></span><span class="showcase-swatch__role">資訊實心前景色</span></span>
+                </button>
+              </div>
+            </div>
+
+            <div class="showcase-token-group">
+              <div class="showcase-token-group__title">多系列圖表分類色票（Categorical Chart Palette: --ka-chart-1 ~ 6）</div>
+              <div class="showcase-swatch-grid">
+                <button type="button" class="showcase-swatch" data-token="--ka-chart-1">
+                  <span class="showcase-swatch__chip"><span class="showcase-swatch__fill" style="background:var(--ka-chart-1)"></span><span class="showcase-swatch__badge">已複製</span></span>
+                  <span class="showcase-swatch__meta"><span class="showcase-swatch__name">--ka-chart-1</span><span class="showcase-swatch__val" data-token-val></span><span class="showcase-swatch__role">圖表序列 1（翠綠）</span></span>
+                </button>
+                <button type="button" class="showcase-swatch" data-token="--ka-chart-2">
+                  <span class="showcase-swatch__chip"><span class="showcase-swatch__fill" style="background:var(--ka-chart-2)"></span><span class="showcase-swatch__badge">已複製</span></span>
+                  <span class="showcase-swatch__meta"><span class="showcase-swatch__name">--ka-chart-2</span><span class="showcase-swatch__val" data-token-val></span><span class="showcase-swatch__role">圖表序列 2（天藍）</span></span>
+                </button>
+                <button type="button" class="showcase-swatch" data-token="--ka-chart-3">
+                  <span class="showcase-swatch__chip"><span class="showcase-swatch__fill" style="background:var(--ka-chart-3)"></span><span class="showcase-swatch__badge">已複製</span></span>
+                  <span class="showcase-swatch__meta"><span class="showcase-swatch__name">--ka-chart-3</span><span class="showcase-swatch__val" data-token-val></span><span class="showcase-swatch__role">圖表序列 3（琥珀）</span></span>
+                </button>
+                <button type="button" class="showcase-swatch" data-token="--ka-chart-4">
+                  <span class="showcase-swatch__chip"><span class="showcase-swatch__fill" style="background:var(--ka-chart-4)"></span><span class="showcase-swatch__badge">已複製</span></span>
+                  <span class="showcase-swatch__meta"><span class="showcase-swatch__name">--ka-chart-4</span><span class="showcase-swatch__val" data-token-val></span><span class="showcase-swatch__role">圖表序列 4（玫瑰）</span></span>
+                </button>
+                <button type="button" class="showcase-swatch" data-token="--ka-chart-5">
+                  <span class="showcase-swatch__chip"><span class="showcase-swatch__fill" style="background:var(--ka-chart-5)"></span><span class="showcase-swatch__badge">已複製</span></span>
+                  <span class="showcase-swatch__meta"><span class="showcase-swatch__name">--ka-chart-5</span><span class="showcase-swatch__val" data-token-val></span><span class="showcase-swatch__role">圖表序列 5（紫羅蘭）</span></span>
+                </button>
+                <button type="button" class="showcase-swatch" data-token="--ka-chart-6">
+                  <span class="showcase-swatch__chip"><span class="showcase-swatch__fill" style="background:var(--ka-chart-6)"></span><span class="showcase-swatch__badge">已複製</span></span>
+                  <span class="showcase-swatch__meta"><span class="showcase-swatch__name">--ka-chart-6</span><span class="showcase-swatch__val" data-token-val></span><span class="showcase-swatch__role">圖表序列 6（青藍）</span></span>
                 </button>
               </div>
             </div>
@@ -683,6 +743,44 @@
                   <button type="button" class="showcase-swatch" data-token="--ka-tok-fn">
                     <span class="showcase-swatch__chip"><span class="showcase-swatch__fill" style="background:var(--ka-tok-fn)"></span><span class="showcase-swatch__badge">已複製</span></span>
                     <span class="showcase-swatch__meta"><span class="showcase-swatch__name">--ka-tok-fn</span><span class="showcase-swatch__val" data-token-val></span><span class="showcase-swatch__role">.tok-fn 函式</span></span>
+                  </button>
+                </div>
+              </div>
+
+              <div class="showcase-token-group">
+                <div class="showcase-token-group__title">終端機與程式碼差異色票（Code Diff Tokens: --ka-diff-*）</div>
+                <div class="showcase-swatch-grid">
+                  <button type="button" class="showcase-swatch" data-token="--ka-diff-add-fg">
+                    <span class="showcase-swatch__chip"><span class="showcase-swatch__fill" style="background:var(--ka-diff-add-fg)"></span><span class="showcase-swatch__badge">已複製</span></span>
+                    <span class="showcase-swatch__meta"><span class="showcase-swatch__name">--ka-diff-add-fg</span><span class="showcase-swatch__val" data-token-val></span><span class="showcase-swatch__role">新增行前景文字</span></span>
+                  </button>
+                  <button type="button" class="showcase-swatch" data-token="--ka-diff-add-bg">
+                    <span class="showcase-swatch__chip"><span class="showcase-swatch__fill" style="background:var(--ka-diff-add-bg)"></span><span class="showcase-swatch__badge">已複製</span></span>
+                    <span class="showcase-swatch__meta"><span class="showcase-swatch__name">--ka-diff-add-bg</span><span class="showcase-swatch__val" data-token-val></span><span class="showcase-swatch__role">新增行背景底襯</span></span>
+                  </button>
+                  <button type="button" class="showcase-swatch" data-token="--ka-diff-chg-fg">
+                    <span class="showcase-swatch__chip"><span class="showcase-swatch__fill" style="background:var(--ka-diff-chg-fg)"></span><span class="showcase-swatch__badge">已複製</span></span>
+                    <span class="showcase-swatch__meta"><span class="showcase-swatch__name">--ka-diff-chg-fg</span><span class="showcase-swatch__val" data-token-val></span><span class="showcase-swatch__role">變更行前景文字</span></span>
+                  </button>
+                  <button type="button" class="showcase-swatch" data-token="--ka-diff-chg-bg">
+                    <span class="showcase-swatch__chip"><span class="showcase-swatch__fill" style="background:var(--ka-diff-chg-bg)"></span><span class="showcase-swatch__badge">已複製</span></span>
+                    <span class="showcase-swatch__meta"><span class="showcase-swatch__name">--ka-diff-chg-bg</span><span class="showcase-swatch__val" data-token-val></span><span class="showcase-swatch__role">變更行背景底襯</span></span>
+                  </button>
+                  <button type="button" class="showcase-swatch" data-token="--ka-diff-del-fg">
+                    <span class="showcase-swatch__chip"><span class="showcase-swatch__fill" style="background:var(--ka-diff-del-fg)"></span><span class="showcase-swatch__badge">已複製</span></span>
+                    <span class="showcase-swatch__meta"><span class="showcase-swatch__name">--ka-diff-del-fg</span><span class="showcase-swatch__val" data-token-val></span><span class="showcase-swatch__role">刪除行前景文字</span></span>
+                  </button>
+                  <button type="button" class="showcase-swatch" data-token="--ka-diff-del-bg">
+                    <span class="showcase-swatch__chip"><span class="showcase-swatch__fill" style="background:var(--ka-diff-del-bg)"></span><span class="showcase-swatch__badge">已複製</span></span>
+                    <span class="showcase-swatch__meta"><span class="showcase-swatch__name">--ka-diff-del-bg</span><span class="showcase-swatch__val" data-token-val></span><span class="showcase-swatch__role">刪除行背景底襯</span></span>
+                  </button>
+                  <button type="button" class="showcase-swatch" data-token="--ka-diff-rep-fg">
+                    <span class="showcase-swatch__chip"><span class="showcase-swatch__fill" style="background:var(--ka-diff-rep-fg)"></span><span class="showcase-swatch__badge">已複製</span></span>
+                    <span class="showcase-swatch__meta"><span class="showcase-swatch__name">--ka-diff-rep-fg</span><span class="showcase-swatch__val" data-token-val></span><span class="showcase-swatch__role">取代／重建前景文字</span></span>
+                  </button>
+                  <button type="button" class="showcase-swatch" data-token="--ka-diff-rep-bg">
+                    <span class="showcase-swatch__chip"><span class="showcase-swatch__fill" style="background:var(--ka-diff-rep-bg)"></span><span class="showcase-swatch__badge">已複製</span></span>
+                    <span class="showcase-swatch__meta"><span class="showcase-swatch__name">--ka-diff-rep-bg</span><span class="showcase-swatch__val" data-token-val></span><span class="showcase-swatch__role">取代／重建背景底襯</span></span>
                   </button>
                 </div>
               </div>

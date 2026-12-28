@@ -90,7 +90,7 @@ window.KA_SITE = {
 - `KA.setTheme(theme)` → 設定並同步 `localStorage('ka-theme')`，觸發 `ka:themechange` 事件（`e.detail = { theme, palette }`）
 - `KA.toggleTheme()` → 切換淺色／深色並回傳新主題
 - `KA.setAccent(accent)` → 即時切換主色（`'teal' | 'emerald' | 'blue' | 'amber' | 'violet' | 'rose'`）
-- `KA.getPalette()` → 回傳當前主題下主要的 `--ka-*` 計算後色彩值（含表面、邊框、文字、主色與語意色，不含 `--ka-header-bg` 與 `--ka-code-*`；Canvas 繪圖必用）
+- `KA.getPalette()` → 回傳當前主題下主要的 `--ka-*` 計算後色彩值（含表面、邊框、文字、主色、遮罩與格線 `backdrop` / `gridLine` / `gridAxis`、語意色及其實心前景 `okFg` / `warnFg` / `dangerFg` / `infoFg`，以及多系列圖表色票陣列 `charts`［`--ka-chart-1..6`］；不含 `--ka-header-bg` 與 `--ka-code-*`／`--ka-diff-*`；Canvas 與圖表繪圖必用）
 - `KA.setupHiDPICanvas(canvas, logicalHeight)` → 自動處理 DPR 縮放，回傳 `{ ctx, width, height, dpr }`
 - `KA.getRecentVisits()` / `KA.clearRecentVisits()` → 讀取或清除同源最近瀏覽紀錄
 - `KA.createPlaybackController(opts)` → 傳入 `{ container, stepCount, intervalMs, speeds, playBtn, prevBtn, nextBtn, resetBtn, dotsContainer, speedButtons, onStep }`，回傳 `{ play, pause, toggle, next, prev, reset, goTo, setStepCount, setSpeed, getState, destroy }`
@@ -101,11 +101,12 @@ window.KA_SITE = {
 
 完整淺色／深色色票與設計規格請見 [`../../DESIGN.md`](../../DESIGN.md)。
 
-- **畫布與表面**：`--ka-canvas`、`--ka-surface`、`--ka-recessed`、`--ka-elevated`、`--ka-header-bg`
-- **程式碼面板與語法高亮**：`--ka-code-bg`、`--ka-code-bar`、`--ka-code-border`、`--ka-code-ink`、`--ka-code-muted`、`--ka-code-btn-bg`、`--ka-code-btn-bg-hover`、`--ka-code-btn-border`、`--ka-tok-kw`、`--ka-tok-type`、`--ka-tok-str`、`--ka-tok-cmt`、`--ka-tok-num`、`--ka-tok-fn`
+- **畫布與表面**：`--ka-canvas`、`--ka-surface`、`--ka-recessed`、`--ka-elevated`、`--ka-header-bg`、`--ka-backdrop`、`--ka-grid-line`、`--ka-grid-axis`
+- **程式碼面板、語法高亮與差異色**：`--ka-code-bg`、`--ka-code-bar`、`--ka-code-border`、`--ka-code-ink`、`--ka-code-muted`、`--ka-code-btn-bg`、`--ka-code-btn-bg-hover`、`--ka-code-btn-border`、`--ka-tok-kw`、`--ka-tok-type`、`--ka-tok-str`、`--ka-tok-cmt`、`--ka-tok-num`、`--ka-tok-fn`、`--ka-diff-add-fg/bg`、`--ka-diff-chg-fg/bg`、`--ka-diff-del-fg/bg`、`--ka-diff-rep-fg/bg`
 - **文字與邊框**：`--ka-ink`、`--ka-ink-2`、`--ka-muted`、`--ka-border`、`--ka-border-strong`
 - **主色**：`--ka-accent`、`--ka-accent-hover`、`--ka-accent-soft`、`--ka-accent-border`、`--ka-accent-fg`
-- **語意色**：`--ka-ok` / `--ka-warn` / `--ka-danger` / `--ka-info`（各自含 `-soft` 與 `-border` 變體）
+- **語意色**：`--ka-ok` / `--ka-warn` / `--ka-danger` / `--ka-info`（各自含 `-soft`、`-border` 與 `-fg` 變體）
+- **圖表分類色票**：`--ka-chart-1`、`--ka-chart-2`、`--ka-chart-3`、`--ka-chart-4`、`--ka-chart-5`、`--ka-chart-6`
 - **字體、字級與行高**：`--ka-font-sans`、`--ka-font-mono`、`--ka-text-xs/sm/md/base/lg/xl/2xl/3xl`、`--ka-leading-tight/snug/normal`
 - **間距階梯（4px 基準）**：`--ka-space-1`、`--ka-space-2`、`--ka-space-3`、`--ka-space-4`、`--ka-space-5`、`--ka-space-6`、`--ka-space-8`、`--ka-space-10`、`--ka-space-12`、`--ka-space-16`
 - **圓角、陰影與版面**：`--ka-radius-xs/sm/md/lg/pill`、`--ka-shadow-xs/sm/md`、`--ka-container`、`--ka-header-h`

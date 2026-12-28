@@ -28,6 +28,9 @@
 | `--ka-recessed` | `#F0EDE6` | `#202836` | 內凹面板、行內 `code`、表格表頭、日誌底色 |
 | `--ka-elevated` | `#FFFFFF` | `#232D3D` | 高層級浮動表面與反白徽章前景 |
 | `--ka-header-bg` | `rgba(248, 246, 241, 0.92)` | `rgba(17, 21, 27, 0.90)` | 頂部導覽列毛玻璃底色 |
+| `--ka-backdrop` | `rgba(12, 16, 23, 0.56)` | `rgba(5, 8, 13, 0.72)` | 遮罩與聚焦背景 |
+| `--ka-grid-line` | `rgba(29, 34, 43, 0.08)` | `rgba(238, 242, 247, 0.08)` | 舞台／圖表輔助格線 |
+| `--ka-grid-axis` | `rgba(29, 34, 43, 0.28)` | `rgba(238, 242, 247, 0.28)` | 圖表座標軸與基準線 |
 | `--ka-border` | `#E2DDD3` | `#2A3445` | 一般分隔線與卡片邊框 |
 | `--ka-border-strong` | `#C9C1B3` | `#3E4C63` | 輸入框、按鈕、滑桿軌道等強調邊框 |
 | `--ka-ink` | `#1D222B` | `#EEF2F7` | 主標題與主要內文 |
@@ -47,18 +50,31 @@
 | `violet` | AI／機器學習 | `#5C43AD` / `#47328A` / `#F0ECFA` / `#B3A2E3` / `#FFFFFF` | `#A98FF9` / `#BEA9FB` / `rgba(169, 143, 249, 0.16)` / `rgba(169, 143, 249, 0.44)` / `#130D24` |
 | `rose` | 資安／系統排錯 | `#AD2D50` / `#8A213E` / `#FBECEF` / `#E09BB0` / `#FFFFFF` | `#F47296` / `#F790AD` / `rgba(244, 114, 150, 0.16)` / `rgba(244, 114, 150, 0.44)` / `#210910` |
 
-### 2.3 語意狀態色（Semantic Status）
+### 2.3 語意狀態色與圖表分類色票（Semantic Status & Categorical Charts）
 
 | 群組 | Token | 淺色模式（`light`） | 深色模式（`dark`） | 用途 |
 | :--- | :--- | :--- | :--- | :--- |
-| `ok` | `--ka-ok` / `-soft` / `-border` | `#1D6E4B` / `#E9F6EF` / `#8EC9AC` | `#4AC991` / `rgba(45, 178, 120, 0.16)` / `rgba(74, 201, 145, 0.42)` | 正確行為、安全邊界、成功回饋 |
-| `warn` | `--ka-warn` / `-soft` / `-border` | `#A3610E` / `#FCF3E3` / `#DFB56A` | `#F2AE49` / `rgba(242, 174, 73, 0.16)` / `rgba(242, 174, 73, 0.44)` | 邊界警示、重試與暫態風險 |
-| `danger` | `--ka-danger` / `-soft` / `-border` | `#B93225` / `#FDECEB` / `#E5A099` | `#F2756A` / `rgba(242, 117, 106, 0.16)` / `rgba(242, 117, 106, 0.44)` | 反例、故障、不可逆危險 |
-| `info` | `--ka-info` / `-soft` / `-border` | `#275C94` / `#EDF3FA` / `#8FB2D8` | `#69AEF8` / `rgba(105, 174, 248, 0.16)` / `rgba(105, 174, 248, 0.44)` | 背景脈絡、非同步佇列、系統資訊 |
+| `ok` | `--ka-ok` / `-soft` / `-border` / `-fg` | `#1D6E4B` / `#E9F6EF` / `#8EC9AC` / `#FFFFFF` | `#4AC991` / `rgba(45, 178, 120, 0.16)` / `rgba(74, 201, 145, 0.42)` / `#091912` | 正確行為、安全邊界、成功回饋 |
+| `warn` | `--ka-warn` / `-soft` / `-border` / `-fg` | `#A3610E` / `#FCF3E3` / `#DFB56A` / `#FFFFFF` | `#F2AE49` / `rgba(242, 174, 73, 0.16)` / `rgba(242, 174, 73, 0.44)` / `#1F1405` | 邊界警示、重試與暫態風險 |
+| `danger` | `--ka-danger` / `-soft` / `-border` / `-fg` | `#B93225` / `#FDECEB` / `#E5A099` / `#FFFFFF` | `#F2756A` / `rgba(242, 117, 106, 0.16)` / `rgba(242, 117, 106, 0.44)` / `#240B09` | 反例、故障、不可逆危險 |
+| `info` | `--ka-info` / `-soft` / `-border` / `-fg` | `#275C94` / `#EDF3FA` / `#8FB2D8` / `#FFFFFF` | `#69AEF8` / `rgba(105, 174, 248, 0.16)` / `rgba(105, 174, 248, 0.44)` / `#091524` | 背景脈絡、非同步佇列、系統資訊 |
+
+#### 多系列圖表分類色票（Categorical Chart Series Palette）
+
+校準自 6 組領域主色，供雷達圖、長條圖、折線圖等多序列視覺化透過 `var(--ka-chart-*)` 或 `KA.getPalette().charts` 取用。
+
+| Token | 淺色模式（`light`） | 深色模式（`dark`） | 對應色系 |
+| :--- | :--- | :--- | :--- |
+| `--ka-chart-1` | `#156B52` | `#3ED09F` | 翠綠（`emerald`） |
+| `--ka-chart-2` | `#1E57A6` | `#68ACFA` | 天藍（`blue`） |
+| `--ka-chart-3` | `#9C530C` | `#F0A944` | 琥珀（`amber`） |
+| `--ka-chart-4` | `#AD2D50` | `#F47296` | 玫瑰（`rose`） |
+| `--ka-chart-5` | `#5C43AD` | `#A98FF9` | 紫羅蘭（`violet`） |
+| `--ka-chart-6` | `#1B616E` | `#45C2D6` | 青藍（`teal`） |
 
 ### 2.4 程式碼面板與語法高亮色（Code Surface & Syntax Highlight）
 
-`.ka-code` 在淺色與深色模式下皆採用深灰板岩底色以保持高對比度；`--ka-code-btn-*` 與 `--ka-tok-*` 定義於 `:root, [data-theme="light"]` 並自然繼承至深色模式。
+`.ka-code` 在淺色與深色模式下皆採用深灰板岩底色以保持高對比度；`--ka-code-btn-*`、`--ka-tok-*` 與 `--ka-diff-*` 定義於 `:root, [data-theme="light"]` 並自然繼承至深色模式。
 
 | Token | 淺色模式／預設值 | 深色模式覆寫 | 對應元素／用途 |
 | :--- | :--- | :--- | :--- |
@@ -76,6 +92,14 @@
 | `--ka-tok-cmt` | `#94A3B8` | 繼承 | `.tok-cmt` 註解（斜體） |
 | `--ka-tok-num` | `#FDA4AF` | 繼承 | `.tok-num` 數值 |
 | `--ka-tok-fn` | `#E2E8F0` | 繼承 | `.tok-fn` 函式（粗體 `600`） |
+| `--ka-diff-add-fg` | `#86EFAC` | 繼承 | Diff 新增行前景文字 |
+| `--ka-diff-add-bg` | `rgba(34, 197, 94, 0.14)` | 繼承 | Diff 新增行背景底襯 |
+| `--ka-diff-chg-fg` | `#FCD34D` | 繼承 | Diff 變更行前景文字 |
+| `--ka-diff-chg-bg` | `rgba(245, 158, 11, 0.14)` | 繼承 | Diff 變更行背景底襯 |
+| `--ka-diff-del-fg` | `#FCA5A5` | 繼承 | Diff 刪除行前景文字 |
+| `--ka-diff-del-bg` | `rgba(239, 68, 68, 0.16)` | 繼承 | Diff 刪除行背景底襯 |
+| `--ka-diff-rep-fg` | `#FDBA74` | 繼承 | Diff 取代／重建前景文字 |
+| `--ka-diff-rep-bg` | `rgba(249, 115, 22, 0.18)` | 繼承 | Diff 取代／重建背景底襯 |
 
 ### 2.5 字體、字級階梯與行高（Typography）
 

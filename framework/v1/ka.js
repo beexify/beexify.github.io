@@ -108,7 +108,22 @@
       dangerBorder: css('--ka-danger-border'),
       info: css('--ka-info'),
       infoSoft: css('--ka-info-soft'),
-      infoBorder: css('--ka-info-border')
+      infoBorder: css('--ka-info-border'),
+      backdrop: css('--ka-backdrop'),
+      gridLine: css('--ka-grid-line'),
+      gridAxis: css('--ka-grid-axis'),
+      okFg: css('--ka-ok-fg'),
+      warnFg: css('--ka-warn-fg'),
+      dangerFg: css('--ka-danger-fg'),
+      infoFg: css('--ka-info-fg'),
+      charts: [
+        css('--ka-chart-1'),
+        css('--ka-chart-2'),
+        css('--ka-chart-3'),
+        css('--ka-chart-4'),
+        css('--ka-chart-5'),
+        css('--ka-chart-6')
+      ]
     };
   }
 

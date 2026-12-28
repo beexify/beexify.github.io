@@ -21,6 +21,9 @@
     --ka-recessed: #F0EDE6;
     --ka-elevated: #FFFFFF;
     --ka-header-bg: rgba(248, 246, 241, 0.92);
+    --ka-backdrop: rgba(12, 16, 23, 0.56);
+    --ka-grid-line: rgba(29, 34, 43, 0.08);
+    --ka-grid-axis: rgba(29, 34, 43, 0.28);
 
     /* Code Surface (Dark Slate across both themes) */
     --ka-code-bg: #1D222B;
@@ -37,6 +40,14 @@
     --ka-tok-cmt: #94A3B8;
     --ka-tok-num: #FDA4AF;
     --ka-tok-fn: #E2E8F0;
+    --ka-diff-add-fg: #86EFAC;
+    --ka-diff-add-bg: rgba(34, 197, 94, 0.14);
+    --ka-diff-chg-fg: #FCD34D;
+    --ka-diff-chg-bg: rgba(245, 158, 11, 0.14);
+    --ka-diff-del-fg: #FCA5A5;
+    --ka-diff-del-bg: rgba(239, 68, 68, 0.16);
+    --ka-diff-rep-fg: #FDBA74;
+    --ka-diff-rep-bg: rgba(249, 115, 22, 0.18);
 
     /* Borders */
     --ka-border: #E2DDD3;
@@ -51,18 +62,30 @@
     --ka-ok: #1D6E4B;
     --ka-ok-soft: #E9F6EF;
     --ka-ok-border: #8EC9AC;
+    --ka-ok-fg: #FFFFFF;
 
     --ka-warn: #A3610E;
     --ka-warn-soft: #FCF3E3;
     --ka-warn-border: #DFB56A;
+    --ka-warn-fg: #FFFFFF;
 
     --ka-danger: #B93225;
     --ka-danger-soft: #FDECEB;
     --ka-danger-border: #E5A099;
+    --ka-danger-fg: #FFFFFF;
 
     --ka-info: #275C94;
     --ka-info-soft: #EDF3FA;
     --ka-info-border: #8FB2D8;
+    --ka-info-fg: #FFFFFF;
+
+    /* Categorical Chart Series Palette */
+    --ka-chart-1: #156B52;
+    --ka-chart-2: #1E57A6;
+    --ka-chart-3: #9C530C;
+    --ka-chart-4: #AD2D50;
+    --ka-chart-5: #5C43AD;
+    --ka-chart-6: #1B616E;
 
     /* Default Accent: Teal (Architecture & Design Patterns) */
     --ka-accent: #1B616E;
@@ -185,6 +208,9 @@
     --ka-recessed: #202836;
     --ka-elevated: #232D3D;
     --ka-header-bg: rgba(17, 21, 27, 0.90);
+    --ka-backdrop: rgba(5, 8, 13, 0.72);
+    --ka-grid-line: rgba(238, 242, 247, 0.08);
+    --ka-grid-axis: rgba(238, 242, 247, 0.28);
 
     --ka-code-bg: #0D1117;
     --ka-code-bar: #090C11;
@@ -202,18 +228,30 @@
     --ka-ok: #4AC991;
     --ka-ok-soft: rgba(45, 178, 120, 0.16);
     --ka-ok-border: rgba(74, 201, 145, 0.42);
+    --ka-ok-fg: #091912;
 
     --ka-warn: #F2AE49;
     --ka-warn-soft: rgba(242, 174, 73, 0.16);
     --ka-warn-border: rgba(242, 174, 73, 0.44);
+    --ka-warn-fg: #1F1405;
 
     --ka-danger: #F2756A;
     --ka-danger-soft: rgba(242, 117, 106, 0.16);
     --ka-danger-border: rgba(242, 117, 106, 0.44);
+    --ka-danger-fg: #240B09;
 
     --ka-info: #69AEF8;
     --ka-info-soft: rgba(105, 174, 248, 0.16);
     --ka-info-border: rgba(105, 174, 248, 0.44);
+    --ka-info-fg: #091524;
+
+    /* Categorical Chart Series Palette */
+    --ka-chart-1: #3ED09F;
+    --ka-chart-2: #68ACFA;
+    --ka-chart-3: #F0A944;
+    --ka-chart-4: #F47296;
+    --ka-chart-5: #A98FF9;
+    --ka-chart-6: #45C2D6;
 
     /* Default Dark Accent: Teal */
     --ka-accent: #45C2D6;

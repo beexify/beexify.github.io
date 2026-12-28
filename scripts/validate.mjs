@@ -201,7 +201,28 @@ try {
     '--ka-tok-str',
     '--ka-tok-cmt',
     '--ka-tok-num',
-    '--ka-tok-fn'
+    '--ka-tok-fn',
+    '--ka-backdrop',
+    '--ka-grid-line',
+    '--ka-grid-axis',
+    '--ka-ok-fg',
+    '--ka-warn-fg',
+    '--ka-danger-fg',
+    '--ka-info-fg',
+    '--ka-diff-add-fg',
+    '--ka-diff-add-bg',
+    '--ka-diff-chg-fg',
+    '--ka-diff-chg-bg',
+    '--ka-diff-del-fg',
+    '--ka-diff-del-bg',
+    '--ka-diff-rep-fg',
+    '--ka-diff-rep-bg',
+    '--ka-chart-1',
+    '--ka-chart-2',
+    '--ka-chart-3',
+    '--ka-chart-4',
+    '--ka-chart-5',
+    '--ka-chart-6'
   ];
   for (const token of requiredTokens) {
     if (!css.includes(`${token}:`)) {
