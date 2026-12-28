@@ -4,7 +4,7 @@
 
 - **線上首頁**：[https://beexify.github.io/](https://beexify.github.io/)
 - **共通元件即時展間**：[https://beexify.github.io/showcase/](https://beexify.github.io/showcase/)
-- **設計系統與 AI 規範**：[`AGENTS.md`](./AGENTS.md) · [`DESIGN.md`](./DESIGN.md) · [`framework/v1/COMPONENTS.md`](./framework/v1/COMPONENTS.md) · [`knowledge-atlas-framework` Skill](./.agents/skills/knowledge-atlas-framework/SKILL.md) · [`knowledge-atlas-new-repo` Skill](./.agents/skills/knowledge-atlas-new-repo/SKILL.md)
+- **設計系統與 AI 規範**：[`AGENTS.md`](./AGENTS.md) · [`DESIGN.md`](./DESIGN.md) · [`framework/v1/COMPONENTS.md`](./framework/v1/COMPONENTS.md) · [`knowledge-atlas-framework` Skill](./.agents/skills/knowledge-atlas-framework/SKILL.md) · [`knowledge-atlas-new-repo` Skill](./.agents/skills/knowledge-atlas-new-repo/SKILL.md) · [`knowledge-atlas-audit` Skill](./.agents/skills/knowledge-atlas-audit/SKILL.md)
 
 ---
 
@@ -17,7 +17,8 @@ beexify.github.io/
 ├── DESIGN.md                   # 完整 --ka-* Design Tokens 與視覺系統規範
 ├── .agents/skills/
 │   ├── knowledge-atlas-framework/SKILL.md  # AI 日常流程（新增主題頁、Tier 2 升級／調整 Token）
-│   └── knowledge-atlas-new-repo/SKILL.md   # AI 開站流程（新建子 Repo、套範本、註冊與 GitHub Pages 上架）
+│   ├── knowledge-atlas-new-repo/SKILL.md   # AI 開站流程（新建子 Repo、套範本、註冊與 GitHub Pages 上架）
+│   └── knowledge-atlas-audit/SKILL.md      # AI 規則合規稽核（唯讀檢核並提出修改建議）
 ├── index.html                  # Knowledge Atlas 中央知識首頁
 ├── showcase/index.html         # 設計系統 Tokens 與 20 項 .ka-* 共通元件即時展間
 ├── framework/v1/
