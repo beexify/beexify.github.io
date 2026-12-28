@@ -476,6 +476,106 @@ if (fs.existsSync(TERRAFORM_ROOT)) {
   }
 }
 
+// 10. Zero hardcoded colors audit across all mounted Knowledge Atlas repos
+function collectColorAuditFiles(dir, skipTopLevelDirs = new Set(), results = [], isRoot = true) {
+  if (!fs.existsSync(dir)) return results;
+  for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+    if (entry.name === '.git' || entry.name === 'node_modules') continue;
+    if (isRoot && entry.isDirectory() && skipTopLevelDirs.has(entry.name)) continue;
+    const full = path.join(dir, entry.name);
+    if (entry.isDirectory()) {
+      collectColorAuditFiles(full, skipTopLevelDirs, results, false);
+    } else if (entry.isFile() && /\.(?:css|html|js|svg)$/i.test(entry.name)) {
+      results.push(full);
+    }
+  }
+  return results;
+}
+
+const HEX_OR_FUNC_RE = /#(?:[0-9a-fA-F]{3,4}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})\b|\b(?:rgba?|hsla?|oklch|oklab|lab|lch|hwb)\([^)]*\)|%23(?:[0-9a-fA-F]{3}|[0-9a-fA-F]{6})\b/gi;
+const NAMED_COLOR_RE = /\b(?:color|background|background-color|border-color|fill|stroke|stop-color|box-shadow)\s*[:=]\s*["']?\b(white|black|red|green|blue|yellow|orange|purple|gray|grey|silver|navy|teal|maroon|olive|lime|aqua|fuchsia|cyan|magenta|pink|brown|gold|coral|crimson|indigo|violet|salmon|tomato)\b/gi;
+const ALLOWED_SELECT_SVG_RE = /data:image\/svg\+xml.*stroke='%23768091'/;
+
+const colorAuditRepos = [
+  { name: 'beexify.github.io', dir: ROOT, skipTopLevel: new Set(['scripts']) },
+  { name: 'design-patterns-guide', dir: DESIGN_PATTERNS_ROOT, skipTopLevel: new Set() },
+  { name: 'investment-guide', dir: INVESTMENT_ROOT, skipTopLevel: new Set() },
+  { name: 'k8s-guide', dir: K8S_ROOT, skipTopLevel: new Set() },
+  { name: 'containers-guide', dir: CONTAINERS_ROOT, skipTopLevel: new Set() },
+  { name: 'terraform-guide', dir: TERRAFORM_ROOT, skipTopLevel: new Set() }
+];
+
+for (const repo of colorAuditRepos) {
+  if (!fs.existsSync(repo.dir)) continue;
+  const files = collectColorAuditFiles(repo.dir, repo.skipTopLevel).sort();
+  const violations = [];
+
+  for (const file of files) {
+    const rel = path.relative(repo.dir, file).split(path.sep).join('/');
+    const lines = fs.readFileSync(file, 'utf8').split(/\r?\n/);
+
+    if (repo.name === 'beexify.github.io' && rel === 'framework/v1/framework.css') {
+      let inTokens = false;
+      let braceDepth = 0;
+      let allowedSelectSvgHits = 0;
+
+      lines.forEach((line, idx) => {
+        if (line.includes('@layer ka.tokens')) {
+          inTokens = true;
+          braceDepth = 0;
+        }
+        if (inTokens) {
+          for (const ch of line) {
+            if (ch === '{') braceDepth += 1;
+            else if (ch === '}') {
+              braceDepth -= 1;
+              if (braceDepth === 0) inTokens = false;
+            }
+          }
+          return;
+        }
+        if (ALLOWED_SELECT_SVG_RE.test(line)) {
+          allowedSelectSvgHits += 1;
+          if (allowedSelectSvgHits === 1) return;
+        }
+        HEX_OR_FUNC_RE.lastIndex = 0;
+        NAMED_COLOR_RE.lastIndex = 0;
+        const m1 = line.match(HEX_OR_FUNC_RE) || [];
+        const m2 = line.match(NAMED_COLOR_RE) || [];
+        if (m1.length > 0 || m2.length > 0) {
+          violations.push(`${rel}:L${idx + 1} (${[...m1, ...m2].join(', ')})`);
+        }
+      });
+      continue;
+    }
+
+    lines.forEach((line, idx) => {
+      const cleaned = line
+        .replace(/href="[^"]*"/g, '')
+        .replace(/href='[^']*'/g, '')
+        .replace(/url\(#[^)]*\)/g, '')
+        .replace(/\b(?:PR|Issue|Step|No\.?)\s*#[0-9a-fA-F]+\b/gi, '')
+        .replace(/#(?:cat-|ka-|sec-|step-|section-|topic-|btn-|tab-|panel-|nav-)[a-zA-Z0-9_-]*/g, '');
+      HEX_OR_FUNC_RE.lastIndex = 0;
+      NAMED_COLOR_RE.lastIndex = 0;
+      const m1 = cleaned.match(HEX_OR_FUNC_RE) || [];
+      const m2 = cleaned.match(NAMED_COLOR_RE) || [];
+      if (m1.length > 0 || m2.length > 0) {
+        violations.push(`${rel}:L${idx + 1} (${[...m1, ...m2].join(', ')})`);
+      }
+    });
+  }
+
+  if (violations.length === 0) {
+    pass(`no hardcoded colors (${repo.name})`, `${files.length} files scanned`);
+  } else {
+    fail(
+      `no hardcoded colors (${repo.name})`,
+      `${violations.length} violation(s): ${violations.slice(0, 5).join('; ')}`
+    );
+  }
+}
+
 console.log(`\nSummary: ${passed} passed, ${failed} failed.`);
 if (failed > 0) {
   process.exit(1);
