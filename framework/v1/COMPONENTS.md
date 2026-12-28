@@ -89,11 +89,14 @@ window.KA_SITE = {
 - `KA.getTheme()` → `'light' | 'dark'`
 - `KA.setTheme(theme)` → 設定並同步 `localStorage('ka-theme')`，觸發 `ka:themechange` 事件（`e.detail = { theme, palette }`）
 - `KA.toggleTheme()` → 切換淺色／深色並回傳新主題
-- `KA.setAccent(accent)` → 即時切換主色（`'teal' | 'emerald' | 'blue' | 'amber' | 'violet' | 'rose'`）
+- `KA.setAccent(accent)` → 即時切換主色（`'teal' | 'emerald' | 'blue' | 'amber' | 'violet' | 'rose'`），觸發 `ka:accentchange` 事件（`e.detail = { accent, palette }`）並回傳套用後的主色
 - `KA.getPalette()` → 回傳當前主題下主要的 `--ka-*` 計算後色彩值（含表面、邊框、文字、主色、遮罩與格線 `backdrop` / `gridLine` / `gridAxis`、語意色及其實心前景 `okFg` / `warnFg` / `dangerFg` / `infoFg`，以及多系列圖表色票陣列 `charts`［`--ka-chart-1..6`］；不含 `--ka-header-bg` 與 `--ka-code-*`／`--ka-diff-*`；Canvas 與圖表繪圖必用）
 - `KA.setupHiDPICanvas(canvas, logicalHeight)` → 自動處理 DPR 縮放，回傳 `{ ctx, width, height, dpr }`
 - `KA.getRecentVisits()` / `KA.clearRecentVisits()` → 讀取或清除同源最近瀏覽紀錄
 - `KA.createPlaybackController(opts)` → 傳入 `{ container, stepCount, intervalMs, speeds, playBtn, prevBtn, nextBtn, resetBtn, dotsContainer, speedButtons, onStep }`，回傳 `{ play, pause, toggle, next, prev, reset, goTo, setStepCount, setSpeed, getState, destroy }`
+- `KA.initTabs()` → 重新掃描並初始化 `[data-ka-tabs]` 頁籤群組（切換頁籤時冒泡觸發 `ka:tabchange`，`e.detail = { tab }`）
+- `KA.initCopyButtons()` → 重新掃描並初始化 `.ka-code[data-ka-copy]` 複製按鈕
+- `KA.resolveSiteUrl(url)` → 於本機預覽伺服器下自動將 `https://beexify.github.io/...` 改寫為站內相對路徑
 
 ---
 

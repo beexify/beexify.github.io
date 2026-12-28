@@ -6,7 +6,7 @@
 
 - **主色與導覽**：`data-ka-accent="<teal|emerald|blue|amber|violet|rose>"`、`navMode: '<auto|links|dropdown>'`；頁面註冊與導覽由 `site.config.js` 的 `window.KA_SITE.pages` 驅動。
 - **Tier 3 專屬樣式與前綴**：局部模擬器樣式置於 `<shared/xxx.css>` 與 `topics/<slug>/styles.css` / `simulator.js`，使用 `<prefix>-*` 前綴，不污染 `.ka-*`、不寫裸元素重設。
-- **領域特例**：<無則刪除；有則記錄於此，例如內文控制列掛載點、事件橋接或語言／版本慣例>。
+- **領域特例**：（無則刪除；有則記錄於此，例如內文控制列掛載點、事件橋接或語言／版本慣例）。
 
 ## 新增主題頁 SOP（3 步驟）
 

@@ -25,6 +25,7 @@ let passed = 0;
 let failed = 0;
 let registryContainersEntry = null;
 let registryTerraformEntry = null;
+const registryRepoIds = [];
 
 function pass(label, detail = '') {
   passed += 1;
@@ -122,6 +123,7 @@ try {
     }
     if (repoIds.has(r.id)) throw new Error(`Duplicate repo id "${r.id}"`);
     repoIds.add(r.id);
+    registryRepoIds.push(r.id);
 
     if (!VALID_ACCENTS.has(r.accent)) {
       throw new Error(`Repo "${r.id}" has invalid accent "${r.accent}"`);
@@ -253,22 +255,19 @@ try {
   fail('showcase/index.html tokens section', err.message);
 }
 
+// Resolve mounted sibling repos dynamically from registry.js
+const siblingIds =
+  registryRepoIds.length > 0
+    ? registryRepoIds
+    : ['design-patterns-guide', 'investment-guide', 'k8s-guide', 'containers-guide', 'terraform-guide'];
+const mountedSiblingRepos = siblingIds
+  .map((id) => ({ name: id, dir: path.resolve(ROOT, '..', id) }))
+  .filter((repo) => fs.existsSync(repo.dir));
+
 // 3. Syntax check all JS/MJS files via node --check
 const jsFiles = collectJsFiles(ROOT);
-if (fs.existsSync(DESIGN_PATTERNS_ROOT)) {
-  jsFiles.push(...collectJsFiles(DESIGN_PATTERNS_ROOT));
-}
-if (fs.existsSync(INVESTMENT_ROOT)) {
-  jsFiles.push(...collectJsFiles(INVESTMENT_ROOT));
-}
-if (fs.existsSync(K8S_ROOT)) {
-  jsFiles.push(...collectJsFiles(K8S_ROOT));
-}
-if (fs.existsSync(CONTAINERS_ROOT)) {
-  jsFiles.push(...collectJsFiles(CONTAINERS_ROOT));
-}
-if (fs.existsSync(TERRAFORM_ROOT)) {
-  jsFiles.push(...collectJsFiles(TERRAFORM_ROOT));
+for (const repo of mountedSiblingRepos) {
+  jsFiles.push(...collectJsFiles(repo.dir));
 }
 
 for (const file of jsFiles) {
@@ -476,6 +475,25 @@ if (fs.existsSync(TERRAFORM_ROOT)) {
   }
 }
 
+// 9b. Generic integrity check for newly registered sibling repos
+const KNOWN_SPECIALIZED_REPOS = new Set([
+  'design-patterns-guide',
+  'investment-guide',
+  'k8s-guide',
+  'containers-guide',
+  'terraform-guide'
+]);
+for (const repo of mountedSiblingRepos) {
+  if (KNOWN_SPECIALIZED_REPOS.has(repo.name)) continue;
+  for (const reqFile of ['.nojekyll', 'AGENTS.md', 'site.config.js', 'index.html']) {
+    if (fs.existsSync(path.join(repo.dir, reqFile))) {
+      pass(`${repo.name} (${reqFile})`);
+    } else {
+      fail(`${repo.name} (${reqFile})`, 'missing required file');
+    }
+  }
+}
+
 // 10. Zero hardcoded colors audit across all mounted Knowledge Atlas repos
 function collectColorAuditFiles(dir, skipTopLevelDirs = new Set(), results = [], isRoot = true) {
   if (!fs.existsSync(dir)) return results;
@@ -498,11 +516,7 @@ const ALLOWED_SELECT_SVG_RE = /data:image\/svg\+xml.*stroke='%23768091'/;
 
 const colorAuditRepos = [
   { name: 'beexify.github.io', dir: ROOT, skipTopLevel: new Set(['scripts']) },
-  { name: 'design-patterns-guide', dir: DESIGN_PATTERNS_ROOT, skipTopLevel: new Set() },
-  { name: 'investment-guide', dir: INVESTMENT_ROOT, skipTopLevel: new Set() },
-  { name: 'k8s-guide', dir: K8S_ROOT, skipTopLevel: new Set() },
-  { name: 'containers-guide', dir: CONTAINERS_ROOT, skipTopLevel: new Set() },
-  { name: 'terraform-guide', dir: TERRAFORM_ROOT, skipTopLevel: new Set() }
+  ...mountedSiblingRepos.map((repo) => ({ name: repo.name, dir: repo.dir, skipTopLevel: new Set() }))
 ];
 
 for (const repo of colorAuditRepos) {
