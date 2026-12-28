@@ -4,7 +4,7 @@
 
 - **線上首頁**：[https://beexify.github.io/](https://beexify.github.io/)
 - **共通元件即時展間**：[https://beexify.github.io/showcase/](https://beexify.github.io/showcase/)
-- **AI 規範與元件清冊**：[`framework/v1/AI_GUIDE.md`](./framework/v1/AI_GUIDE.md) · [`framework/v1/COMPONENTS.md`](./framework/v1/COMPONENTS.md)
+- **設計系統與 AI 規範**：[`DESIGN.md`](./DESIGN.md) · [`framework/v1/AI_GUIDE.md`](./framework/v1/AI_GUIDE.md) · [`framework/v1/COMPONENTS.md`](./framework/v1/COMPONENTS.md)
 
 ---
 
@@ -13,8 +13,9 @@
 ```text
 beexify.github.io/
 ├── .nojekyll
+├── DESIGN.md                   # 完整 --ka-* Design Tokens 與視覺系統規範
 ├── index.html                  # Knowledge Atlas 中央知識首頁
-├── showcase/index.html         # 20 項 .ka-* 共通元件即時展間
+├── showcase/index.html         # 設計系統 Tokens 與 20 項 .ka-* 共通元件即時展間
 ├── framework/v1/
 │   ├── framework.css           # 單一分區 CSS（@layer + Tokens/Base/Shell/20 元件）
 │   ├── registry.js             # 中央知識庫單一真相註冊表

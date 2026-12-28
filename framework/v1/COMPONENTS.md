@@ -1,6 +1,6 @@
 # Knowledge Atlas `framework/v1` — 20 項共通元件速查手冊
 
-所有子 Repo 在實作知識頁時，優先使用本清冊中的 **Tier 1 `.ka-*` 共通元件**與 `window.KA` API。即時預覽與複製範例請見線上展間：`https://beexify.github.io/showcase/`。
+所有子 Repo 在實作知識頁時，優先使用本清冊中的 **Tier 1 `.ka-*` 共通元件**與 `window.KA` API。設計 Token 完整數值與視覺規範請參閱 [`../../DESIGN.md`](../../DESIGN.md)，即時預覽與複製範例請見線上展間：`https://beexify.github.io/showcase/`。
 
 ---
 
@@ -99,9 +99,14 @@ window.KA_SITE = {
 
 ## 四、`--ka-*` CSS Tokens
 
-- **畫布與表面**：`--ka-canvas`、`--ka-surface`、`--ka-recessed`、`--ka-elevated`、`--ka-code-bg`
-- **文字**：`--ka-ink`、`--ka-ink-2`、`--ka-muted`
-- **邊框**：`--ka-border`、`--ka-border-strong`
+完整淺色／深色色票與設計規格請見 [`../../DESIGN.md`](../../DESIGN.md)。
+
+- **畫布與表面**：`--ka-canvas`、`--ka-surface`、`--ka-recessed`、`--ka-elevated`、`--ka-header-bg`
+- **程式碼面板與語法高亮**：`--ka-code-bg`、`--ka-code-bar`、`--ka-code-border`、`--ka-code-ink`、`--ka-code-muted`、`--ka-code-btn-bg`、`--ka-code-btn-bg-hover`、`--ka-code-btn-border`、`--ka-tok-kw`、`--ka-tok-type`、`--ka-tok-str`、`--ka-tok-cmt`、`--ka-tok-num`、`--ka-tok-fn`
+- **文字與邊框**：`--ka-ink`、`--ka-ink-2`、`--ka-muted`、`--ka-border`、`--ka-border-strong`
 - **主色**：`--ka-accent`、`--ka-accent-hover`、`--ka-accent-soft`、`--ka-accent-border`、`--ka-accent-fg`
 - **語意色**：`--ka-ok` / `--ka-warn` / `--ka-danger` / `--ka-info`（各自含 `-soft` 與 `-border` 變體）
-- **字體與尺寸**：`--ka-font-sans`、`--ka-font-mono`、`--ka-radius-sm/md/lg`、`--ka-shadow-xs/sm/md`、`--ka-container`、`--ka-header-h`
+- **字體、字級與行高**：`--ka-font-sans`、`--ka-font-mono`、`--ka-text-xs/sm/md/base/lg/xl/2xl/3xl`、`--ka-leading-tight/snug/normal`
+- **間距階梯（4px 基準）**：`--ka-space-1`、`--ka-space-2`、`--ka-space-3`、`--ka-space-4`、`--ka-space-5`、`--ka-space-6`、`--ka-space-8`、`--ka-space-10`、`--ka-space-12`、`--ka-space-16`
+- **圓角、陰影與版面**：`--ka-radius-xs/sm/md/lg/pill`、`--ka-shadow-xs/sm/md`、`--ka-container`、`--ka-header-h`
+- **動效與圖層層級**：`--ka-duration-fast/base/slow`、`--ka-ease-standard`、`--ka-z-base/sticky/drawer/header/popover/modal`

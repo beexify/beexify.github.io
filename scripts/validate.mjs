@@ -150,7 +150,7 @@ try {
   fail('registry.js schema', err.message);
 }
 
-// 2. Validate framework.css (@layer & zero @import)
+// 2. Validate framework.css (@layer, zero @import & design tokens)
 try {
   const cssPath = path.join(ROOT, 'framework', 'v1', 'framework.css');
   const css = fs.readFileSync(cssPath, 'utf8');
@@ -165,9 +165,71 @@ try {
       throw new Error(`Missing accent token block for "${accent}"`);
     }
   }
-  pass('framework.css structure', `${css.split('\n').length} lines, @layer enabled, 0 @import`);
+  const requiredTokens = [
+    '--ka-space-1',
+    '--ka-space-4',
+    '--ka-space-8',
+    '--ka-space-16',
+    '--ka-text-xs',
+    '--ka-text-sm',
+    '--ka-text-md',
+    '--ka-text-base',
+    '--ka-text-lg',
+    '--ka-text-xl',
+    '--ka-text-2xl',
+    '--ka-text-3xl',
+    '--ka-leading-tight',
+    '--ka-leading-snug',
+    '--ka-leading-normal',
+    '--ka-radius-xs',
+    '--ka-radius-sm',
+    '--ka-radius-md',
+    '--ka-radius-lg',
+    '--ka-radius-pill',
+    '--ka-duration-fast',
+    '--ka-duration-base',
+    '--ka-duration-slow',
+    '--ka-ease-standard',
+    '--ka-z-base',
+    '--ka-z-sticky',
+    '--ka-z-drawer',
+    '--ka-z-header',
+    '--ka-z-popover',
+    '--ka-z-modal',
+    '--ka-tok-kw',
+    '--ka-tok-type',
+    '--ka-tok-str',
+    '--ka-tok-cmt',
+    '--ka-tok-num',
+    '--ka-tok-fn'
+  ];
+  for (const token of requiredTokens) {
+    if (!css.includes(`${token}:`)) {
+      throw new Error(`Missing required design token "${token}"`);
+    }
+  }
+  pass('framework.css structure', `${css.split('\n').length} lines, @layer enabled, 0 @import, ${requiredTokens.length} core tokens verified`);
 } catch (err) {
   fail('framework.css structure', err.message);
+}
+
+// 2b. Validate DESIGN.md & showcase token preview section
+const designDocPath = path.join(ROOT, 'DESIGN.md');
+if (fs.existsSync(designDocPath)) {
+  pass('DESIGN.md exists');
+} else {
+  fail('DESIGN.md exists', 'missing DESIGN.md at repo root');
+}
+
+try {
+  const showcasePath = path.join(ROOT, 'showcase', 'index.html');
+  const showcaseHtml = fs.readFileSync(showcasePath, 'utf8');
+  if (!showcaseHtml.includes('id="cat-tokens"')) {
+    throw new Error('showcase/index.html missing id="cat-tokens" Design Tokens section');
+  }
+  pass('showcase/index.html tokens section', 'id="cat-tokens" verified');
+} catch (err) {
+  fail('showcase/index.html tokens section', err.message);
 }
 
 // 3. Syntax check all JS/MJS files via node --check

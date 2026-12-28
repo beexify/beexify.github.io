@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>共通元件即時展間 · Knowledge Atlas</title>
+  <title>設計系統 Tokens 與共通元件展間 · Knowledge Atlas</title>
   <meta
     name="description"
-    content="Knowledge Atlas framework/v1 全部 20 項共通元件即時互動展間，支援 6 組領域主色與淺色／深色即時預覽。"
+    content="Knowledge Atlas framework/v1 設計系統 Tokens 與全部 20 項共通元件即時互動展間，支援 6 組領域主色與淺色／深色即時預覽。"
   />
   <script>try{var t=localStorage.getItem('ka-theme');if(t==='dark'||(!t&&matchMedia('(prefers-color-scheme:dark)').matches))document.documentElement.dataset.theme='dark';}catch(e){}</script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -22,9 +22,9 @@
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 0.85rem;
-      margin-top: 1.25rem;
-      padding: 0.9rem 1.1rem;
+      gap: var(--ka-space-3);
+      margin-top: var(--ka-space-5);
+      padding: var(--ka-space-4);
       background-color: var(--ka-recessed);
       border: 1px solid var(--ka-border);
       border-radius: var(--ka-radius-md);
@@ -34,15 +34,15 @@
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      gap: 0.5rem;
+      gap: var(--ka-space-2);
     }
 
     .showcase-toolbar__label {
       font-family: var(--ka-font-mono);
-      font-size: 0.76rem;
+      font-size: var(--ka-text-xs);
       font-weight: 700;
       color: var(--ka-muted);
-      margin-right: 0.25rem;
+      margin-right: var(--ka-space-1);
     }
 
     .accent-swatch {
@@ -54,18 +54,373 @@
     .accent-dot {
       width: 10px;
       height: 10px;
-      border-radius: 50%;
+      border-radius: var(--ka-radius-pill);
       display: inline-block;
     }
 
     .showcase-block {
       display: flex;
       flex-direction: column;
-      gap: 1.15rem;
+      gap: var(--ka-space-5);
     }
 
     .showcase-code-details {
-      margin-top: 0.35rem;
+      margin-top: var(--ka-space-1);
+    }
+
+    .showcase-token-card {
+      display: flex;
+      flex-direction: column;
+      gap: var(--ka-space-4);
+    }
+
+    .showcase-token-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--ka-space-2);
+    }
+
+    .showcase-token-group__title {
+      font-family: var(--ka-font-mono);
+      font-size: var(--ka-text-xs);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--ka-muted);
+    }
+
+    .showcase-swatch-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+      gap: var(--ka-space-3);
+    }
+
+    .showcase-swatch {
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      gap: var(--ka-space-2);
+      padding: var(--ka-space-2);
+      border-radius: var(--ka-radius-md);
+      border: 1px solid var(--ka-border);
+      background-color: var(--ka-canvas);
+      color: var(--ka-ink);
+      text-align: left;
+      cursor: pointer;
+      min-width: 0;
+      transition: border-color var(--ka-duration-fast) var(--ka-ease-standard), transform var(--ka-duration-fast) var(--ka-ease-standard), box-shadow var(--ka-duration-fast) var(--ka-ease-standard);
+    }
+
+    .showcase-swatch:hover {
+      border-color: var(--ka-accent);
+      box-shadow: var(--ka-shadow-xs);
+      transform: translateY(-1px);
+    }
+
+    .showcase-swatch.is-copied {
+      border-color: var(--ka-ok);
+      box-shadow: 0 0 0 1px var(--ka-ok);
+    }
+
+    .showcase-swatch__chip {
+      height: 44px;
+      border-radius: var(--ka-radius-sm);
+      border: 1px solid var(--ka-border-strong);
+      background-image: linear-gradient(45deg, var(--ka-recessed) 25%, transparent 25%), linear-gradient(-45deg, var(--ka-recessed) 25%, transparent 25%), linear-gradient(45deg, transparent 75%, var(--ka-recessed) 75%), linear-gradient(-45deg, transparent 75%, var(--ka-recessed) 75%);
+      background-size: 12px 12px;
+      background-position: 0 0, 0 6px, 6px -6px, -6px 0;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .showcase-swatch__fill {
+      position: absolute;
+      inset: 0;
+    }
+
+    .showcase-swatch__badge {
+      position: absolute;
+      right: var(--ka-space-1);
+      bottom: var(--ka-space-1);
+      padding: 0.1rem 0.4rem;
+      border-radius: var(--ka-radius-xs);
+      background-color: var(--ka-ok);
+      color: var(--ka-elevated);
+      font-family: var(--ka-font-mono);
+      font-size: 0.68rem;
+      font-weight: 700;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity var(--ka-duration-fast) var(--ka-ease-standard);
+    }
+
+    .showcase-swatch.is-copied .showcase-swatch__badge {
+      opacity: 1;
+    }
+
+    .showcase-swatch__meta {
+      display: flex;
+      flex-direction: column;
+      gap: 0.15rem;
+      min-width: 0;
+    }
+
+    .showcase-swatch__name {
+      font-family: var(--ka-font-mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--ka-ink);
+      overflow-wrap: anywhere;
+    }
+
+    .showcase-swatch__val {
+      font-family: var(--ka-font-mono);
+      font-size: 0.7rem;
+      color: var(--ka-muted);
+      overflow-wrap: anywhere;
+      line-height: 1.35;
+    }
+
+    .showcase-swatch__role {
+      font-size: 0.72rem;
+      color: var(--ka-ink-2);
+    }
+
+    .showcase-dark-frame {
+      padding: var(--ka-space-4);
+      border-radius: var(--ka-radius-md);
+      background-color: var(--ka-code-bg);
+      border: 1px solid var(--ka-code-border);
+      color: var(--ka-code-ink);
+      display: flex;
+      flex-direction: column;
+      gap: var(--ka-space-4);
+    }
+
+    .showcase-dark-frame .showcase-token-group__title {
+      color: var(--ka-code-muted);
+    }
+
+    .showcase-dark-frame .showcase-swatch {
+      background-color: var(--ka-code-bar);
+      border-color: var(--ka-code-border);
+      color: var(--ka-code-ink);
+    }
+
+    .showcase-dark-frame .showcase-swatch:hover {
+      border-color: var(--ka-tok-kw);
+    }
+
+    .showcase-dark-frame .showcase-swatch__chip {
+      border-color: var(--ka-code-border);
+      background-image: linear-gradient(45deg, var(--ka-code-border) 25%, transparent 25%), linear-gradient(-45deg, var(--ka-code-border) 25%, transparent 25%), linear-gradient(45deg, transparent 75%, var(--ka-code-border) 75%), linear-gradient(-45deg, transparent 75%, var(--ka-code-border) 75%);
+    }
+
+    .showcase-dark-frame .showcase-swatch__name {
+      color: var(--ka-code-ink);
+    }
+
+    .showcase-dark-frame .showcase-swatch__val,
+    .showcase-dark-frame .showcase-swatch__role {
+      color: var(--ka-code-muted);
+    }
+
+    .showcase-type-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--ka-space-3);
+    }
+
+    .showcase-type-row {
+      display: grid;
+      grid-template-columns: 165px minmax(0, 1fr);
+      align-items: baseline;
+      gap: var(--ka-space-3);
+      padding-bottom: var(--ka-space-3);
+      border-bottom: 1px solid var(--ka-border);
+      min-width: 0;
+    }
+
+    .showcase-type-row:last-child {
+      padding-bottom: 0;
+      border-bottom: none;
+    }
+
+    .showcase-type-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 0.15rem;
+      font-family: var(--ka-font-mono);
+      font-size: var(--ka-text-xs);
+      color: var(--ka-muted);
+    }
+
+    .showcase-type-meta strong {
+      color: var(--ka-ink);
+    }
+
+    .showcase-type-sample {
+      min-width: 0;
+      overflow-wrap: anywhere;
+      color: var(--ka-ink);
+      font-weight: 600;
+      line-height: var(--ka-leading-tight);
+    }
+
+    .showcase-leading-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--ka-space-3);
+    }
+
+    .showcase-leading-box {
+      padding: var(--ka-space-3);
+      border-radius: var(--ka-radius-md);
+      border: 1px solid var(--ka-border);
+      background-color: var(--ka-canvas);
+      font-size: var(--ka-text-sm);
+      color: var(--ka-ink-2);
+    }
+
+    .showcase-space-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--ka-space-2);
+    }
+
+    .showcase-space-row {
+      display: grid;
+      grid-template-columns: 118px minmax(0, 1fr) 88px;
+      align-items: center;
+      gap: var(--ka-space-3);
+      min-width: 0;
+    }
+
+    .showcase-space-name {
+      font-family: var(--ka-font-mono);
+      font-size: var(--ka-text-xs);
+      font-weight: 700;
+      color: var(--ka-ink);
+      overflow-wrap: anywhere;
+    }
+
+    .showcase-space-track {
+      min-width: 0;
+      overflow: hidden;
+      background-color: var(--ka-recessed);
+      border-radius: var(--ka-radius-xs);
+      height: 16px;
+      display: flex;
+      align-items: center;
+    }
+
+    .showcase-space-bar {
+      height: 100%;
+      max-width: 100%;
+      background-color: var(--ka-accent);
+      border-radius: var(--ka-radius-xs);
+    }
+
+    .showcase-space-val {
+      font-family: var(--ka-font-mono);
+      font-size: var(--ka-text-xs);
+      color: var(--ka-muted);
+      text-align: right;
+      white-space: nowrap;
+    }
+
+    .showcase-shape-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+      gap: var(--ka-space-3);
+    }
+
+    .showcase-radius-box {
+      padding: var(--ka-space-4) var(--ka-space-3);
+      border: 1px solid var(--ka-border-strong);
+      background-color: var(--ka-accent-soft);
+      color: var(--ka-ink);
+      text-align: center;
+      font-family: var(--ka-font-mono);
+      font-size: var(--ka-text-xs);
+      display: flex;
+      flex-direction: column;
+      gap: var(--ka-space-1);
+    }
+
+    .showcase-shadow-box {
+      padding: var(--ka-space-4) var(--ka-space-3);
+      border: 1px solid var(--ka-border);
+      border-radius: var(--ka-radius-md);
+      background-color: var(--ka-surface);
+      color: var(--ka-ink);
+      text-align: center;
+      font-family: var(--ka-font-mono);
+      font-size: var(--ka-text-xs);
+      display: flex;
+      flex-direction: column;
+      gap: var(--ka-space-1);
+    }
+
+    .showcase-motion-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--ka-space-3);
+    }
+
+    .showcase-motion-row {
+      display: grid;
+      grid-template-columns: 155px minmax(0, 1fr) 68px;
+      align-items: center;
+      gap: var(--ka-space-3);
+      min-width: 0;
+    }
+
+    .showcase-motion-track {
+      position: relative;
+      height: 22px;
+      border-radius: var(--ka-radius-pill);
+      background-color: var(--ka-recessed);
+      border: 1px solid var(--ka-border);
+      padding: 2px;
+      overflow: hidden;
+    }
+
+    .showcase-motion-pill {
+      height: 100%;
+      width: 28px;
+      border-radius: var(--ka-radius-pill);
+      background-color: var(--ka-accent);
+      transform: translateX(0);
+    }
+
+    .showcase-motion-demo.is-active .showcase-motion-pill {
+      transform: translateX(calc(100% + 120px));
+    }
+
+    @media (max-width: 768px) {
+      .showcase-type-row {
+        grid-template-columns: minmax(0, 1fr);
+        gap: var(--ka-space-1);
+      }
+
+      .showcase-leading-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .showcase-space-row {
+        grid-template-columns: 104px minmax(0, 1fr) 74px;
+        gap: var(--ka-space-2);
+      }
+
+      .showcase-motion-row {
+        grid-template-columns: minmax(0, 1fr);
+        gap: var(--ka-space-1);
+      }
+
+      .showcase-motion-demo.is-active .showcase-motion-pill {
+        transform: translateX(calc(100% + 60px));
+      }
     }
   </style>
 </head>
@@ -77,13 +432,14 @@
       <div class="ka-container">
         <div class="ka-meta-row">
           <span class="ka-tag ka-tag--accent">framework/v1</span>
+          <span class="ka-tag">Design Tokens</span>
           <span class="ka-tag">20 項共通元件</span>
           <span class="ka-tag">CSS Cascade Layers + 零第三方耦合</span>
         </div>
-        <h1>共通元件即時展間（Component Showcase）</h1>
-        <div class="ka-hero__subtitle">Tier 1 共通元件庫規格、即時互動行為與可複製 HTML 範例</div>
+        <h1>設計系統 Tokens 與共通元件展間</h1>
+        <div class="ka-hero__subtitle">完整 --ka-* Design Tokens、Tier 1 共通元件庫與可複製 HTML 範例</div>
         <p class="ka-lead">
-          在這裡測試所有 20 項 <code>.ka-*</code> 共通元件與 <code>window.KA</code> API 的渲染及互動行為，並即時切換 6 組領域主色與淺色／深色模式確認視覺對比。
+          即時檢視色彩、語法高亮、字級階梯、間距、圓角、陰影、動效與圖層 Tokens，並測試全部 20 項 <code>.ka-*</code> 共通元件與 <code>window.KA</code> API。切換 6 組領域主色與淺色／深色模式即可同步預覽。
         </p>
 
         <div class="showcase-toolbar" role="region" aria-label="展間主題即時切換控制列">
@@ -110,7 +466,8 @@
       <aside class="ka-toc" data-ka-toc aria-label="元件分類導覽">
         <div class="ka-toc__title">元件分類目錄</div>
         <ul class="ka-toc__list">
-          <li><a class="ka-toc__link is-active" href="#cat-shell">1. 外殼與骨架（1–6）</a></li>
+          <li><a class="ka-toc__link is-active" href="#cat-tokens">0. 設計系統 Tokens</a></li>
+          <li><a class="ka-toc__link" href="#cat-shell">1. 外殼與骨架（1–6）</a></li>
           <li><a class="ka-toc__link" href="#cat-content">2. 內容呈現（7–13）</a></li>
           <li><a class="ka-toc__link" href="#cat-code">3. 程式碼面板（14）</a></li>
           <li><a class="ka-toc__link" href="#cat-controls">4. 互動與播放控制（15–19）</a></li>
@@ -119,6 +476,406 @@
       </aside>
 
       <div class="ka-content-col">
+        <!-- Category 0: Design Tokens -->
+        <section id="cat-tokens" class="showcase-block" aria-labelledby="heading-cat-tokens">
+          <div class="ka-section-head">
+            <span class="ka-eyebrow">00 / Design Tokens (@layer ka.tokens)</span>
+            <h2 id="heading-cat-tokens">設計系統 Tokens（即時預覽與點擊複製）</h2>
+            <p>所有 <code>--ka-*</code> 變數定義於 <code>framework/v1/framework.css</code> 的 <code>@layer ka.tokens</code>，完整規格請見 <code>DESIGN.md</code>。點擊任一色票即可複製 <code>var(--ka-...)</code>。</p>
+          </div>
+
+          <!-- Card 1: Color System -->
+          <div class="ka-card showcase-token-card">
+            <h3>色彩系統（表面／文字／邊框／領域主色／語意狀態色）</h3>
+
+            <div class="showcase-token-group">
+              <div class="showcase-token-group__title">畫布、表面、邊框與文字（Surfaces / Borders / Ink）</div>
+              <div class="showcase-swatch-grid">
+                <button type="button" class="showcase-swatch" data-token="--ka-canvas">
+                  <span class="showcase-swatch__chip"><span class="showcase-swatch__fill" style="background:var(--ka-canvas)"></span><span class="showcase-swatch__badge">已複製</span></span>
+                  <span class="showcase-swatch__meta"><span class="showcase-swatch__name">--ka-canvas</span><span class="showcase-swatch__val" data-token-val></span><span class="showcase-swatch__role">頁面底布</span></span>
+                </button>
+                <button type="button" class="showcase-swatch" data-token="--ka-surface">
+                  <span class="showcase-swatch__chip"><span class="showcase-swatch__fill" style="background:var(--ka-surface)"></span><span class="showcase-swatch__badge">已複製</span></span>
+                  <span class="showcase-swatch__meta"><span class="showcase-swatch__name">--ka-surface</span><span class="showcase-swatch__val" data-token-val></span><span class="showcase-swatch__role">卡片與頁首表面</span></span>
+                </button>
+                <button type="button" class="showcase-swatch" data-token="--ka-recessed">
+                  <span class="showcase-swatch__chip"><span class="showcase-swatch__fill" style="background:var(--ka-recessed)"></span><span class="showcase-swatch__badge">已複製</span></span>
+                  <span class="showcase-swatch__meta"><span class="showcase-swatch__name">--ka-recessed</span><span class="showcase-swatch__val" data-token-val></span><span class="showcase-swatch__role">內凹與輔助面板</span></span>
+                </button>
+                <button type="button" class="showcase-swatch" data-token="--ka-elevated">
+                  <span class="showcase-swatch__chip"><span class="showcase-swatch__fill" style="background:var(--ka-elevated)"></span><span class="showcase-swatch__badge">已複製</span></span>
+                  <span class="showcase-swatch__meta"><span class="showcase-swatch__name">--ka-elevated</span><span class="showcase-swatch__val" data-token-val></span><span class="showcase-swatch__role">高層級浮動表面</span></span>
+                </button>
+                <button type="button" class="showcase-swatch" data-token="--ka-header-bg">
+                  <span class="showcase-swatch__chip"><span class="showcase-swatch__fill" style="background:var(--ka-header-bg)"></span><span class="showcase-swatch__badge">已複製</span></span>
+                  <span class="showcase-swatch__meta"><span class="showcase-swatch__name">--ka-header-bg</span><span class="showcase-swatch__val" data-token-val></span><span class="showcase-swatch__role">毛玻璃導覽列底色</span></span>
+                </button>
+                <button type="button" class="showcase-swatch" data-token="--ka-border">
+                  <span class="showcase-swatch__chip"><span class="showcase-swatch__fill" style="background:var(--ka-border)"></span><span class="showcase-swatch__badge">已複製</span></span>
+                  <span class="showcase-swatch__meta"><span class="showcase-swatch__name">--ka-border</span><span class="showcase-swatch__val" data-token-val></span><span class="showcase-swatch__role">一般分隔邊框</span></span>
+                </button>
+                <button type="button" class="showcase-swatch" data-token="--ka-border-strong">
+                  <span class="showcase-swatch__chip"><span class="showcase-swatch__fill" style="background:var(--ka-border-strong)"></span><span class="showcase-swatch__badge">已複製</span></span>
+                  <span class="showcase-swatch__meta"><span class="showcase-swatch__name">--ka-border-strong</span><span class="showcase-swatch__val" data-token-val></span><span class="showcase-swatch__role">強調與輸入框邊框</span></span>
+                </button>
+                <button type="button" class="showcase-swatch" data-token="--ka-ink">
+                  <span class="showcase-swatch__chip"><span class="showcase-swatch__fill" style="background:var(--ka-ink)"></span><span class="showcase-swatch__badge">已複製</span></span>
+                  <span class="showcase-swatch__meta"><span class="showcase-swatch__name">--ka-ink</span><span class="showcase-swatch__val" data-token-val></span><span class="showcase-swatch__role">主標題與本文文字</span></span>
+                </button>
+                <button type="button" class="showcase-swatch" data-token="--ka-ink-2">
+                  <span class="showcase-swatch__chip"><span class="showcase-swatch__fill" style="background:var(--ka-ink-2)"></span><span class="showcase-swatch__badge">已複製</span></span>
+                  <span class="showcase-swatch__meta"><span class="showcase-swatch__name">--ka-ink-2</span><span class="showcase-swatch__val" data-token-val></span><span class="showcase-swatch__role">次要說明文字</span></span>
+                </button>
+                <button type="button" class="showcase-swatch" data-token="--ka-muted">
+                  <span class="showcase-swatch__chip"><span class="showcase-swatch__fill" style="background:var(--ka-muted)"></span><span class="showcase-swatch__badge">已複製</span></span>
+                  <span class="showcase-swatch__meta"><span class="showcase-swatch__name">--ka-muted</span><span class="showcase-swatch__val" data-token-val></span><span class="showcase-swatch__role">標籤與輔助資訊</span></span>
+                </button>
+              </div>
+            </div>
+
+            <div class="showcase-token-group">
+              <div class="showcase-token-group__title">當前領域主色（Active Domain Accent）</div>
+              <div class="showcase-swatch-grid">
+                <button type="button" class="showcase-swatch" data-token="--ka-accent">
+                  <span class="showcase-swatch__chip"><span class="showcase-swatch__fill" style="background:var(--ka-accent)"></span><span class="showcase-swatch__badge">已複製</span></span>
+                  <span class="showcase-swatch__meta"><span class="showcase-swatch__name">--ka-accent</span><span class="showcase-swatch__val" data-token-val></span><span class="showcase-swatch__role">主要強調色</span></span>
+                </button>
+                <button type="button" class="showcase-swatch" data-token="--ka-accent-hover">
+                  <span class="showcase-swatch__chip"><span class="showcase-swatch__fill" style="background:var(--ka-accent-hover)"></span><span class="showcase-swatch__badge">已複製</span></span>
+                  <span class="showcase-swatch__meta"><span class="showcase-swatch__name">--ka-accent-hover</span><span class="showcase-swatch__val" data-token-val></span><span class="showcase-swatch__role">主色懸停態</span></span>
+                </button>
+                <button type="button" class="showcase-swatch" data-token="--ka-accent-soft">
+                  <span class="showcase-swatch__chip"><span class="showcase-swatch__fill" style="background:var(--ka-accent-soft)"></span><span class="showcase-swatch__badge">已複製</span></span>
+                  <span class="showcase-swatch__meta"><span class="showcase-swatch__name">--ka-accent-soft</span><span class="showcase-swatch__val" data-token-val></span><span class="showcase-swatch__role">淡色底襯</span></span>
+                </button>
+                <button type="button" class="showcase-swatch" data-token="--ka-accent-border">
+                  <span class="showcase-swatch__chip"><span class="showcase-swatch__fill" style="background:var(--ka-accent-border)"></span><span class="showcase-swatch__badge">已複製</span></span>
+                  <span class="showcase-swatch__meta"><span class="showcase-swatch__name">--ka-accent-border</span><span class="showcase-swatch__val" data-token-val></span><span class="showcase-swatch__role">主色邊框</span></span>
+                </button>
+                <button type="button" class="showcase-swatch" data-token="--ka-accent-fg">
+                  <span class="showcase-swatch__chip"><span class="showcase-swatch__fill" style="background:var(--ka-accent-fg)"></span><span class="showcase-swatch__badge">已複製</span></span>
+                  <span class="showcase-swatch__meta"><span class="showcase-swatch__name">--ka-accent-fg</span><span class="showcase-swatch__val" data-token-val></span><span class="showcase-swatch__role">主色按鈕前景色</span></span>
+                </button>
+              </div>
+            </div>
+
+            <div class="showcase-token-group">
+              <div class="showcase-token-group__title">語意狀態色（Semantic Status: ok / warn / danger / info）</div>
+              <div class="showcase-swatch-grid">
+                <button type="button" class="showcase-swatch" data-token="--ka-ok">
+                  <span class="showcase-swatch__chip"><span class="showcase-swatch__fill" style="background:var(--ka-ok)"></span><span class="showcase-swatch__badge">已複製</span></span>
+                  <span class="showcase-swatch__meta"><span class="showcase-swatch__name">--ka-ok</span><span class="showcase-swatch__val" data-token-val></span><span class="showcase-swatch__role">成功／安全</span></span>
+                </button>
+                <button type="button" class="showcase-swatch" data-token="--ka-ok-soft">
+                  <span class="showcase-swatch__chip"><span class="showcase-swatch__fill" style="background:var(--ka-ok-soft)"></span><span class="showcase-swatch__badge">已複製</span></span>
+                  <span class="showcase-swatch__meta"><span class="showcase-swatch__name">--ka-ok-soft</span><span class="showcase-swatch__val" data-token-val></span><span class="showcase-swatch__role">成功底襯</span></span>
+                </button>
+                <button type="button" class="showcase-swatch" data-token="--ka-ok-border">
+                  <span class="showcase-swatch__chip"><span class="showcase-swatch__fill" style="background:var(--ka-ok-border)"></span><span class="showcase-swatch__badge">已複製</span></span>
+                  <span class="showcase-swatch__meta"><span class="showcase-swatch__name">--ka-ok-border</span><span class="showcase-swatch__val" data-token-val></span><span class="showcase-swatch__role">成功邊框</span></span>
+                </button>
+                <button type="button" class="showcase-swatch" data-token="--ka-warn">
+                  <span class="showcase-swatch__chip"><span class="showcase-swatch__fill" style="background:var(--ka-warn)"></span><span class="showcase-swatch__badge">已複製</span></span>
+                  <span class="showcase-swatch__meta"><span class="showcase-swatch__name">--ka-warn</span><span class="showcase-swatch__val" data-token-val></span><span class="showcase-swatch__role">警告／邊界</span></span>
+                </button>
+                <button type="button" class="showcase-swatch" data-token="--ka-warn-soft">
+                  <span class="showcase-swatch__chip"><span class="showcase-swatch__fill" style="background:var(--ka-warn-soft)"></span><span class="showcase-swatch__badge">已複製</span></span>
+                  <span class="showcase-swatch__meta"><span class="showcase-swatch__name">--ka-warn-soft</span><span class="showcase-swatch__val" data-token-val></span><span class="showcase-swatch__role">警告底襯</span></span>
+                </button>
+                <button type="button" class="showcase-swatch" data-token="--ka-warn-border">
+                  <span class="showcase-swatch__chip"><span class="showcase-swatch__fill" style="background:var(--ka-warn-border)"></span><span class="showcase-swatch__badge">已複製</span></span>
+                  <span class="showcase-swatch__meta"><span class="showcase-swatch__name">--ka-warn-border</span><span class="showcase-swatch__val" data-token-val></span><span class="showcase-swatch__role">警告邊框</span></span>
+                </button>
+                <button type="button" class="showcase-swatch" data-token="--ka-danger">
+                  <span class="showcase-swatch__chip"><span class="showcase-swatch__fill" style="background:var(--ka-danger)"></span><span class="showcase-swatch__badge">已複製</span></span>
+                  <span class="showcase-swatch__meta"><span class="showcase-swatch__name">--ka-danger</span><span class="showcase-swatch__val" data-token-val></span><span class="showcase-swatch__role">錯誤／風險</span></span>
+                </button>
+                <button type="button" class="showcase-swatch" data-token="--ka-danger-soft">
+                  <span class="showcase-swatch__chip"><span class="showcase-swatch__fill" style="background:var(--ka-danger-soft)"></span><span class="showcase-swatch__badge">已複製</span></span>
+                  <span class="showcase-swatch__meta"><span class="showcase-swatch__name">--ka-danger-soft</span><span class="showcase-swatch__val" data-token-val></span><span class="showcase-swatch__role">錯誤底襯</span></span>
+                </button>
+                <button type="button" class="showcase-swatch" data-token="--ka-danger-border">
+                  <span class="showcase-swatch__chip"><span class="showcase-swatch__fill" style="background:var(--ka-danger-border)"></span><span class="showcase-swatch__badge">已複製</span></span>
+                  <span class="showcase-swatch__meta"><span class="showcase-swatch__name">--ka-danger-border</span><span class="showcase-swatch__val" data-token-val></span><span class="showcase-swatch__role">錯誤邊框</span></span>
+                </button>
+                <button type="button" class="showcase-swatch" data-token="--ka-info">
+                  <span class="showcase-swatch__chip"><span class="showcase-swatch__fill" style="background:var(--ka-info)"></span><span class="showcase-swatch__badge">已複製</span></span>
+                  <span class="showcase-swatch__meta"><span class="showcase-swatch__name">--ka-info</span><span class="showcase-swatch__val" data-token-val></span><span class="showcase-swatch__role">資訊／脈絡</span></span>
+                </button>
+                <button type="button" class="showcase-swatch" data-token="--ka-info-soft">
+                  <span class="showcase-swatch__chip"><span class="showcase-swatch__fill" style="background:var(--ka-info-soft)"></span><span class="showcase-swatch__badge">已複製</span></span>
+                  <span class="showcase-swatch__meta"><span class="showcase-swatch__name">--ka-info-soft</span><span class="showcase-swatch__val" data-token-val></span><span class="showcase-swatch__role">資訊底襯</span></span>
+                </button>
+                <button type="button" class="showcase-swatch" data-token="--ka-info-border">
+                  <span class="showcase-swatch__chip"><span class="showcase-swatch__fill" style="background:var(--ka-info-border)"></span><span class="showcase-swatch__badge">已複製</span></span>
+                  <span class="showcase-swatch__meta"><span class="showcase-swatch__name">--ka-info-border</span><span class="showcase-swatch__val" data-token-val></span><span class="showcase-swatch__role">資訊邊框</span></span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 2: Code Panel & Syntax Tokens -->
+          <div class="ka-card showcase-token-card">
+            <h3>程式碼面板與語法高亮色（<code>--ka-code-*</code> / <code>--ka-tok-*</code>）</h3>
+            <div class="showcase-dark-frame">
+              <div class="showcase-token-group">
+                <div class="showcase-token-group__title">程式碼面板表面與按鈕（Code Surface &amp; Copy Action）</div>
+                <div class="showcase-swatch-grid">
+                  <button type="button" class="showcase-swatch" data-token="--ka-code-bg">
+                    <span class="showcase-swatch__chip"><span class="showcase-swatch__fill" style="background:var(--ka-code-bg)"></span><span class="showcase-swatch__badge">已複製</span></span>
+                    <span class="showcase-swatch__meta"><span class="showcase-swatch__name">--ka-code-bg</span><span class="showcase-swatch__val" data-token-val></span><span class="showcase-swatch__role">程式碼區底色</span></span>
+                  </button>
+                  <button type="button" class="showcase-swatch" data-token="--ka-code-bar">
+                    <span class="showcase-swatch__chip"><span class="showcase-swatch__fill" style="background:var(--ka-code-bar)"></span><span class="showcase-swatch__badge">已複製</span></span>
+                    <span class="showcase-swatch__meta"><span class="showcase-swatch__name">--ka-code-bar</span><span class="showcase-swatch__val" data-token-val></span><span class="showcase-swatch__role">標題列底色</span></span>
+                  </button>
+                  <button type="button" class="showcase-swatch" data-token="--ka-code-border">
+                    <span class="showcase-swatch__chip"><span class="showcase-swatch__fill" style="background:var(--ka-code-border)"></span><span class="showcase-swatch__badge">已複製</span></span>
+                    <span class="showcase-swatch__meta"><span class="showcase-swatch__name">--ka-code-border</span><span class="showcase-swatch__val" data-token-val></span><span class="showcase-swatch__role">外框與分隔線</span></span>
+                  </button>
+                  <button type="button" class="showcase-swatch" data-token="--ka-code-ink">
+                    <span class="showcase-swatch__chip"><span class="showcase-swatch__fill" style="background:var(--ka-code-ink)"></span><span class="showcase-swatch__badge">已複製</span></span>
+                    <span class="showcase-swatch__meta"><span class="showcase-swatch__name">--ka-code-ink</span><span class="showcase-swatch__val" data-token-val></span><span class="showcase-swatch__role">主程式碼文字</span></span>
+                  </button>
+                  <button type="button" class="showcase-swatch" data-token="--ka-code-muted">
+                    <span class="showcase-swatch__chip"><span class="showcase-swatch__fill" style="background:var(--ka-code-muted)"></span><span class="showcase-swatch__badge">已複製</span></span>
+                    <span class="showcase-swatch__meta"><span class="showcase-swatch__name">--ka-code-muted</span><span class="showcase-swatch__val" data-token-val></span><span class="showcase-swatch__role">檔名與次要字色</span></span>
+                  </button>
+                  <button type="button" class="showcase-swatch" data-token="--ka-code-btn-bg">
+                    <span class="showcase-swatch__chip"><span class="showcase-swatch__fill" style="background:var(--ka-code-btn-bg)"></span><span class="showcase-swatch__badge">已複製</span></span>
+                    <span class="showcase-swatch__meta"><span class="showcase-swatch__name">--ka-code-btn-bg</span><span class="showcase-swatch__val" data-token-val></span><span class="showcase-swatch__role">複製鈕底色</span></span>
+                  </button>
+                  <button type="button" class="showcase-swatch" data-token="--ka-code-btn-bg-hover">
+                    <span class="showcase-swatch__chip"><span class="showcase-swatch__fill" style="background:var(--ka-code-btn-bg-hover)"></span><span class="showcase-swatch__badge">已複製</span></span>
+                    <span class="showcase-swatch__meta"><span class="showcase-swatch__name">--ka-code-btn-bg-hover</span><span class="showcase-swatch__val" data-token-val></span><span class="showcase-swatch__role">複製鈕懸停</span></span>
+                  </button>
+                  <button type="button" class="showcase-swatch" data-token="--ka-code-btn-border">
+                    <span class="showcase-swatch__chip"><span class="showcase-swatch__fill" style="background:var(--ka-code-btn-border)"></span><span class="showcase-swatch__badge">已複製</span></span>
+                    <span class="showcase-swatch__meta"><span class="showcase-swatch__name">--ka-code-btn-border</span><span class="showcase-swatch__val" data-token-val></span><span class="showcase-swatch__role">複製鈕邊框</span></span>
+                  </button>
+                </div>
+              </div>
+
+              <div class="showcase-token-group">
+                <div class="showcase-token-group__title">語法高亮色票（Syntax Highlight Tokens）</div>
+                <div class="showcase-swatch-grid">
+                  <button type="button" class="showcase-swatch" data-token="--ka-tok-kw">
+                    <span class="showcase-swatch__chip"><span class="showcase-swatch__fill" style="background:var(--ka-tok-kw)"></span><span class="showcase-swatch__badge">已複製</span></span>
+                    <span class="showcase-swatch__meta"><span class="showcase-swatch__name">--ka-tok-kw</span><span class="showcase-swatch__val" data-token-val></span><span class="showcase-swatch__role">.tok-kw 關鍵字</span></span>
+                  </button>
+                  <button type="button" class="showcase-swatch" data-token="--ka-tok-type">
+                    <span class="showcase-swatch__chip"><span class="showcase-swatch__fill" style="background:var(--ka-tok-type)"></span><span class="showcase-swatch__badge">已複製</span></span>
+                    <span class="showcase-swatch__meta"><span class="showcase-swatch__name">--ka-tok-type</span><span class="showcase-swatch__val" data-token-val></span><span class="showcase-swatch__role">.tok-type 型別</span></span>
+                  </button>
+                  <button type="button" class="showcase-swatch" data-token="--ka-tok-str">
+                    <span class="showcase-swatch__chip"><span class="showcase-swatch__fill" style="background:var(--ka-tok-str)"></span><span class="showcase-swatch__badge">已複製</span></span>
+                    <span class="showcase-swatch__meta"><span class="showcase-swatch__name">--ka-tok-str</span><span class="showcase-swatch__val" data-token-val></span><span class="showcase-swatch__role">.tok-str 字串</span></span>
+                  </button>
+                  <button type="button" class="showcase-swatch" data-token="--ka-tok-cmt">
+                    <span class="showcase-swatch__chip"><span class="showcase-swatch__fill" style="background:var(--ka-tok-cmt)"></span><span class="showcase-swatch__badge">已複製</span></span>
+                    <span class="showcase-swatch__meta"><span class="showcase-swatch__name">--ka-tok-cmt</span><span class="showcase-swatch__val" data-token-val></span><span class="showcase-swatch__role">.tok-cmt 註解</span></span>
+                  </button>
+                  <button type="button" class="showcase-swatch" data-token="--ka-tok-num">
+                    <span class="showcase-swatch__chip"><span class="showcase-swatch__fill" style="background:var(--ka-tok-num)"></span><span class="showcase-swatch__badge">已複製</span></span>
+                    <span class="showcase-swatch__meta"><span class="showcase-swatch__name">--ka-tok-num</span><span class="showcase-swatch__val" data-token-val></span><span class="showcase-swatch__role">.tok-num 數值</span></span>
+                  </button>
+                  <button type="button" class="showcase-swatch" data-token="--ka-tok-fn">
+                    <span class="showcase-swatch__chip"><span class="showcase-swatch__fill" style="background:var(--ka-tok-fn)"></span><span class="showcase-swatch__badge">已複製</span></span>
+                    <span class="showcase-swatch__meta"><span class="showcase-swatch__name">--ka-tok-fn</span><span class="showcase-swatch__val" data-token-val></span><span class="showcase-swatch__role">.tok-fn 函式</span></span>
+                  </button>
+                </div>
+              </div>
+
+              <div class="ka-code" style="box-shadow:none;">
+                <div class="ka-code__bar"><span class="ka-code__title">syntax-preview.ts</span></div>
+                <div class="ka-code__body">
+<pre><code><span class="tok-cmt">// 涵蓋全部 6 組 --ka-tok-* 語法高亮色票</span>
+<span class="tok-kw">const</span> retryLimit: <span class="tok-type">number</span> = <span class="tok-num">3</span>;
+<span class="tok-fn">publishEvent</span>(<span class="tok-str">'order.created'</span>, retryLimit);</code></pre>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 3: Typography Scale -->
+          <div class="ka-card showcase-token-card">
+            <h3>字體系統、字級與行高階梯（<code>--ka-font-*</code> / <code>--ka-text-*</code> / <code>--ka-leading-*</code>）</h3>
+            <div class="ka-grid-2">
+              <div class="ka-inset">
+                <div class="showcase-token-group__title" style="margin-bottom:var(--ka-space-1);">--ka-font-sans</div>
+                <div style="font-family:var(--ka-font-sans);font-size:var(--ka-text-md);color:var(--ka-ink);">Plus Jakarta Sans / Noto Sans TC — 知識圖譜排版</div>
+              </div>
+              <div class="ka-inset">
+                <div class="showcase-token-group__title" style="margin-bottom:var(--ka-space-1);">--ka-font-mono（含 tabular-nums）</div>
+                <div style="font-family:var(--ka-font-mono);font-variant-numeric:tabular-nums;font-size:var(--ka-text-md);color:var(--ka-ink);">JetBrains Mono — 0123456789 · 99.99%</div>
+              </div>
+            </div>
+
+            <div class="showcase-type-list" id="showcase-type-list">
+              <div class="showcase-type-row">
+                <div class="showcase-type-meta"><strong>--ka-text-3xl</strong><span data-type-size>clamp(1.85rem, 3.3vw, 2.7rem)</span></div>
+                <div class="showcase-type-sample" style="font-size:var(--ka-text-3xl);">H1 頁面主標題</div>
+              </div>
+              <div class="showcase-type-row">
+                <div class="showcase-type-meta"><strong>--ka-text-2xl</strong><span data-type-size>clamp(1.38rem, 2.2vw, 1.85rem)</span></div>
+                <div class="showcase-type-sample" style="font-size:var(--ka-text-2xl);">H2 章節主標題</div>
+              </div>
+              <div class="showcase-type-row">
+                <div class="showcase-type-meta"><strong>--ka-text-xl</strong><span data-type-size>1.45rem</span></div>
+                <div class="showcase-type-sample" style="font-size:var(--ka-text-xl);font-family:var(--ka-font-mono);font-variant-numeric:tabular-nums;">99.99% · KPI 指標數值</div>
+              </div>
+              <div class="showcase-type-row">
+                <div class="showcase-type-meta"><strong>--ka-text-lg</strong><span data-type-size>1.125rem</span></div>
+                <div class="showcase-type-sample" style="font-size:var(--ka-text-lg);">H3 卡片標題與副標</div>
+              </div>
+              <div class="showcase-type-row">
+                <div class="showcase-type-meta"><strong>--ka-text-base</strong><span data-type-size>1rem</span></div>
+                <div class="showcase-type-sample" style="font-size:var(--ka-text-base);font-weight:400;">本文基準字級與導言段落（Body / Lead）</div>
+              </div>
+              <div class="showcase-type-row">
+                <div class="showcase-type-meta"><strong>--ka-text-md</strong><span data-type-size>0.9375rem</span></div>
+                <div class="showcase-type-sample" style="font-size:var(--ka-text-md);font-weight:400;">提示框、表格、按鈕與摺疊內容文字</div>
+              </div>
+              <div class="showcase-type-row">
+                <div class="showcase-type-meta"><strong>--ka-text-sm</strong><span data-type-size>0.85rem</span></div>
+                <div class="showcase-type-sample" style="font-size:var(--ka-text-sm);font-weight:500;">導覽連結、下拉選單、TOC 與輔助說明</div>
+              </div>
+              <div class="showcase-type-row">
+                <div class="showcase-type-meta"><strong>--ka-text-xs</strong><span data-type-size>0.75rem</span></div>
+                <div class="showcase-type-sample" style="font-size:var(--ka-text-xs);font-family:var(--ka-font-mono);">EYEBROW / TAG / LOG · 膠囊與等寬註記</div>
+              </div>
+            </div>
+
+            <div class="showcase-leading-grid">
+              <div class="showcase-leading-box" style="line-height:var(--ka-leading-tight);">
+                <div class="showcase-token-group__title" style="margin-bottom:var(--ka-space-1);">--ka-leading-tight (1.3)</div>
+                適用於標題與按鈕等單行或短行介面文字，維持俐落的視覺密度。
+              </div>
+              <div class="showcase-leading-box" style="line-height:var(--ka-leading-snug);">
+                <div class="showcase-token-group__title" style="margin-bottom:var(--ka-space-1);">--ka-leading-snug (1.5)</div>
+                適用於程式碼區塊與事件日誌面板，兼顧掃讀速度與上下行區隔。
+              </div>
+              <div class="showcase-leading-box" style="line-height:var(--ka-leading-normal);">
+                <div class="showcase-token-group__title" style="margin-bottom:var(--ka-space-1);">--ka-leading-normal (1.7)</div>
+                適用於中文長段落知識敘述，確保寬螢幕與手機閱讀皆舒適不擁擠。
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 4: Spacing Scale -->
+          <div class="ka-card showcase-token-card">
+            <h3>間距階梯（<code>--ka-space-1</code> – <code>--ka-space-16</code>，4px 基準網格）</h3>
+            <div class="showcase-space-list">
+              <div class="showcase-space-row"><span class="showcase-space-name">--ka-space-1</span><div class="showcase-space-track"><div class="showcase-space-bar" style="width:var(--ka-space-1)"></div></div><span class="showcase-space-val">0.25rem / 4px</span></div>
+              <div class="showcase-space-row"><span class="showcase-space-name">--ka-space-2</span><div class="showcase-space-track"><div class="showcase-space-bar" style="width:var(--ka-space-2)"></div></div><span class="showcase-space-val">0.5rem / 8px</span></div>
+              <div class="showcase-space-row"><span class="showcase-space-name">--ka-space-3</span><div class="showcase-space-track"><div class="showcase-space-bar" style="width:var(--ka-space-3)"></div></div><span class="showcase-space-val">0.75rem / 12px</span></div>
+              <div class="showcase-space-row"><span class="showcase-space-name">--ka-space-4</span><div class="showcase-space-track"><div class="showcase-space-bar" style="width:var(--ka-space-4)"></div></div><span class="showcase-space-val">1rem / 16px</span></div>
+              <div class="showcase-space-row"><span class="showcase-space-name">--ka-space-5</span><div class="showcase-space-track"><div class="showcase-space-bar" style="width:var(--ka-space-5)"></div></div><span class="showcase-space-val">1.25rem / 20px</span></div>
+              <div class="showcase-space-row"><span class="showcase-space-name">--ka-space-6</span><div class="showcase-space-track"><div class="showcase-space-bar" style="width:var(--ka-space-6)"></div></div><span class="showcase-space-val">1.5rem / 24px</span></div>
+              <div class="showcase-space-row"><span class="showcase-space-name">--ka-space-8</span><div class="showcase-space-track"><div class="showcase-space-bar" style="width:var(--ka-space-8)"></div></div><span class="showcase-space-val">2rem / 32px</span></div>
+              <div class="showcase-space-row"><span class="showcase-space-name">--ka-space-10</span><div class="showcase-space-track"><div class="showcase-space-bar" style="width:var(--ka-space-10)"></div></div><span class="showcase-space-val">2.5rem / 40px</span></div>
+              <div class="showcase-space-row"><span class="showcase-space-name">--ka-space-12</span><div class="showcase-space-track"><div class="showcase-space-bar" style="width:var(--ka-space-12)"></div></div><span class="showcase-space-val">3rem / 48px</span></div>
+              <div class="showcase-space-row"><span class="showcase-space-name">--ka-space-16</span><div class="showcase-space-track"><div class="showcase-space-bar" style="width:var(--ka-space-16)"></div></div><span class="showcase-space-val">4rem / 64px</span></div>
+            </div>
+          </div>
+
+          <!-- Card 5: Radii, Shadows, Motion, Z-Index -->
+          <div class="ka-card showcase-token-card">
+            <h3>圓角、陰影、動效與圖層層級</h3>
+
+            <div class="showcase-token-group">
+              <div class="showcase-token-group__title">圓角（Border Radii）</div>
+              <div class="showcase-shape-grid">
+                <div class="showcase-radius-box" style="border-radius:var(--ka-radius-xs)"><strong>--ka-radius-xs</strong><span>4px</span></div>
+                <div class="showcase-radius-box" style="border-radius:var(--ka-radius-sm)"><strong>--ka-radius-sm</strong><span>6px</span></div>
+                <div class="showcase-radius-box" style="border-radius:var(--ka-radius-md)"><strong>--ka-radius-md</strong><span>10px</span></div>
+                <div class="showcase-radius-box" style="border-radius:var(--ka-radius-lg)"><strong>--ka-radius-lg</strong><span>14px</span></div>
+                <div class="showcase-radius-box" style="border-radius:var(--ka-radius-pill)"><strong>--ka-radius-pill</strong><span>999px</span></div>
+              </div>
+            </div>
+
+            <div class="showcase-token-group">
+              <div class="showcase-token-group__title">陰影層次（Elevation Shadows）</div>
+              <div class="showcase-shape-grid">
+                <div class="showcase-shadow-box" style="box-shadow:var(--ka-shadow-xs)"><strong>--ka-shadow-xs</strong><span>微層次（TOC／KPI）</span></div>
+                <div class="showcase-shadow-box" style="box-shadow:var(--ka-shadow-sm)"><strong>--ka-shadow-sm</strong><span>卡片預設陰影</span></div>
+                <div class="showcase-shadow-box" style="box-shadow:var(--ka-shadow-md)"><strong>--ka-shadow-md</strong><span>懸停與手機抽屜</span></div>
+              </div>
+            </div>
+
+            <div class="showcase-token-group">
+              <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--ka-space-2);">
+                <div class="showcase-token-group__title">動效時間對照（--ka-duration-* + --ka-ease-standard）</div>
+                <button type="button" class="ka-btn ka-btn--sm" id="showcase-motion-btn">觸發動效對照</button>
+              </div>
+              <div class="showcase-motion-list showcase-motion-demo" id="showcase-motion-demo">
+                <div class="showcase-motion-row">
+                  <span class="showcase-space-name">--ka-duration-fast</span>
+                  <div class="showcase-motion-track"><div class="showcase-motion-pill" style="transition:transform var(--ka-duration-fast) var(--ka-ease-standard);"></div></div>
+                  <span class="showcase-space-val">150ms</span>
+                </div>
+                <div class="showcase-motion-row">
+                  <span class="showcase-space-name">--ka-duration-base</span>
+                  <div class="showcase-motion-track"><div class="showcase-motion-pill" style="transition:transform var(--ka-duration-base) var(--ka-ease-standard);"></div></div>
+                  <span class="showcase-space-val">200ms</span>
+                </div>
+                <div class="showcase-motion-row">
+                  <span class="showcase-space-name">--ka-duration-slow</span>
+                  <div class="showcase-motion-track"><div class="showcase-motion-pill" style="transition:transform var(--ka-duration-slow) var(--ka-ease-standard);"></div></div>
+                  <span class="showcase-space-val">300ms</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="ka-table-wrap">
+              <table class="ka-table">
+                <thead>
+                  <tr>
+                    <th>Token 名稱</th>
+                    <th>數值</th>
+                    <th>用途說明</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr><td><code>--ka-ease-standard</code></td><td><code>cubic-bezier(0.2, 0.8, 0.2, 1)</code></td><td>全站標準減速貝茲曲線</td></tr>
+                  <tr><td><code>--ka-z-base</code></td><td><code>1</code></td><td>一般堆疊上下文基準層</td></tr>
+                  <tr><td><code>--ka-z-sticky</code></td><td><code>20</code></td><td>頁面內黏著控制列／TOC</td></tr>
+                  <tr><td><code>--ka-z-drawer</code></td><td><code>59</code></td><td>手機版導覽抽屜（位於 Header 下方）</td></tr>
+                  <tr><td><code>--ka-z-header</code></td><td><code>60</code></td><td>統一頂部導覽列 <code>#ka-header-mount</code></td></tr>
+                  <tr><td><code>--ka-z-popover</code></td><td><code>70</code></td><td>浮動選單與提示氣泡</td></tr>
+                  <tr><td><code>--ka-z-modal</code></td><td><code>80</code></td><td>對話框與全螢幕遮罩層</td></tr>
+                  <tr><td><code>--ka-container</code></td><td><code>1280px</code></td><td>主內容容器最大寬度</td></tr>
+                  <tr><td><code>--ka-header-h</code></td><td><code>64px</code></td><td>頂部導覽列固定高度</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <details class="ka-accordion showcase-code-details">
+            <summary>檢視範例碼（在 Tier 3 樣式與 Canvas 中消費 --ka-* Tokens）</summary>
+            <div class="ka-accordion__body">
+              <div class="ka-code" data-ka-copy>
+                <div class="ka-code__bar"><span class="ka-code__title">token-usage-example.css</span></div>
+                <div class="ka-code__body"><pre><code><span class="tok-cmt">/* CSS：一律讀取 --ka-* 語意、間距、字級與動效 Tokens */</span>
+.demo-panel {
+  padding: <span class="tok-fn">var</span>(--ka-space-4) <span class="tok-fn">var</span>(--ka-space-5);
+  border-radius: <span class="tok-fn">var</span>(--ka-radius-md);
+  border: 1px solid <span class="tok-fn">var</span>(--ka-border);
+  background: <span class="tok-fn">var</span>(--ka-surface);
+  color: <span class="tok-fn">var</span>(--ka-ink);
+  font-size: <span class="tok-fn">var</span>(--ka-text-md);
+  transition: border-color <span class="tok-fn">var</span>(--ka-duration-fast) <span class="tok-fn">var</span>(--ka-ease-standard);
+}
+
+<span class="tok-cmt">/* JS Canvas：使用 KA.getPalette() 並監聽主題切換重繪 */</span>
+<span class="tok-kw">const</span> pal = window.KA.<span class="tok-fn">getPalette</span>();
+window.<span class="tok-fn">addEventListener</span>(<span class="tok-str">'ka:themechange'</span>, (e) =&gt; <span class="tok-fn">redraw</span>(e.detail.palette));</code></pre></div>
+              </div>
+            </div>
+          </details>
+        </section>
+
         <!-- Category 1: Shell & Layout Primitives -->
         <section id="cat-shell" class="showcase-block" aria-labelledby="heading-cat-shell">
           <div class="ka-section-head">
@@ -531,7 +1288,84 @@ window.<span class="tok-fn">addEventListener</span>(<span class="tok-str">'ka:th
         el.scrollTop = el.scrollHeight;
       }
 
+      function refreshTokenReadouts() {
+        var styles = window.getComputedStyle(document.documentElement);
+        document.querySelectorAll('.showcase-swatch[data-token]').forEach(function (el) {
+          var token = el.getAttribute('data-token');
+          var valEl = el.querySelector('[data-token-val]');
+          if (token && valEl) {
+            var val = styles.getPropertyValue(token).trim();
+            valEl.textContent = val || '—';
+          }
+        });
+
+        document.querySelectorAll('#showcase-type-list .showcase-type-row').forEach(function (row) {
+          var sample = row.querySelector('.showcase-type-sample');
+          var sizeEl = row.querySelector('[data-type-size]');
+          if (!sample || !sizeEl) return;
+          if (!sizeEl.dataset.rawSpec) {
+            sizeEl.dataset.rawSpec = sizeEl.textContent;
+          }
+          var px = parseFloat(window.getComputedStyle(sample).fontSize);
+          sizeEl.textContent = sizeEl.dataset.rawSpec + (isNaN(px) ? '' : ' (' + px.toFixed(1).replace(/\.0$/, '') + 'px)');
+        });
+      }
+
+      function copyTokenText(text, onDone) {
+        if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+          navigator.clipboard.writeText(text).then(onDone, function () {
+            fallbackCopy(text, onDone);
+          });
+          return;
+        }
+        fallbackCopy(text, onDone);
+      }
+
+      function fallbackCopy(text, onDone) {
+        try {
+          var ta = document.createElement('textarea');
+          ta.value = text;
+          ta.setAttribute('readonly', '');
+          ta.style.position = 'fixed';
+          ta.style.left = '-9999px';
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand('copy');
+          document.body.removeChild(ta);
+        } catch (e) {}
+        onDone();
+      }
+
       document.addEventListener('DOMContentLoaded', function () {
+        // Live Token Swatch Readouts & Click-to-Copy
+        refreshTokenReadouts();
+
+        document.querySelectorAll('.showcase-swatch[data-token]').forEach(function (btn) {
+          var timer = null;
+          btn.addEventListener('click', function () {
+            var token = btn.getAttribute('data-token');
+            if (!token) return;
+            var snippet = 'var(' + token + ')';
+            copyTokenText(snippet, function () {
+              btn.classList.add('is-copied');
+              if (timer) clearTimeout(timer);
+              timer = setTimeout(function () {
+                btn.classList.remove('is-copied');
+              }, 1200);
+              logMessage('[token] 已複製 ' + snippet);
+            });
+          });
+        });
+
+        // Motion Comparison Toggle
+        var motionBtn = document.getElementById('showcase-motion-btn');
+        var motionDemo = document.getElementById('showcase-motion-demo');
+        if (motionBtn && motionDemo) {
+          motionBtn.addEventListener('click', function () {
+            motionDemo.classList.toggle('is-active');
+          });
+        }
+
         // Accent Switcher
         var accentBtns = document.querySelectorAll('#accent-switcher [data-accent]');
         accentBtns.forEach(function (btn) {
@@ -541,7 +1375,10 @@ window.<span class="tok-fn">addEventListener</span>(<span class="tok-str">'ka:th
             accentBtns.forEach(function (b) {
               b.classList.toggle('is-active', b === btn);
             });
-            drawDemoCanvas();
+            window.requestAnimationFrame(function () {
+              refreshTokenReadouts();
+              drawDemoCanvas();
+            });
             logMessage('[accent] 已切換為 ' + accent);
           });
         });
@@ -555,11 +1392,24 @@ window.<span class="tok-fn">addEventListener</span>(<span class="tok-str">'ka:th
         }
 
         window.addEventListener('ka:themechange', function (e) {
-          drawDemoCanvas();
+          window.requestAnimationFrame(function () {
+            refreshTokenReadouts();
+            drawDemoCanvas();
+          });
           logMessage('[theme] 已切換為 ' + e.detail.theme);
         });
 
-        window.addEventListener('resize', drawDemoCanvas);
+        window.addEventListener('ka:accentchange', function () {
+          window.requestAnimationFrame(function () {
+            refreshTokenReadouts();
+            drawDemoCanvas();
+          });
+        });
+
+        window.addEventListener('resize', function () {
+          refreshTokenReadouts();
+          drawDemoCanvas();
+        });
 
         // Segmented Control Demo
         var segBtns = document.querySelectorAll('#demo-segmented [data-seg]');
