@@ -14,6 +14,7 @@
   @layer ka.reset, ka.tokens, ka.base, ka.shell, ka.components;
   ```
   子 Repo 的局部樣式（Tier 3）未分層並置於 `framework.css` 之後載入即可自然覆寫，避免濫用 `!important`。
+- **單欄 Hero 版型**：Hero 區一律採單欄排版，禁止放置右側統計或架構資訊卡；知識庫目錄首頁採 `.ka-hero.ka-hero--center`，含全寬公式橫幅或控制列的主題內頁採左對齊 `.ka-hero`。
 
 ---
 
@@ -192,12 +193,6 @@
 
 ---
 
-## 五、Token 變更檢核
+## 五、Token 與元件變更流程
 
-修改任何 Design Token 時，請依序完成（Tier 2 共通元件升級流程見 [`.agents/skills/knowledge-atlas-framework/SKILL.md`](./.agents/skills/knowledge-atlas-framework/SKILL.md)）：
-
-1. 更新 [`framework/v1/framework.css`](./framework/v1/framework.css) 的 `@layer ka.tokens`。
-2. 同步更新 [`showcase/index.html`](./showcase/index.html) 的 `#cat-tokens` 預覽。
-3. 同步更新本文件 [`DESIGN.md`](./DESIGN.md)。
-4. 若新增核心 Token 群組，更新 [`scripts/validate.mjs`](./scripts/validate.mjs) 斷言並執行 `node scripts/validate.mjs` 確認全數 `PASS`。
-5. 啟動 `node scripts/preview.mjs` 並於瀏覽器實測淺色／深色、領域主色切換、桌機（`1280px`）／手機（`390px`）寬度無溢位與對比異常。
+修改任何 Design Token 或升級 Tier 2 共用元件之完整操作步驟與驗證門檻，一律以 [`.agents/skills/knowledge-atlas-framework/SKILL.md`](./.agents/skills/knowledge-atlas-framework/SKILL.md) 為單一流程來源。
