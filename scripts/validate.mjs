@@ -20,21 +20,73 @@ const CONTAINERS_ROOT = path.resolve(ROOT, '..', 'containers-guide');
 const TERRAFORM_ROOT = path.resolve(ROOT, '..', 'terraform-guide');
 
 const VALID_ACCENTS = new Set(['teal', 'emerald', 'blue', 'amber', 'violet', 'rose']);
+const CONSOLE_ITEM_LIMIT = 5;
+
+const argv = process.argv.slice(2);
+let VERBOSE = false;
+let WRITE_REPORT = true;
+let REPORT_PATH = path.join(ROOT, '.cache', 'validate-report.log');
+
+for (let i = 0; i < argv.length; i += 1) {
+  const arg = argv[i];
+  if (arg === '--verbose' || arg === '-v') {
+    VERBOSE = true;
+  } else if (arg === '--no-report') {
+    WRITE_REPORT = false;
+  } else if (arg === '--report') {
+    const next = argv[i + 1];
+    if (next && !next.startsWith('-')) {
+      REPORT_PATH = path.resolve(process.cwd(), next);
+      i += 1;
+    }
+  } else if (arg === '--help' || arg === '-h') {
+    console.log('Usage: node scripts/validate.mjs [--verbose|-v] [--report <path>] [--no-report]');
+    process.exit(0);
+  }
+}
 
 let passed = 0;
 let failed = 0;
 let registryContainersEntry = null;
 let registryTerraformEntry = null;
 const registryRepoIds = [];
+const reportLines = [];
 
 function pass(label, detail = '') {
   passed += 1;
-  console.log(`PASS  ${label}${detail ? ` — ${detail}` : ''}`);
+  const line = `PASS  ${label}${detail ? ` — ${detail}` : ''}`;
+  reportLines.push(line);
+  if (VERBOSE) {
+    console.log(line);
+  }
 }
 
-function fail(label, detail = '') {
+function info(message) {
+  const line = `INFO  ${message}`;
+  reportLines.push(line);
+  if (VERBOSE) {
+    console.log(line);
+  }
+}
+
+function fail(label, detail = '', allItems = null) {
   failed += 1;
-  console.error(`FAIL  ${label}${detail ? ` — ${detail}` : ''}`);
+  const consoleLine = `FAIL  ${label}${detail ? ` — ${detail}` : ''}`;
+  console.error(consoleLine);
+  if (Array.isArray(allItems) && allItems.length > 0) {
+    reportLines.push(`FAIL  ${label} — ${allItems.length} item(s)`);
+    for (const item of allItems) {
+      reportLines.push(`FAIL_ITEM  [${label}]  ${item}`);
+    }
+  } else {
+    reportLines.push(consoleLine);
+  }
+}
+
+function formatCappedItems(items, noun) {
+  const preview = items.slice(0, CONSOLE_ITEM_LIMIT).join('; ');
+  const extra = items.length > CONSOLE_ITEM_LIMIT ? ` (+${items.length - CONSOLE_ITEM_LIMIT} more in report)` : '';
+  return `${items.length} ${noun}: ${preview}${extra}`;
 }
 
 function assertValidHttpsUrl(value, context) {
@@ -51,7 +103,7 @@ function assertValidHttpsUrl(value, context) {
 function collectJsFiles(dir, results = []) {
   if (!fs.existsSync(dir)) return results;
   for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
-    if (entry.name === '.git' || entry.name === 'node_modules') continue;
+    if (entry.name === '.git' || entry.name === 'node_modules' || entry.name === '.cache') continue;
     const full = path.join(dir, entry.name);
     if (entry.isDirectory()) {
       collectJsFiles(full, results);
@@ -317,7 +369,7 @@ if (fs.existsSync(DESIGN_PATTERNS_ROOT)) {
       }
     }
   } else {
-    console.log('INFO  design-patterns-guide not yet migrated; skipping migration assertions.');
+    info('design-patterns-guide not yet migrated; skipping migration assertions.');
   }
 }
 
@@ -340,7 +392,7 @@ if (fs.existsSync(INVESTMENT_ROOT)) {
       }
     }
   } else {
-    console.log('INFO  investment-guide not yet migrated; skipping migration assertions.');
+    info('investment-guide not yet migrated; skipping migration assertions.');
   }
 }
 
@@ -374,7 +426,7 @@ if (fs.existsSync(K8S_ROOT)) {
       }
     }
   } else {
-    console.log('INFO  k8s-guide not yet migrated; skipping migration assertions.');
+    info('k8s-guide not yet migrated; skipping migration assertions.');
   }
 }
 
@@ -549,7 +601,7 @@ try {
 function collectColorAuditFiles(dir, skipTopLevelDirs = new Set(), results = [], isRoot = true) {
   if (!fs.existsSync(dir)) return results;
   for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
-    if (entry.name === '.git' || entry.name === 'node_modules') continue;
+    if (entry.name === '.git' || entry.name === 'node_modules' || entry.name === '.cache') continue;
     if (isRoot && entry.isDirectory() && skipTopLevelDirs.has(entry.name)) continue;
     const full = path.join(dir, entry.name);
     if (entry.isDirectory()) {
@@ -636,7 +688,8 @@ for (const repo of colorAuditRepos) {
   } else {
     fail(
       `no hardcoded colors (${repo.name})`,
-      `${violations.length} violation(s): ${violations.slice(0, 5).join('; ')}`
+      formatCappedItems(violations, 'violation(s)'),
+      violations
     );
   }
 }
@@ -739,7 +792,7 @@ for (const repo of mountedSiblingRepos) {
     if (numberingIssues.length === 0) {
       pass(`chapter numbering (${repo.name})`, `${nonHomePages.length} chapter(s) verified`);
     } else {
-      fail(`chapter numbering (${repo.name})`, `${numberingIssues.length} issue(s): ${numberingIssues.slice(0, 5).join('; ')}`);
+      fail(`chapter numbering (${repo.name})`, formatCappedItems(numberingIssues, 'issue(s)'), numberingIssues);
     }
   } catch (err) {
     fail(`chapter numbering (${repo.name})`, err.message);
@@ -771,11 +824,41 @@ for (const tpl of templatePaths) {
   if (issues.length === 0) {
     pass(`template numbering (${tpl.label})`, `${labels.length} section label(s) verified`);
   } else {
-    fail(`template numbering (${tpl.label})`, issues.join('; '));
+    fail(`template numbering (${tpl.label})`, formatCappedItems(issues, 'issue(s)'), issues);
   }
 }
 
-console.log(`\nSummary: ${passed} passed, ${failed} failed.`);
+const displayReportPath =
+  REPORT_PATH.startsWith(ROOT + path.sep)
+    ? path.relative(ROOT, REPORT_PATH).split(path.sep).join('/')
+    : REPORT_PATH;
+
+if (WRITE_REPORT) {
+  try {
+    fs.mkdirSync(path.dirname(REPORT_PATH), { recursive: true });
+    const reportContent = [
+      '# Knowledge Atlas Validation Report',
+      `# Generated: ${new Date().toISOString()}`,
+      `# Summary: ${passed} passed, ${failed} failed`,
+      '',
+      ...reportLines,
+      '',
+      `Summary: ${passed} passed, ${failed} failed.`,
+      ''
+    ].join('\n');
+    fs.writeFileSync(REPORT_PATH, reportContent, 'utf8');
+  } catch (err) {
+    console.error(`WARN  Failed to write report (${displayReportPath}): ${err.message}`);
+  }
+}
+
+if (failed === 0 && !VERBOSE) {
+  console.log(`PASS  All ${passed} checks passed.`);
+}
+console.log(`${VERBOSE ? '\n' : ''}Summary: ${passed} passed, ${failed} failed.`);
+if (WRITE_REPORT) {
+  console.log(`Report: ${displayReportPath}`);
+}
 if (failed > 0) {
   process.exit(1);
 }

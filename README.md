@@ -37,7 +37,7 @@ beexify.github.io/
 ## 本機驗證與同源整合預覽
 
 ```bash
-# 1. 執行一致性與語法檢查
+# 1. 執行一致性與語法檢查（預設僅輸出總結與失敗項，完整報告寫入 .cache/validate-report.log；加 --verbose 顯示逐項結果）
 node scripts/validate.mjs
 
 # 2. 啟動本機同源整合預覽伺服器（自動掛載 / 與 registry.js 中存在的相鄰 Repo，並將線上框架 URL 改寫至本機）
