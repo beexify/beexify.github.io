@@ -67,6 +67,7 @@ node scripts/validate.mjs
 5. **跨檔同步完整性（`AGENTS.md` #2、#6、`registry.js`）**
    - 若檢視範圍涉及主題增減：檢查 [`registry.js`](../../../framework/v1/registry.js) 的 `topicCount` 與實際上線頁數是否一致（涵蓋所有子 Repo，不限 `validate.mjs` 已自動化檢查者）。
    - 若檢視範圍涉及 `framework/v1/` Token 或元件修改：檢查 [`showcase/index.html`](../../../showcase/index.html)、[`DESIGN.md`](../../../DESIGN.md)、[`COMPONENTS.md`](../../../framework/v1/COMPONENTS.md) 與 [`scripts/validate.mjs`](../../../scripts/validate.mjs) 斷言是否同步更新。
+   - **兩層章節編號一致性（`DESIGN.md` 五）**：檢查 `site.config.js`（`第 N 章：`／`N. `）、首頁目錄卡（由未篩選陣列計算章號）、內頁 Hero（含 `第 N 章`，無殘留單層 `0N /`）、TOC 連結（`N.1`、`N.2`…）、Eyebrow（`N.1 /`、`N.2 /`…）與內文跨章／跨節引用是否完全同步且無殘留單層 `01 /` 或混稱「第 X 章」指代小節。
 
 6. **台灣繁體中文用語原則（`AGENTS.md` #5）**
    - 檢查可見文案是否混用明顯非台灣工程用語或硬譯專有名詞；若發現大範圍文字潤飾需求，列出代表項目並提示可另啟用全域 `content-quality-audit` Skill 深度審稿。

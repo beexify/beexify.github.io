@@ -641,6 +641,140 @@ for (const repo of colorAuditRepos) {
   }
 }
 
+// 11. Two-level chapter & section numbering audit across mounted sibling repos & templates
+function stripHtmlText(raw) {
+  return String(raw || '')
+    .replace(/<[^>]+>/g, '')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+for (const repo of mountedSiblingRepos) {
+  const cfgPath = path.join(repo.dir, 'site.config.js');
+  if (!fs.existsSync(cfgPath)) continue;
+
+  try {
+    const sb = { window: {} };
+    for (const dataRel of [path.join('data', 'topics.js'), path.join('data', 'patterns.js'), path.join('shared', 'topics.js')]) {
+      const dataPath = path.join(repo.dir, dataRel);
+      if (fs.existsSync(dataPath)) {
+        vm.runInNewContext(fs.readFileSync(dataPath, 'utf8'), sb, { filename: dataRel });
+      }
+    }
+    vm.runInNewContext(fs.readFileSync(cfgPath, 'utf8'), sb, { filename: `${repo.name}/site.config.js` });
+    const site = sb.window.KA_SITE;
+    const pages = Array.isArray(site && site.pages) ? site.pages : [];
+    const nonHomePages = pages.filter((p) => p && p.id !== 'home');
+    const numberingIssues = [];
+
+    for (let i = 0; i < nonHomePages.length; i += 1) {
+      const p = nonHomePages[i];
+      const ch = i + 1;
+      const titleRe = new RegExp(`^第 ${ch} 章：`);
+      const shortTitleRe = new RegExp(`^${ch}\\. `);
+      if (!titleRe.test(String(p.title || ''))) {
+        numberingIssues.push(`site.config.js page "${p.id}" title must start with "第 ${ch} 章：" (got "${p.title}")`);
+      }
+      if (!shortTitleRe.test(String(p.shortTitle || ''))) {
+        numberingIssues.push(`site.config.js page "${p.id}" shortTitle must start with "${ch}. " (got "${p.shortTitle}")`);
+      }
+
+      const htmlPath = path.join(repo.dir, p.path);
+      if (!fs.existsSync(htmlPath)) {
+        numberingIssues.push(`page "${p.id}" missing HTML file: ${p.path}`);
+        continue;
+      }
+      const html = fs.readFileSync(htmlPath, 'utf8');
+      const heroMatch = html.match(/<section\b[^>]*class="[^"]*\bka-hero\b[^"]*"[^>]*>([\s\S]*?)<\/section>/i);
+      if (!heroMatch) {
+        numberingIssues.push(`${p.path}: missing .ka-hero section`);
+        continue;
+      }
+      const heroHtml = heroMatch[1];
+      const heroText = stripHtmlText(heroHtml);
+      if (!heroText.includes(`第 ${ch} 章`)) {
+        numberingIssues.push(`${p.path}: hero missing "第 ${ch} 章"`);
+      }
+      if (/<span[^>]*class="[^"]*ka-eyebrow[^"]*"[^>]*>\s*0?\d+\s*\//i.test(heroHtml)) {
+        numberingIssues.push(`${p.path}: hero eyebrow uses legacy single-level "0N /" format`);
+      }
+
+      const bodyAfterHero = html.slice(heroMatch.index + heroMatch[0].length);
+      const sectionLabels = [];
+      for (const m of bodyAfterHero.matchAll(/<span[^>]*class="[^"]*(?:ka-eyebrow|section-step)[^"]*"[^>]*>([\s\S]*?)<\/span>/gi)) {
+        const text = stripHtmlText(m[1]);
+        if (text.includes('/') || /^\d/.test(text)) {
+          sectionLabels.push(text);
+        }
+      }
+      if (sectionLabels.length === 0) {
+        numberingIssues.push(`${p.path}: missing numbered section eyebrow/section-step labels`);
+      } else {
+        for (let j = 0; j < sectionLabels.length; j += 1) {
+          const expectedPrefix = `${ch}.${j + 1} / `;
+          if (!sectionLabels[j].startsWith(expectedPrefix)) {
+            numberingIssues.push(`${p.path}: section label #${j + 1} must start with "${expectedPrefix}" (got "${sectionLabels[j]}")`);
+          }
+        }
+      }
+
+      if (/data-ka-toc/.test(bodyAfterHero)) {
+        const tocLabels = [...bodyAfterHero.matchAll(/<a[^>]*class="[^"]*ka-toc__link[^"]*"[^>]*>([\s\S]*?)<\/a>/gi)].map((m) => stripHtmlText(m[1]));
+        if (tocLabels.length === 0) {
+          numberingIssues.push(`${p.path}: has data-ka-toc but no .ka-toc__link items`);
+        } else {
+          for (let j = 0; j < tocLabels.length; j += 1) {
+            const expectedPrefix = `${ch}.${j + 1} `;
+            if (!tocLabels[j].startsWith(expectedPrefix)) {
+              numberingIssues.push(`${p.path}: TOC link #${j + 1} must start with "${expectedPrefix}" (got "${tocLabels[j]}")`);
+            }
+          }
+          if (tocLabels.length !== sectionLabels.length) {
+            numberingIssues.push(`${p.path}: TOC count (${tocLabels.length}) !== section label count (${sectionLabels.length})`);
+          }
+        }
+      }
+    }
+
+    if (numberingIssues.length === 0) {
+      pass(`chapter numbering (${repo.name})`, `${nonHomePages.length} chapter(s) verified`);
+    } else {
+      fail(`chapter numbering (${repo.name})`, `${numberingIssues.length} issue(s): ${numberingIssues.slice(0, 5).join('; ')}`);
+    }
+  } catch (err) {
+    fail(`chapter numbering (${repo.name})`, err.message);
+  }
+}
+
+const templatePaths = [
+  { label: 'beexify.github.io/templates/repo-starter', file: path.join(ROOT, 'templates', 'repo-starter', 'topics', '_template', 'index.html') },
+  ...mountedSiblingRepos.map((repo) => ({
+    label: repo.name,
+    file: path.join(repo.dir, 'topics', '_template', 'index.html')
+  }))
+].filter((item) => fs.existsSync(item.file));
+
+for (const tpl of templatePaths) {
+  const html = fs.readFileSync(tpl.file, 'utf8');
+  const heroMatch = html.match(/<section\b[^>]*class="[^"]*\bka-hero\b[^"]*"[^>]*>([\s\S]*?)<\/section>/i);
+  const bodyAfterHero = heroMatch ? html.slice(heroMatch.index + heroMatch[0].length) : html;
+  const labels = [...bodyAfterHero.matchAll(/<span[^>]*class="[^"]*(?:ka-eyebrow|section-step)[^"]*"[^>]*>([\s\S]*?)<\/span>/gi)]
+    .map((m) => stripHtmlText(m[1]))
+    .filter((t) => t.includes('/') || /^\d/.test(t));
+  const issues = [];
+  if (labels.length === 0 || !labels[0].startsWith('1.1 / ')) {
+    issues.push(`first section eyebrow must start with "1.1 / " (got "${labels[0] || ''}")`);
+  }
+  if (/01\s*\//.test(html)) {
+    issues.push('contains legacy single-level "01 /" numbering');
+  }
+  if (issues.length === 0) {
+    pass(`template numbering (${tpl.label})`, `${labels.length} section label(s) verified`);
+  } else {
+    fail(`template numbering (${tpl.label})`, issues.join('; '));
+  }
+}
+
 console.log(`\nSummary: ${passed} passed, ${failed} failed.`);
 if (failed > 0) {
   process.exit(1);

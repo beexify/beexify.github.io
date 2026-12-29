@@ -12,6 +12,6 @@ window.KA_SITE = {
   showPager: true,
   pages: [
     { id: 'home', title: '總覽', shortTitle: '總覽', path: 'index.html' },
-    { id: 'topic-template', title: '第 1 課：示範主題', shortTitle: '01 示範主題', path: 'topics/_template/index.html' }
+    { id: 'topic-template', title: '第 1 章：示範主題', shortTitle: '1. 示範主題', path: 'topics/_template/index.html' }
   ]
 };

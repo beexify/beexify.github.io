@@ -74,7 +74,7 @@ window.KA_REGISTRY = {
       url: 'https://beexify.github.io/k8s-guide/',
       repoUrl: 'https://github.com/beexify/k8s-guide',
       summary:
-        '從叢集架構、Pod、Probe、RollingUpdate、Service、Gateway API 到 HPA 自動擴縮的 7 課互動教學。',
+        '從叢集架構、Pod、Probe、RollingUpdate、Service、Gateway API 到 HPA 自動擴縮的 7 章互動教學。',
       tags: ['Kubernetes', 'Deployment', 'Gateway API', 'HPA'],
       topicCount: 7,
       updatedAt: '2026-12-26'

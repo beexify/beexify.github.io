@@ -50,7 +50,7 @@ window.KA_SITE = {
   showPager: true,                  // 是否自動渲染 #ka-pager-mount 上下頁
   pages: [
     { id: 'home', title: '總覽', shortTitle: '總覽', path: 'index.html' },
-    { id: 'topic-1', title: '第 1 課', shortTitle: '01 第 1 課', path: 'topics/topic-1/index.html' }
+    { id: 'topic-1', title: '第 1 章：示範主題', shortTitle: '1. 示範主題', path: 'topics/topic-1/index.html' }
   ]
 };
 ```
@@ -64,9 +64,9 @@ window.KA_SITE = {
 | 1 | 外殼 | 統一頂部導覽列 | `#ka-header-mount`（`.ka-header`） | 「← 知識首頁」、站內導覽／下拉、跨 Repo 切換、淺色／深色切換、GitHub、手機抽屜 |
 | 2 | 外殼 | 麵包屑與上下頁 | `.ka-breadcrumb`、`#ka-pager-mount` | 依 `KA_SITE.pages` 順序自動渲染上一頁／下一頁卡片 |
 | 3 | 外殼 | 統一頁尾 | `#ka-footer-mount`（`.ka-footer`） | 附知識首頁、元件展間、GitHub 連結 |
-| 4 | 骨架 | Hero 頁首 | `.ka-hero`（可選 `.ka-hero--center`）、`.ka-eyebrow`、`.ka-lead`、`.ka-meta-row`、`.ka-hero__actions` | 單欄排版（不放右側統計／架構資訊卡）：內頁左對齊、目錄首頁採 `.ka-hero--center` 置中 |
-| 5 | 骨架 | Sticky TOC 雙欄 | `.ka-page-layout`、`.ka-toc[data-ka-toc]`、`.ka-toc__link` | `IntersectionObserver` ScrollSpy 自動高亮當前閱讀章節 |
-| 6 | 骨架 | 章節標題與格線 | `.ka-section-head`、`.ka-grid-2`、`.ka-grid-3`、`.ka-split` | 桌機多欄／手機單欄收斂 |
+| 4 | 骨架 | Hero 頁首 | `.ka-hero`（可選 `.ka-hero--center`）、`.ka-eyebrow`、`.ka-lead`、`.ka-meta-row`、`.ka-hero__actions` | 單欄排版（不放右側統計／架構資訊卡）：內頁左對齊（標示 `第 N 章`）、目錄首頁採 `.ka-hero--center` 置中 |
+| 5 | 骨架 | Sticky TOC 雙欄 | `.ka-page-layout`、`.ka-toc[data-ka-toc]`、`.ka-toc__link` | `IntersectionObserver` ScrollSpy 自動高亮當前閱讀章節（連結採 `N.M <精簡節名>`） |
+| 6 | 骨架 | 章節標題與格線 | `.ka-section-head`、`.ka-grid-2`、`.ka-grid-3`、`.ka-split` | 桌機多欄／手機單欄收斂（`.ka-eyebrow` 採 `N.M / <副題>`） |
 | 7 | 內容 | 卡片與內凹面板 | `.ka-card`、`.ka-card--interactive`、`.ka-inset` | 統一圓角、邊框、層次與懸停回饋 |
 | 8 | 內容 | 公式／核心洞見橫幅 | `.ka-formula`、`.ka-formula__label` | 醒目呈現一句話結論或公式 |
 | 9 | 內容 | 語意提示框 | `.ka-callout`（`--info`/`--tip`/`--ok`/`--warn`/`--danger`） | 實戰提醒、反例與邊界警示 |

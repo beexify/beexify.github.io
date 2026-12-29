@@ -39,9 +39,9 @@ description: Create, scaffold, register, and publish a brand-new Knowledge Atlas
 將 [`templates/repo-starter/`](../../../templates/repo-starter/) 全部檔案（含隱藏檔 `.nojekyll`）複製至 `/home/antigravity/beexify/<repo-id>/`，並逐檔完成替換：
 
 - **`.nojekyll`**：務必保留（GitHub Pages 停用 Jekyll、`validate.mjs` 必檢檔）。
-- **`site.config.js`**：替換 `id`、`title`、`zhTitle`、`accent`、`repoUrl`、`navMode` 與初始 `pages[]`（若採資料驅動目錄如 `data/topics.js`，改由資料檔組裝 `pages[]`）。
+- **`site.config.js`**：替換 `id`、`title`、`zhTitle`、`accent`、`repoUrl`、`navMode` 與初始 `pages[]`（遵守 [`DESIGN.md`](../../../DESIGN.md) 兩層章節編號：`title: '第 N 章：...'`、`shortTitle: 'N. ...'`；若採資料驅動目錄如 `data/topics.js`，改由資料檔組裝 `pages[]`）。
 - **`index.html`**：更新 `<html lang="zh-Hant" data-ka-accent="...">`、`<title>`、`<meta name="description">`、`<h1>`、`.ka-hero__subtitle`、`.ka-lead` 與目錄卡片。
-- **`topics/_template/index.html`**：更新 `<html lang="zh-Hant" data-ka-accent="...">`、`<title>` 站名後綴，並掛上該 Repo 必載的領域 CSS／資料檔（若有）。
+- **`topics/_template/index.html`**：更新 `<html lang="zh-Hant" data-ka-accent="...">`、`<title>` 站名後綴，保留兩層章節編號範例（`第 1 章`、`1.1` / `1.2`），並掛上該 Repo 必載的領域 CSS／資料檔（若有）。
 - **`AGENTS.md`**：填入該 Repo 的 3–4 行局部設定（主色與導覽、頁面與註冊契約、Tier 3 樣式與前綴、領域特例；無特例則刪除該行；**不重複總站紅線與共通 SOP**）。
 - **`README.md`**：替換 `<Repo Title>`、`<中文名稱>` 與 `<repo-slug>`。
 

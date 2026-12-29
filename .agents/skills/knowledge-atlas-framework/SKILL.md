@@ -19,9 +19,9 @@ Knowledge Atlas 是 `beexify` 的純靜態、零建置、同源跨 Repo 互動�
 ## 2. 流程 A：新增／擴充知識主題頁 SOP
 
 1. **讀取目標子 Repo 局部設定**：確認該 Repo 的 `AGENTS.md`（`data-ka-accent`、範本與頁面目錄、必載領域 CSS/JS、資料註冊檔與額外產物如 `manifests/` 或 `metrics`）。
-2. **建立頁面並對齊引入契約**：依目標 Repo 範本（或 [`COMPONENTS.md`](../../../framework/v1/COMPONENTS.md) 標準 HTML 引入契約）建立主題頁，設定正確的 `<html lang="zh-Hant" data-ka-accent="...">` 與 `<body data-ka-base="..." data-ka-page="<slug>">`。
+2. **建立頁面並對齊引入契約**：依目標 Repo 範本（或 [`COMPONENTS.md`](../../../framework/v1/COMPONENTS.md) 標準 HTML 引入契約）建立主題頁，設定正確的 `<html lang="zh-Hant" data-ka-accent="...">` 與 `<body data-ka-base="..." data-ka-page="<slug>">`，並遵守 [`DESIGN.md`](../../../DESIGN.md) 兩層章節編號規範（Hero 標示 `第 N 章`，`<title>` 帶 `第 N 章：`，頁內 TOC 與 Eyebrow 採 `N.1`、`N.2`…）。
 3. **套用三層元件與互動規範**：優先採用 Tier 1 `.ka-*` 元件；單一主題專屬模擬器／畫布採 Tier 3（置於 `.ka-card` / `.ka-stage`、播放控制列優先接 `KA.createPlaybackController()`、所有色彩讀 `--ka-*` Token 與 `KA.getPalette()` 並監聽 `ka:themechange` 重繪）。
-4. **更新目標子 Repo 註冊檔**：依該 Repo `AGENTS.md` 登記新主題（例如將 `data/topics.js` 設為 `status: 'live'`，或更新 `data/patterns.js`／`shared/topics.js`／`site.config.js`），確認目錄、導覽選單與上下頁自動同步。
+4. **更新目標子 Repo 註冊檔**：依該 Repo `AGENTS.md` 登記新主題（例如將 `data/topics.js` 設為 `status: 'live'`，或更新 `data/patterns.js`／`shared/topics.js`／`site.config.js`），確認目錄、導覽選單與上下頁自動同步。若在既有章節中間插入新章，須依最終順序對該 Repo 整體重新編號並同步所有受影響章節的 Hero／TOC／Eyebrow 與跨節引用。
 5. **同步總站註冊表**：更新 [`framework/v1/registry.js`](../../../framework/v1/registry.js) 中該 Repo 的 `topicCount` 與 `updatedAt`。
 6. **驗證與審稿**：
    - 於 `beexify.github.io` 執行 `node scripts/validate.mjs` 確認全數 `PASS`。
